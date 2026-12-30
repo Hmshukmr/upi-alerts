@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>54 alert templates: UPI alerts for OBS</title>
-<meta name="description" content="Look through 54 animated templates for UPI payment alerts in OBS. Search by name, festival, game or colour, and watch each one play.">
+<title>57 alert templates: UPI alerts for OBS</title>
+<meta name="description" content="Look through 57 animated templates for UPI payment alerts in OBS. Search by name, festival, game or colour, and watch each one play.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b5e3e'/%3E%3Ctext x='16' y='24' font-size='22' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%23ffd86b'%3E%E2%82%B9%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Mukta:wght@400;600;700&display=swap">
@@ -37,12 +37,16 @@ h1{font-size:clamp(2.4rem,5vw,3.9rem);font-weight:800}
 .kinds button{padding:7px 14px;border:1.5px solid #ffffff73;border-radius:99px;background:none;font-weight:600;font-size:1rem;line-height:1.3;white-space:nowrap;cursor:pointer}
 .kinds button:hover{border-color:#fff}.kinds button[aria-pressed=true]{background:#fff;border-color:#fff;color:var(--ink)}
 
+#shows{padding-top:38px}#shows h2{font-size:clamp(2rem,3.6vw,2.9rem);font-weight:800;color:var(--gold)}#shows>p{margin-top:8px;max-width:44em;font-size:1.2rem;color:#e6f3ec;text-wrap:pretty}
+#shows ul{list-style:none;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:1fr 1fr;gap:26px;padding:22px 0 26px}#shows li:first-child{grid-row:span 2}#shows .few{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none}#shows .few li{grid-row:auto}
+#shows a{display:flex;flex-direction:column;height:100%;text-decoration:none;border-radius:20px;background:#021c11;overflow:hidden}#shows .view{flex:1;aspect-ratio:1000/640;border-radius:0}#shows li:first-child .view,#shows .few .view{aspect-ratio:1000/930}
+#shows a>span:last-child{padding:4px 26px 20px;color:#d5e8dd;text-wrap:pretty}#shows b{display:block;color:#fff;font:700 1.55rem/1.25 "Baloo 2","Nirmala UI",system-ui,sans-serif}
 .count{padding-top:26px;color:#d5e8dd}
 #wall{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:22px 26px;padding:14px 0 72px}
 #wall a{display:block;text-decoration:none;border-radius:16px;padding-bottom:12px;transition:background-color .2s}
 #wall b{display:block;text-align:center;font:600 1.2rem/1.3 "Baloo 2","Nirmala UI",system-ui,sans-serif}
 .view{display:block;position:relative;aspect-ratio:10/7;overflow:hidden;border-radius:16px}
-@media (hover:hover){#wall a:hover{background:#0c5136}}
+@media (hover:hover){#wall a:hover{background:#0c5136}#shows a{transition:box-shadow .2s}#shows a:hover{box-shadow:0 0 0 3px var(--gold)}}
 .none{padding:40px 0 120px;font-size:1.25rem}.none button{border:0;padding:0;background:none;text-decoration:underline;cursor:pointer}
 
 dialog{width:min(1240px,calc(100vw - 40px));max-width:none;max-height:calc(100dvh - 32px);padding:0;border:0;border-radius:20px;background:#fff;color:var(--ink);overflow:auto}
@@ -59,9 +63,10 @@ dialog :focus-visible{outline-color:#1d6fe0}
 .go{display:flex;gap:10px}.go button{padding:8px 16px;border:1.5px solid #8fa79a;border-radius:10px;background:#fff;font-weight:600;cursor:pointer}.go button:hover{border-color:var(--ink)}.go button:last-child{margin-left:auto}
 footer p{margin-bottom:20px}footer{border-top:1px solid #ffffff2e;padding:24px 0 44px;color:#d5e8dd;font-size:1rem}
 
-@media (max-width:1360px){.kinds{flex:1 1 100%}.bar input{max-width:460px}}
-@media (max-width:960px){.title{grid-template-columns:minmax(0,1fr);padding-top:32px}.big{grid-template-columns:minmax(0,1fr)}.big .view{min-height:0;aspect-ratio:4/3}.side{padding:20px 22px 26px}.side h2{margin-top:16px}}
+@media (max-width:1430px){.kinds{flex:1 1 100%}.bar input{max-width:460px}}
+@media (max-width:960px){#shows ul,#shows .few{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:18px}#shows li:first-child{grid-row:auto}.title{grid-template-columns:minmax(0,1fr);padding-top:32px}.big{grid-template-columns:minmax(0,1fr)}.big .view{min-height:0;aspect-ratio:4/3}.side{padding:20px 22px 26px}.side h2{margin-top:16px}}
 @media (max-width:720px){
+  #shows{padding-top:28px}#shows a>span:last-child{padding:2px 18px 16px}#shows b{font-size:1.4rem}
   .wrap{padding-inline:18px}.top{gap:12px;padding-top:16px}.top a{font-size:1rem}.top .back i{display:none}.top .back{min-height:41px;padding:0 13px 0 7px;gap:3px}.top .gold{padding:8px 12px 9px}.bar .back{padding:0 14px 0 8px}
   .bar input{flex:1 1 180px;max-width:none}.kinds{flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;margin:0 -18px;padding:3px 18px;scrollbar-width:none}.kinds::-webkit-scrollbar{display:none}
   #wall{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}#wall b{font-size:1.05rem}
@@ -488,6 +493,13 @@ p{margin:0;overflow-wrap:anywhere}
 .s-heart .top{font-size:27px;font-weight:600}.s-heart .name{font-size:max(32px,min(70px,calc(900px/var(--m))));font-weight:800;line-height:1.08}.s-heart .amount{color:var(--light);font-size:min(138px,calc(660px/var(--n)));font-weight:900;line-height:1.08}
 .s-heart .message{margin-top:4px;font-size:39px;font-weight:700;line-height:1.3}
 
+/* The animated overlays: a live picture (canvas) with the words on top. .flat: this computer can't draw them, so the number is plain. */
+.live{position:absolute;left:0;top:0;width:100%;height:100%}.live~p{position:absolute;margin:0}.live~.amount{left:0;right:0;opacity:0;font-weight:900;color:var(--pop)}.flat .live~.amount{opacity:1}.flat .live{display:none}
+.s-gold{--main:#7a4a12;--pop:#ffc23d;--dark:#0d0a08;--light:#fff4dc;width:1000px;height:620px}.s-gold .top{left:0;right:0;top:104px;font-size:27px;font-weight:500;color:var(--pop)}.s-gold .name{left:120px;right:120px;top:138px;font-size:54px;font-weight:700;line-height:1.15}.s-gold .amount{top:215px;font-size:150px}.s-gold .message{left:110px;right:110px;top:426px;height:84px;display:grid;place-content:center;font-size:33px;font-weight:500;line-height:1.25}.s-gold.flat{background:var(--dark);border:8px solid var(--pop);border-radius:64px}
+.s-mayur{--main:#0a78b8;--pop:#ffc84a;--dark:#04233f;--light:#fff8e4;width:1000px;height:920px}.s-mayur .top{left:0;right:0;top:584px;font-size:25px;font-weight:500;color:var(--pop)}.s-mayur .name{left:110px;right:110px;top:612px;font-size:48px;font-weight:700;line-height:1.15}.s-mayur .amount{top:680px;font-size:100px}.s-mayur .message{left:100px;right:100px;top:800px;height:76px;display:grid;place-content:center;font-size:29px;font-weight:500;line-height:1.25}.s-mayur.flat::before{content:"";position:absolute;inset:562px 54px 24px;background:var(--dark);border:8px solid var(--pop);border-radius:34px}
+.s-aatish{--main:#c22f8e;--pop:#ffc24d;--dark:#0b0f38;--light:#fff6e2;width:1000px;height:720px;text-shadow:0 2px 8px var(--dark),0 0 3px var(--dark)}.s-aatish .top{left:0;right:0;top:84px;font-size:27px;font-weight:500;color:var(--pop)}.s-aatish .name{left:120px;right:120px;top:116px;font-size:54px;font-weight:700;line-height:1.15}.s-aatish .amount{top:225px;font-size:150px}.s-aatish .message{left:110px;right:110px;top:410px;height:78px;display:grid;place-content:center;font-size:32px;font-weight:500;line-height:1.25}.s-aatish.flat::before{content:"";position:absolute;inset:46px 40px;background:var(--dark);border:3px solid var(--pop);border-radius:48px}
+.s-gold.test .top{top:82px}.s-mayur.test .top{top:573px;font-size:22px;padding:2px 14px}.s-aatish.test .top{top:64px}.s-gold.bare:not(.test) .top{top:122px}.s-gold.bare .name{top:158px}.s-mayur.bare:not(.test) .top{top:596px}.s-mayur.bare .name{top:626px}.s-aatish.bare:not(.test) .top{top:98px}.s-aatish.bare .name{top:132px}
+
 /* A test must never look like money. */
 .alert.test .top{width:max-content;max-width:none;margin:0 auto 6px;padding:3px 16px;box-sizing:border-box;border:2px solid #fff;border-radius:8px;background:#a92116;color:#fff;text-shadow:none}
 .s-ticker.test .top,.s-chat.test .top,.s-comic.test .top,.s-receipt.test .top,.s-board.test .top{margin-left:0}
@@ -645,6 +657,11 @@ p{margin:0;overflow-wrap:anywhere}
 .in[data-animation=flip]{animation:flip .8s ease-out both;transform-origin:top}
 .in[data-animation=swing]{animation:swing 1.6s ease-in-out both;transform-origin:top}
 .in[data-animation=spin]{animation:spin .8s cubic-bezier(.2,.8,.3,1) both}
+/* The animated overlays do their own arriving and leaving; only the words are moved here. */
+[data-d=gold]>.idle,[data-d=mayur]>.idle,[data-d=aatish]>.idle{animation:none}
+@keyframes word{from{opacity:0;transform:translateY(18px);filter:blur(6px)}}.own .live~p:not(.amount){animation:word .6s cubic-bezier(.2,.7,.2,1) both}.own .s-gold .top{animation-delay:1.05s!important}.own .s-gold .name{animation-delay:1.15s!important}.own .s-gold .message{animation-delay:1.45s!important}
+.own .s-mayur .top{animation-delay:.95s!important}.own .s-mayur .name{animation-delay:1.05s!important}.own .s-mayur .message{animation-delay:1.6s!important}.own .s-aatish .top{animation-delay:.9s!important}.own .s-aatish .name{animation-delay:1s!important}.own .s-aatish .message{animation-delay:1.6s!important}
+
 /* Leaving: every template has its own way out. */
 @keyframes out-fade{to{opacity:0;transform:scale(.9)}}@keyframes out-up{30%{transform:translateY(4%)}to{transform:translateY(-125%)}}@keyframes out-down{25%{transform:translateY(-4%)}to{transform:translateY(125%)}}@keyframes out-left{25%{transform:translateX(3%)}to{transform:translateX(-120%)}}@keyframes out-right{25%{transform:translateX(-3%)}to{transform:translateX(120%)}}
 @keyframes out-small{30%{opacity:1;transform:scale(1.06)}to{opacity:0;transform:scale(.1)}}@keyframes out-spin{to{opacity:0;transform:scale(0) rotate(400deg)}}@keyframes out-toss{to{opacity:0;transform:perspective(1400px) translateY(-60%) scale(.2) rotateY(900deg)}}@keyframes out-fold{to{opacity:0;transform:perspective(1500px) rotateX(-92deg)}}@keyframes out-flip{to{opacity:0;transform:perspective(1500px) rotateY(180deg) scale(.5)}}
@@ -658,6 +675,8 @@ p{margin:0;overflow-wrap:anywhere}
 .move.out{animation:out-fade .4s ease-in both}
 .out[data-animation=drop]{animation:out-down .6s ease-in both}.out[data-animation=pop]{animation:out-small .4s ease-in both}.out[data-animation=coins]{animation:out-small .4s ease-in both}.out[data-animation=flip]{animation:out-fold .5s ease-in both}.out[data-animation=swing]{animation:out-swing .7s ease-in both}.out[data-animation=spin]{animation:out-spin .6s ease-in both}.out[data-animation=flip],.out[data-animation=swing]{transform-origin:top}
 .out[data-animation=own][data-d=classic]{animation:out-up .5s ease-in both}.out[data-animation=own][data-d=ticker]{animation:out-wipe .5s ease-in both}.out[data-animation=own][data-d=coin]{animation:out-toss .7s ease-in both}.out[data-animation=own][data-d=chat]{animation:out-soft .4s ease-in both}.out[data-animation=own][data-d=comic]{animation:out-burst .4s ease-in both}.out[data-animation=own][data-d=neon]{animation:out-flicker .6s ease-in both}.out[data-animation=own][data-d=receipt]{animation:out-tear .7s ease-in both}.out[data-animation=own][data-d=board]{transform-origin:50% 0;animation:out-fold .5s ease-in both}.out[data-animation=own][data-d=rangoli]{animation:out-spin .7s ease-in both}.out[data-animation=own][data-d=words]{animation:out-zoom .4s ease-in both}.out[data-animation=own][data-d=truck]{animation:out-right .8s ease-in both}.out[data-animation=own][data-d=auto]{animation:out-left .8s ease-in both}.out[data-animation=own][data-d=postcard]{animation:out-post .7s ease-in both}.out[data-animation=own][data-d=kite]{animation:out-fly .8s ease-in both}.out[data-animation=own][data-d=arcade]{animation:out-shut .4s steps(6) both}.out[data-animation=own][data-d=cassette]{animation:out-up .6s ease-in both}.out[data-animation=own][data-d=news]{animation:out-press .7s ease-in both}.out[data-animation=own][data-d=mini]{animation:out-pill .4s ease-in both}.out[data-animation=own][data-d=soundbox]{animation:out-small .4s ease-in both}.out[data-animation=own][data-d=shagun]{animation:out-down .6s ease-in both}.out[data-animation=own][data-d=matchbox]{animation:out-left .6s ease-in both}.out[data-animation=own][data-d=poster]{animation:out-roll .6s ease-in both}.out[data-animation=own][data-d=warli]{animation:out-erase .6s ease-in both}.out[data-animation=own][data-d=chaiglass]{animation:out-tip .8s ease-in both}.out[data-animation=own][data-d=samosa]{animation:out-bite .9s steps(1) both}.out[data-animation=own][data-d=led]{animation:out-up .7s ease-in both}.out[data-animation=own][data-d=diya]{animation:out-dark .7s ease-in both}.out[data-animation=own][data-d=holi]{animation:out-burst .5s ease-in both}.out[data-animation=own][data-d=eid]{animation:out-roll .7s ease-in both}.out[data-animation=own][data-d=xmas]{transform-origin:50% 100%;animation:out-sink .5s ease-in both}.out[data-animation=own][data-d=cake]{animation:out-down .6s ease-in both}.out[data-animation=own][data-d=pumpkin]{animation:out-spin .6s ease-in both}.out[data-animation=own][data-d=ghost]{animation:out-vanish .7s ease-in both}.out[data-animation=own][data-d=scroll]{animation:out-roll .7s ease-in both}.out[data-animation=own][data-d=battle]{animation:out-blink .6s steps(1) both}.out[data-animation=own][data-d=cyber]{animation:out-glitch .5s ease-in both}.out[data-animation=own][data-d=card]{animation:out-flip .7s ease-in both}.out[data-animation=own][data-d=jersey]{animation:out-up .6s ease-in both}.out[data-animation=own][data-d=score]{animation:out-down .7s ease-in both}.out[data-animation=own][data-d=tv]{animation:out-tv .5s ease-in both}.out[data-animation=own][data-d=window]{animation:out-shutwin .3s steps(6) both}.out[data-animation=own][data-d=vinyl]{animation:out-right .6s ease-in both}.out[data-animation=own][data-d=clapper]{transform-origin:0 100%;animation:out-fold .5s ease-in both}.out[data-animation=own][data-d=boarding]{animation:out-takeoff .8s ease-in both}.out[data-animation=own][data-d=chalk]{animation:out-erase .6s ease-in both}.out[data-animation=own][data-d=terminal]{animation:out-shut .3s steps(8) both}.out[data-animation=own][data-d=cat]{animation:out-duck .6s ease-in both}.out[data-animation=own][data-d=sakura]{animation:out-blow .7s ease-in both}.out[data-animation=own][data-d=planet]{animation:out-warp .7s ease-in both}.out[data-animation=own][data-d=balloon]{animation:out-rise 1s ease-in both}.out[data-animation=own][data-d=glass]{animation:out-soft .45s ease-in both}.out[data-animation=own][data-d=line]{animation:out-wipe .5s ease-in both}.out[data-animation=own][data-d=highway]{animation:out-pass .5s ease-in both}.out[data-animation=own][data-d=heart]{animation:out-pop .5s ease-in both}
+@keyframes out-live{0%,99%{opacity:1}to{opacity:0}}@keyframes gone{to{opacity:0;transform:translateY(10px);filter:blur(5px)}}.out[data-animation=own] .live~p:not(.amount){animation:gone .3s ease-in both}
+.out[data-animation=own][data-d=gold]{animation:out-live 1.25s linear both}.out[data-animation=own][data-d=mayur]{animation:out-live 1.35s linear both}.out[data-animation=own][data-d=aatish]{animation:out-live 1.4s linear both}
 .out .s-diya .flame{animation:out-sink .2s both}
 .coin{position:absolute;top:-70px;width:60px;height:60px;box-sizing:border-box;border:5px solid #c98a00;border-radius:50%;background:#ffcf33;color:#8a5a00;font:800 36px/50px system-ui,sans-serif;text-align:center;animation:fall var(--t) var(--d) ease-in both}
 @keyframes fall{75%{opacity:1}to{opacity:0;transform:translateY(var(--fall)) rotateY(900deg) rotate(40deg)}}
@@ -670,7 +689,7 @@ p{margin:0;overflow-wrap:anywhere}
 <header class="head">
   <nav class="wrap top" aria-label="Website"><a class="back" href="./"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back <i>to main page</i></span></a><a class="gold" href="UPI-Alerts-for-OBS.lua" download="UPI Alerts for OBS.lua">Download the overlay</a></nav>
   <div class="wrap title">
-    <div><h1>54 templates for your alerts</h1><p>They all come with the free overlay. Open one to watch it arrive, stay on screen and leave.</p></div>
+    <div><h1>57 templates for your alerts</h1><p>They all come with the free overlay. Open one to watch it arrive, stay on screen and leave.</p></div>
     <div><p class="ask" id="c1">Colour: <span class="colour">Original</span></p><div class="dots" role="group" aria-labelledby="c1"></div></div>
   </div>
 </header>
@@ -680,9 +699,15 @@ p{margin:0;overflow-wrap:anywhere}
   <div class="kinds" role="group" aria-label="Kind of template"></div>
 </div></div>
 <main class="wrap">
+  <section id="shows" aria-labelledby="animated"><h2 id="animated">Animated overlays</h2><p>Three overlays drawn live, frame by frame. When a second payment comes in, the scene keeps going and turns into the next one.</p>
+  <ul>
+    <li><a href="#mayur"><span class="view" aria-hidden="true"></span><span><b>Dancing peacock</b>It looks up, opens its fan, and the amount is inlaid in gold. For the next payment it bows and opens again.</span></a></li>
+    <li><a href="#aatish"><span class="view" aria-hidden="true"></span><span><b>Fireworks</b>A rocket opens the night over a lit palace and a sparkler writes the amount.</span></a></li>
+    <li><a href="#gold"><span class="view" aria-hidden="true"></span><span><b>Liquid gold</b>One drop spreads into a frame. The amount rises out of it and melts into the next.</span></a></li>
+  </ul></section>
   <p class="count" role="status"></p>
   <ul id="wall"><li><a href="#truck"><span class="view" aria-hidden="true"></span><b>Painted truck</b></a></li><li><a href="#cyber"><span class="view" aria-hidden="true"></span><b>Cyberpunk</b></a></li><li><a href="#cat"><span class="view" aria-hidden="true"></span><b>Cat</b></a></li><li><a href="#diya"><span class="view" aria-hidden="true"></span><b>Diya</b></a></li><li><a href="#kite"><span class="view" aria-hidden="true"></span><b>Kite</b></a></li><li><a href="#tv"><span class="view" aria-hidden="true"></span><b>Old TV</b></a></li><li><a href="#comic"><span class="view" aria-hidden="true"></span><b>Comic</b></a></li><li><a href="#heart"><span class="view" aria-hidden="true"></span><b>Heart</b></a></li><li><a href="#boarding"><span class="view" aria-hidden="true"></span><b>Boarding pass</b></a></li><li><a href="#samosa"><span class="view" aria-hidden="true"></span><b>Samosa</b></a></li><li><a href="#arcade"><span class="view" aria-hidden="true"></span><b>Arcade game</b></a></li><li><a href="#planet"><span class="view" aria-hidden="true"></span><b>Planet</b></a></li><li><a href="#classic"><span class="view" aria-hidden="true"></span><b>Classic card</b></a></li><li><a href="#ticker"><span class="view" aria-hidden="true"></span><b>News banner</b></a></li><li><a href="#coin"><span class="view" aria-hidden="true"></span><b>Gold coin</b></a></li><li><a href="#chat"><span class="view" aria-hidden="true"></span><b>Chat</b></a></li><li><a href="#neon"><span class="view" aria-hidden="true"></span><b>Neon sign</b></a></li><li><a href="#receipt"><span class="view" aria-hidden="true"></span><b>Receipt</b></a></li><li><a href="#board"><span class="view" aria-hidden="true"></span><b>Railway board</b></a></li><li><a href="#rangoli"><span class="view" aria-hidden="true"></span><b>Rangoli</b></a></li><li><a href="#words"><span class="view" aria-hidden="true"></span><b>Big words</b></a></li><li><a href="#auto"><span class="view" aria-hidden="true"></span><b>Auto rickshaw</b></a></li><li><a href="#postcard"><span class="view" aria-hidden="true"></span><b>Postcard</b></a></li><li><a href="#cassette"><span class="view" aria-hidden="true"></span><b>Cassette</b></a></li><li><a href="#news"><span class="view" aria-hidden="true"></span><b>Newspaper</b></a></li><li><a href="#mini"><span class="view" aria-hidden="true"></span><b>Small bar</b></a></li><li><a href="#soundbox"><span class="view" aria-hidden="true"></span><b>Payment speaker</b></a></li><li><a href="#shagun"><span class="view" aria-hidden="true"></span><b>Shagun envelope</b></a></li><li><a href="#matchbox"><span class="view" aria-hidden="true"></span><b>Matchbox</b></a></li><li><a href="#poster"><span class="view" aria-hidden="true"></span><b>Film poster</b></a></li><li><a href="#warli"><span class="view" aria-hidden="true"></span><b>Warli art</b></a></li><li><a href="#chaiglass"><span class="view" aria-hidden="true"></span><b>Glass of chai</b></a></li><li><a href="#led"><span class="view" aria-hidden="true"></span><b>LED sign</b></a></li><li><a href="#holi"><span class="view" aria-hidden="true"></span><b>Holi colours</b></a></li><li><a href="#eid"><span class="view" aria-hidden="true"></span><b>Eid moon</b></a></li><li><a href="#xmas"><span class="view" aria-hidden="true"></span><b>Christmas tree</b></a></li><li><a href="#cake"><span class="view" aria-hidden="true"></span><b>Birthday cake</b></a></li><li><a href="#pumpkin"><span class="view" aria-hidden="true"></span><b>Pumpkin</b></a></li><li><a href="#ghost"><span class="view" aria-hidden="true"></span><b>Ghost</b></a></li><li><a href="#scroll"><span class="view" aria-hidden="true"></span><b>Quest scroll</b></a></li><li><a href="#battle"><span class="view" aria-hidden="true"></span><b>Game battle</b></a></li><li><a href="#card"><span class="view" aria-hidden="true"></span><b>Trading card</b></a></li><li><a href="#jersey"><span class="view" aria-hidden="true"></span><b>Cricket jersey</b></a></li><li><a href="#score"><span class="view" aria-hidden="true"></span><b>Scoreboard</b></a></li><li><a href="#window"><span class="view" aria-hidden="true"></span><b>Old computer</b></a></li><li><a href="#vinyl"><span class="view" aria-hidden="true"></span><b>Vinyl record</b></a></li><li><a href="#clapper"><span class="view" aria-hidden="true"></span><b>Clapperboard</b></a></li><li><a href="#chalk"><span class="view" aria-hidden="true"></span><b>Chalkboard</b></a></li><li><a href="#terminal"><span class="view" aria-hidden="true"></span><b>Terminal</b></a></li><li><a href="#sakura"><span class="view" aria-hidden="true"></span><b>Cherry blossom</b></a></li><li><a href="#balloon"><span class="view" aria-hidden="true"></span><b>Hot-air balloon</b></a></li><li><a href="#glass"><span class="view" aria-hidden="true"></span><b>Glass</b></a></li><li><a href="#line"><span class="view" aria-hidden="true"></span><b>Thin lines</b></a></li><li><a href="#highway"><span class="view" aria-hidden="true"></span><b>Highway sign</b></a></li></ul>
-  <p class="none" hidden>No template matches that. Try another word, or <button type="button">show all 54</button>.</p>
+  <p class="none" hidden>No template matches that. Try another word, or <button type="button">show all 57</button>.</p>
 </main>
 <footer><div class="wrap"><p><a class="back" href="./"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to main page</a></p>Not made by or connected to NPCI, any bank, Google or the OBS Project. <a href="./#setup">How to set it up</a></div></footer>
 
@@ -695,7 +720,7 @@ p{margin:0;overflow-wrap:anywhere}
     <p class="ask">Use it in OBS</p>
     <ol><li>Click Tools, Scripts, then "Connect phone, choose template and voice".</li><li>Click the name of the template and search for "<span id="same"></span>".</li></ol>
     <a class="gold" href="UPI-Alerts-for-OBS.lua" download="UPI Alerts for OBS.lua">Download the overlay</a>
-    <p>Needs overlay 6.4 or newer.</p>
+    <p>Needs overlay 6.5 or newer.</p>
   </div>
 </div></dialog>
 
@@ -782,14 +807,279 @@ Object.assign(STYLE, {
   highway: `<div class="a"><svg viewBox="0 0 150 250"><path ${L("light", 24)} d="M75 238V34M24 84L75 28L126 84"/></svg><div class="b">${P.top + P.name + P.amount}</div></div><div class="c">${P.message}</div>`,
   heart: `<div class="a">${art(680, 590, `<path ${B("main", "light", 11)} d="M340 576C70 394 12 280 12 184C12 82 94 14 184 14C252 14 312 50 340 110C368 50 428 14 496 14C586 14 668 82 668 184C668 280 610 394 340 576Z"/><path ${L("pop", 13)} opacity=".8" d="M66 190Q66 96 150 72"/>${[[52, 470, 1], [612, 480, 1.2], [118, 540, .7], [560, 552, .7]].map(([x, y, k]) => `<path class="small" ${B("pop", "dark", 5)} transform="translate(${x} ${y}) scale(${k})" d="M0 34C-40 6 -44 -28 -20 -30C-8 -30 -2 -22 0 -14C2 -22 8 -30 20 -30C44 -28 40 6 0 34Z"/>`).join("")}`)}<div class="b">${P.top + P.name + P.amount}</div></div><p class="message line"></p>`,
 });
+// The animated overlays. They are drawn live, frame by frame, by one shared WebGL canvas, and copied to the alert.
+// Numbers are single lines (140 high), so they can be poured in gold, inlaid, or written with a sparkler.
+const GLYPH = {0: [92, "M46 6C20 6 10 34 10 70S20 134 46 134S82 106 82 70S72 6 46 6Z"], 1: [58, "M10 36L40 8V134"], 2: [88, "M12 42C12 20 26 6 45 6S77 20 77 40C77 68 38 94 11 133H80"], 3: [86, "M12 28C18 14 29 6 43 6C61 6 74 18 74 36S60 66 38 66C62 66 78 79 78 99S63 134 42 134C25 134 13 125 7 109"],
+  4: [96, "M64 134V8L8 98H90"], 5: [88, "M74 7H24L17 64C25 55 34 51 45 51C65 51 80 68 80 92S64 134 43 134C26 134 14 125 7 110"], 6: [90, "M66 8C36 18 10 52 10 92C10 118 24 134 45 134S80 117 80 93S65 53 46 53C28 53 12 68 10 92"], 7: [84, "M8 7H76L32 134"],
+  8: [88, "M44 65C27 65 16 53 16 36S27 6 44 6S72 19 72 36S61 65 44 65C22 65 8 79 8 99S22 134 44 134S80 119 80 99S66 65 44 65Z"], 9: [90, "M24 132C54 122 80 88 80 48C80 22 66 6 45 6S10 23 10 47S25 87 44 87C62 87 78 72 80 48"], "₹": [88, "M10 7H80M10 41H80M10 7H28C50 7 60 21 60 40S46 73 24 73H12L64 134"], ".": [26, "M13 131V134"]};
+const shapes = {}, ease = {out: x => 1 - (1 - x) ** 3, io: x => x < .5 ? 4 * x ** 3 : 1 - (2 - 2 * x) ** 3 / 2, back: x => 1 + 2.4 * (x - 1) ** 3 + 1.4 * (x - 1) ** 2}, span = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a))), mixed = (a, b, k) => a + (b - a) * k;
+function shape(c) { // a number as rows of points
+  if (shapes[c]) return shapes[c]; const [w, d] = GLYPH[c] ?? GLYPH[0], p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  return shapes[c] = [w, d.match(/M[^M]+/g).map(s => { p.setAttribute("d", s); const l = p.getTotalLength(), n = Math.max(2, Math.ceil(l / 3)); return Array.from({length: n + 1}, (_, i) => { const q = p.getPointAtLength(l * i / n); return [q.x, q.y]; }); })];
+}
+const written = new Map();
+function write(text) { // the whole amount: its lines, and for every spot the distance to the nearest line and where along the writing that is
+  if (written.has(text)) return written.get(text);
+  const pad = 60, lines = []; let x = pad; for (const c of text) { const [w, l] = shape(c); for (const s of l) lines.push(s.map(p => [p[0] + x, p[1] + pad])); x += w + 13; }
+  const w = Math.ceil((x - 13 + pad) / 2), h = 130, d = new Float32Array(w * h * 2), all = lines.reduce((n, l) => n + l.length - 1, 0), path = []; for (let i = 0; i < d.length; i += 2) d[i] = 3600;
+  let n = 0; for (const l of lines) for (let i = 1; i < l.length; i++, n++) { const [ax, ay] = l[i - 1], [bx, by] = l[i], ux = bx - ax, uy = by - ay, q = ux * ux + uy * uy || 1; path.push([ax - w, ay - h, n / all, i === 1]);
+    for (let yy = Math.max(0, Math.floor((Math.min(ay, by) - 60) / 2)), ye = Math.min(h - 1, Math.ceil((Math.max(ay, by) + 60) / 2)); yy <= ye; yy++) for (let xx = Math.max(0, Math.floor((Math.min(ax, bx) - 60) / 2)), xe = Math.min(w - 1, Math.ceil((Math.max(ax, bx) + 60) / 2)); xx <= xe; xx++) {
+      const px = xx * 2 + 1 - ax, py = yy * 2 + 1 - ay, k = Math.min(1, Math.max(0, (px * ux + py * uy) / q)), dx = px - k * ux, dy = py - k * uy, s = dx * dx + dy * dy, o = (yy * w + xx) * 2; if (s < d[o]) { d[o] = s; d[o + 1] = (n + k) / all; } } }
+  for (let k = 0; k < 4; k++) for (const [step, size] of [[2, w * h * 2], [w * 2, w * h * 2]]) { for (let i = step; i < size - step; i += 2) { d[i] = d[i] * .5 + (d[i - step] + d[i + step]) * .25; } } // soft joins where two lines meet, like metal that has run together
+  const r = {w: w * 2, h: h * 2, tw: w, th: h, d, path}; written.set(text, r); if (written.size > 24) written.delete(written.keys().next().value); return r;
+}
+const COMMON = `#version 300 es
+precision highp float; uniform vec4 V; uniform vec2 S; uniform float t, sw, out_, rnd; uniform vec3 cm, cp, cd, cl; uniform sampler2D A, B; uniform vec4 ta, tb; uniform vec2 za, zb;
+float h1(float n){return fract(sin(n)*43758.5453);} float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*noise(p);p=p*2.03+17.;a*=.5;}return s;}
+float box(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return min(max(q.x,q.y),0.)+length(max(q,0.))-r;}
+float smax(float a,float b,float k){float h=clamp(.5+.5*(a-b)/k,0.,1.);return mix(b,a,h)+k*h*(1.-h);}
+vec2 num(sampler2D X,vec4 k,vec2 z,vec2 p){vec2 u=(p-k.xy)/k.z/z+.5,o=max(abs(u-.5)-.5,0.)*z;vec4 c=texture(X,clamp(u,0.,1.));return vec2((c.r+dot(o,o))*k.z*k.z,c.g);}
+vec3 hue(vec3 c,float a){vec3 k=vec3(.57735);return max(c*cos(a)+cross(k,c)*sin(a)+k*dot(k,c)*(1.-cos(a)),0.);}
+float ink(float d){return clamp(.5-d*V.x,0.,1.);}
+`;
+let gpu;
+function GPU() {
+  if (gpu !== undefined) return gpu; const c = document.createElement("canvas"), gl = c.getContext("webgl2", {antialias: false, alpha: true, premultipliedAlpha: true}); if (!gl) return gpu = null;
+  c.width = c.height = 2000; c.addEventListener("webglcontextlost", () => { gpu = undefined; }); gl.getExtension("OES_texture_float_linear"); const quad = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, quad); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+  const progs = {}, texs = new Map(), many = gl.createBuffer(), full = "#version 300 es\nin vec2 q;void main(){gl_Position=vec4(q,0,1);}";
+  function prog(name, fs, vs = full) { if (progs[name]) return progs[name]; const p = gl.createProgram(); for (const [k, s] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) { const x = gl.createShader(k); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw Error(name + ": " + gl.getShaderInfoLog(x)); gl.attachShader(p, x); }
+    gl.bindAttribLocation(p, 0, "q"); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw Error(name + ": " + gl.getProgramInfoLog(p)); const u = {}; for (let i = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i--;) { const {name: n, type} = gl.getActiveUniform(p, i), k = n.replace("[0]", ""); u[k] = [gl.getUniformLocation(p, n), type]; } return progs[name] = {p, u}; }
+  function tex(key, make) { if (texs.has(key)) return texs.get(key); const x = gl.createTexture(), v = make(); gl.bindTexture(gl.TEXTURE_2D, x); if (v.d) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RG16F, v.tw, v.th, 0, gl.RG, gl.FLOAT, v.d); else { gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, v); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); }
+    for (const [k, o] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, o); texs.set(key, x); if (texs.size > 30) { const old = texs.keys().next().value; gl.deleteTexture(texs.get(old)); texs.delete(old); } return x; }
+  function set(g, vals) { gl.useProgram(g.p); let slot = 0; for (const [k, v] of Object.entries(vals)) { const u = g.u[k]; if (!u) continue; const [l, ty] = u; if (ty === gl.SAMPLER_2D) { gl.activeTexture(gl.TEXTURE0 + slot); gl.bindTexture(gl.TEXTURE_2D, v); gl.uniform1i(l, slot++); } else if (ty === gl.FLOAT) typeof v === "number" ? gl.uniform1f(l, v) : gl.uniform1fv(l, v); else if (ty === gl.FLOAT_VEC2) gl.uniform2fv(l, v); else if (ty === gl.FLOAT_VEC3) gl.uniform3fv(l, v); else gl.uniform4fv(l, v); } }
+  const at = (i, n, size, off, step) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, size, gl.FLOAT, false, step, off); gl.vertexAttribDivisor(i, n); };
+  return gpu = {c, gl, tex, begin(w, h, q) { gl.viewport(0, 2000 - Math.round(h * q), Math.round(w * q), Math.round(h * q)); gl.enable(gl.SCISSOR_TEST); gl.scissor(0, 2000 - Math.round(h * q), Math.round(w * q), Math.round(h * q)); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); },
+    paint(name, fs, vals) { set(prog(name, COMMON + fs), vals); gl.bindBuffer(gl.ARRAY_BUFFER, quad); at(0, 0, 2, 0, 0); for (const i of [1, 2, 3]) gl.disableVertexAttribArray(i); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); },
+    copies(name, vs, fs, vals, data, n, add) { // many small pieces in one go: 12 numbers for each
+      if (!n) return; set(prog(name, fs, vs), vals); gl.bindBuffer(gl.ARRAY_BUFFER, quad); at(0, 0, 2, 0, 0); gl.bindBuffer(gl.ARRAY_BUFFER, many); gl.bufferData(gl.ARRAY_BUFFER, data.subarray(0, n * 12), gl.DYNAMIC_DRAW); for (const i of [1, 2, 3]) at(i, 1, 4, (i - 1) * 16, 48);
+      if (add) gl.blendFunc(gl.ONE, gl.ONE); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, n); if (add) gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); }};
+}
+const SHOW = {}, warm = () => { if (!SHOW[look.design]) return; const a = document.createElement("div"); a.innerHTML = STYLE[look.design]; const l = live(a, {amount: "1234567890.5"}, null), g = soft && GPU()?.gl; if (!g) return;
+  let ms = 1e3; for (let i = 0; i < 3; i++) { const from = performance.now(); l.t += .1; l.draw(); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, new Uint8Array(4)); ms = Math.min(ms, performance.now() - from); } if (ms > 60) soft = 0; else if (ms > 25) soft = Math.min(soft, .6);
+}; // gets the picture ready, so the first alert doesn't stutter, and measures how fast this computer is
+ let soft = 1; // 1: full picture, less: a slow computer gets a softer picture instead of a jerky one
+const rgb = s => { const m = s.trim().match(/^#(..)(..)(..)$/) ?? s.trim().match(/^#(.)(.)(.)$/)?.map(x => x + x); return m ? [1, 2, 3].map(i => parseInt(m[i].slice(-2), 16) / 255) : [1, 1, 1]; };
+function live(a, e, own) { // runs one animated overlay inside the alert a
+  const show = SHOW[look.design], [w, h] = show.size, c = a.querySelector("canvas"), g = c.getContext("2d"), cash = x => "₹" + x.amount.replace(/\.00$/, "");
+  const s = {t: own ? 0 : show.rest, sw: -1, out: -1, now: cash(e), next: "", bare: !e.message, bare2: false, last: 0, on: true, speed: 1, n: 0, q: 0, theme: null, col: null, seed: any(cash(e).length + (e.name?.length ?? 0) * 7) * 100, rest: show.rest};
+  const colours = () => { const v = getComputedStyle(a); return ["main", "pop", "dark", "light"].map(k => rgb(v.getPropertyValue("--" + k))); };
+  s.draw = () => { // one frame, exactly as it looks at this moment
+    const G = soft && GPU(); if (!G) { a.classList.add("flat"); return; }
+    if (s.theme !== a.dataset.theme) { s.theme = a.dataset.theme; s.aim = colours(); s.col ??= s.aim; }
+    s.fading = false; s.col = s.col.map((x, i) => x.map((v, j) => { const k = s.aim[i][j] - v; if (Math.abs(k) > .004) { s.fading = true; return v + k * .16; } return s.aim[i][j]; }));
+    if (!s.q || !s.n) s.q = Math.min(2, Math.max(.5, Math.ceil(c.getBoundingClientRect().width / w * devicePixelRatio * 4) / 4 || 1)); const q = s.q * soft, W = Math.round(w * q), H = Math.round(h * q); if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
+    const [cm, cp, cd, cl] = s.col, place = (text, bare) => { const f = write(text); return [f, show.number(f.w - 120, bare)]; }, [fa, ka] = place(s.now, s.bare), [fb, kb] = s.next ? place(s.next, s.bare2) : [fa, ka];
+    const u = {V: [q, 2000, w, h], S: [w, h], t: s.t, sw: s.sw, out_: s.out, rnd: s.seed, cm, cp, cd, cl, A: G.tex("n" + s.now, () => fa), B: G.tex("n" + (s.next || s.now), () => fb), ta: ka, tb: kb, za: [fa.w, fa.h], zb: [fb.w, fb.h]};
+    try { G.begin(w, h, q); show.draw(G, u, s, s.sw >= show.turn ? fb : fa, s.sw >= show.turn ? kb : ka); } catch (x) { console.error(x); soft = 0; a.classList.add("flat"); return; } g.clearRect(0, 0, W, H); g.drawImage(G.c, 0, 0, W, H, 0, 0, W, H); s.n++;
+  };
+  let used = 0; const tick = now => { if (!c.isConnected || a.live !== s) return; const d = Math.min(.1, (now - (s.last || now)) / 1000); s.last = now;
+    if (s.on) { s.t += d; if (s.sw >= 0) { s.sw += d; if (s.sw > show.swap) { s.now = s.next; s.bare = s.bare2; s.next = ""; s.sw = -1; } } if (s.out >= 0) s.out += d * s.speed; }
+    if (d && ++s.frames > 6) { used += d; if (s.frames === 18) { if (used / 12 > .045) { if (soft > .5) soft *= .6; else if (used / 12 > .08) { soft = 0; a.classList.add("flat"); return; } } s.frames = 6; used = 0; } }
+    if (s.on || s.fading || s.theme !== a.dataset.theme || !s.n) s.draw(); requestAnimationFrame(tick); };
+  s.frames = 0; s.pause = () => { s.on = false; }; s.play = () => { s.on = true; }; s.turn = x => { if (s.next) { s.now = s.next; s.bare = s.bare2; } s.next = cash(x); s.bare2 = !x.message; s.sw = 0; }; s.leave = v => { s.speed = v; s.out = 0; };
+  a.live = s; if (own === null) { s.on = false; s.draw(); } else requestAnimationFrame(tick); return s;
+}
+// Liquid gold: a drop falls, spreads into a frame, and the amount rises out of it.
+SHOW.gold = {size: [1000, 620], rest: 3.2, swap: 1.5, turn: .6, number: (w, bare) => { const k = Math.min(bare ? 1.36 : 1.24, 770 / w); return [500, bare ? 352 : 311, k, Math.max(9.5, 12.8 * k)]; }, draw(G, u, s) {
+  const t = s.t, o = Math.max(0, s.out), gone = s.out >= 0, drops = [], drop = (x, y, r, sx = 1, sy = 1) => drops.push(x, y, Math.max(.01, r), sx / sy);
+  // the drop that starts it, thrown droplets, and drips from the lower edge
+  const f = span(t, 0, .42); if (f < 1) { const y = -90 + 393 * f * f; drop(500, y, 46, 1 - .3 * f, 1 + .55 * f); drop(500, y - 70 - 60 * f, 20 * (1 - f * .5), 1 - .3 * f, 1 + .7 * f); }
+  for (let i = 0; i < 9; i++) { const k = span(t, .42, .95 + any(i) * .25); if (k > 0 && k < 1) { const a = i * 2.4 + any(i + 9) * .8, e = ease.out(k); drop(500 + Math.cos(a) * 445 * e, 303 + Math.sin(a) * 215 * e - Math.sin(k * 3.14) * 40, (15 + 9 * any(i + 5)) * (1 - .35 * k)); } }
+  if (t > 1.9 && !gone) for (let i = 0; i < 2; i++) { const T = t - 2.1 - i * 2.3, n = Math.floor(T / 4.6), k = T - n * 4.6; if (n >= 0) { const x = 150 + 700 * any(n * 3 + i + 1), g = span(k, 0, 1.3), fall = Math.max(0, k - 1.3); drop(x, 527 + 16 * ease.out(g) + 900 * fall * fall, 13 * ease.out(g) * (1 - span(fall, .25, .42) * .6), 1, 1 + .5 * g + 2 * fall); } }
+  while (drops.length < 56) drops.push(0, -999, .01, 1);
+  // m: how far the metal has become the number. Between two amounts it melts into a pool and rises again
+  let m = ease.io(span(t, .78, 1.55)); if (s.sw >= 0) m = s.sw < .6 ? 1 - ease.io(span(s.sw, 0, .56)) : ease.io(span(s.sw, .64, 1.35));
+  let open = ease.back(span(t, .4, 1.12)), fall = 0; if (gone) { m *= 1 - ease.io(span(o, 0, .5)); open *= 1 - ease.io(span(o, .22, .8)); fall = span(o, .8, 1.2); } // it gathers into one drop again and falls
+  G.paint("gold", GOLD, {...u, D: drops, m, open, pulse: s.sw >= 0 ? s.sw : t > .42 && t < 1.9 ? t - .42 : -1, fall, wide: s.sw >= .6 ? u.zb[0] * u.tb[2] - 120 * u.tb[2] : u.za[0] * u.ta[2] - 120 * u.ta[2], pick: s.sw >= .6 ? 1 : 0});
+}};
+const GOLD = `uniform vec4 D[14]; uniform float m, open, pulse, fall, wide, pick; out vec4 o;
+vec2 half_(){return mix(vec2(26,20),vec2(452,226),min(open,1.045));}
+float ring(vec2 p,out float along){vec2 c=p-vec2(500,300);float d=box(c,half_(),mix(20.,64.,clamp(open,0.,1.)));along=atan(c.y*1.9,c.x);float thin=mix(30.,7.,smoothstep(0.,1.,open));
+  float w=thin+1.8*sin(along*3.+t*1.1)+1.2*sin(along*7.-t*1.7)+7.*exp(-pow(abs(sin((along-t*.55)*.5)),2.)*26.)+5.*exp(-pow(abs(sin((along+2.2-t*.4)*.5)),2.)*40.);
+  if(pulse>=0.){float k=abs(sin(along*.5+1.57))*3.14;w+=7.*exp(-pow((k-pulse*3.4)*1.6,2.))*smoothstep(1.6,.9,pulse);}
+  return w*w-d*d;}
+float field(vec2 p){p.y-=fall*fall*560.;p.y=mix(p.y,303.+(p.y-303.)/(1.+fall*1.1),step(.001,fall));
+  float along,f=ring(p,along);f=mix(-9e4,f,smoothstep(.004,.05,open));
+  // the pool grows wide and flat, then the number stands up out of it
+  float a=smoothstep(0.,.42,m),up=smoothstep(.26,1.,m);up=up+.10*sin(up*6.283)*(1.-up);vec2 c=p-vec2(500,mix(303.,ta.y,a));vec2 z=vec2(p.x,ta.y+(p.y-ta.y)/max(up,.07));
+  float r=mix(ta.w*ta.w-num(A,ta,za,z).x,tb.w*tb.w-num(B,tb,zb,z).x,pick);r=mix(-3000.,r,smoothstep(.2,.45,m));
+  float here=smoothstep(0.,.12,open)*step(.0001,open)+step(.001,fall),w=1.+.05*sin(t*8.);vec2 e=c/vec2(mix(1.22,wide/128.,a)*w,mix(.8,.2,a)/w);float bl=4096.*min(here,1.)*(1.-smoothstep(.3,.56,m))-dot(e,e)-step(.56,m)*9e4;
+  f=smax(f,smax(bl,r,mix(260.,1.,smoothstep(.7,1.,m))),mix(1.,300.,step(m,.02)));
+  for(int i=0;i<14;i++){vec4 d=D[i];if(d.z<.1)continue;vec2 v=p-d.xy;v.x/=sqrt(d.w);v.y*=sqrt(d.w);f=smax(f,d.z*d.z-dot(v,v),420.);}
+  return f;}
+vec3 ramp(float v){vec3 k0=cp*vec3(.17,.09,.05)+cd*.10,k1=cp*vec3(.80,.64,.50),k3=mix(cp,vec3(1.,.97,.86),.72);vec3 c=mix(k0,k1,smoothstep(0.,.34,v));c=mix(c,cp*1.03,smoothstep(.3,.6,v));c=mix(c,k3,smoothstep(.58,.92,v));return mix(c,vec3(1.),smoothstep(.95,1.25,v));}
+float studio(vec3 r){float y=-r.y,a=r.x/(abs(r.z)+.55);float turn_=t*.22;
+  float v=.10+.34*smoothstep(-1.,-.05,y);v=mix(v,.05,smoothstep(-.02,.05,y)*smoothstep(.34,.06,y)); // the dark line of the horizon
+  v+=.42*smoothstep(.12,.45,y);
+  v+=1.05*smoothstep(.10,.0,abs(y-.62-.05*sin(turn_*2.)))*smoothstep(1.5,.2,abs(a-.25*sin(turn_)));
+  v+=.75*smoothstep(.16,.02,abs(a-.95*sin(turn_*1.7)))*smoothstep(-.25,.35,y);
+  v+=.55*smoothstep(.09,.0,abs(y+.42))*smoothstep(1.2,.1,abs(a+.4*cos(turn_*1.3)));
+  return v;}
+void main(){vec2 p=vec2(gl_FragCoord.x,V.y-gl_FragCoord.y)/V.x;float e=1.2;float f=field(p);
+  vec2 g=vec2(field(p+vec2(e,0))-field(p-vec2(e,0)),field(p+vec2(0,e))-field(p-vec2(0,e)))/(2.*e);
+  vec4 c=vec4(0);
+  // the dark lacquer inside the frame, with a soft light and the gold mirrored in it
+  vec2 pp=p;float d=box(pp-vec2(500,300),half_(),mix(20.,64.,clamp(open,0.,1.)));float inside=smoothstep(.8,-.8,d)*smoothstep(.02,.12,open);
+  if(inside>0.){vec2 u=(pp-vec2(500,300))/vec2(452,226);vec3 k=cd*(.62+.5*smoothstep(1.1,-1.,u.y));k+=cp*.05*smoothstep(1.2,.0,length(u*vec2(.8,1.2)));k+=mix(cp,vec3(1),.5)*.055*smoothstep(.22,.0,abs(u.x*.8+u.y*.45-.75*sin(t*.33)))*smoothstep(1.,-.6,u.y);
+    float base=ta.y+70.*ta.z+ta.w+7.;vec2 mp=vec2(pp.x+1.5*sin(pp.y*.18+t*1.6),2.*base-pp.y);if(pp.y>base){float mf=mix(ta.w*ta.w-num(A,ta,za,mp).x,tb.w*tb.w-num(B,tb,zb,mp).x,pick);mf=mix(-900.,mf,smoothstep(.6,1.,m));k+=cp*.20*smoothstep(-160.,260.,mf)*exp(-(pp.y-base)*.03);}
+    float glow=exp(min(f,0.)/2600.);k+=cp*glow*.15;c=vec4(k,1.)*inside*(.97);}
+  float gl=length(g)+1e-3,edge=clamp(f/gl*V.x+.5,0.,1.);
+  if(f>-200.&&edge>0.){float z=sqrt(max(f,0.));vec3 n=normalize(vec3(-g*.5,z*.92+.6));n.xy+=.05*(vec2(noise(p*.035+t*.35),noise(p*.035+40.-t*.3))-.5);n=normalize(n);
+    vec3 r=reflect(vec3(0,0,-1),n);r.x+=(p.x-500.)*.00042;r.y+=(p.y-300.)*.0006;float v=studio(r);vec3 k=ramp(v);float fr=pow(1.-max(n.z,0.),3.);k=mix(k,k*.55+cp*.12,fr*.7);k+=vec3(1.,.95,.8)*pow(max(dot(n,normalize(vec3(-.45,-.62,.64))),0.),70.)*.9;
+    c=mix(c,vec4(k,1.),edge);}
+  o=c;}
+`;
+// Dancing peacock: the bird looks up from behind an enamel plate, opens its fan, and the amount is inlaid in gold.
+// As with a real one, the loose barbs shiver while the eyes on the feathers stay still.
+const PLUMES = [[17, 452, 62, 2], [17, 470, 47, 0], [16, 404, 43, 0], [15, 340, 39, 0], [14, 280, 35, 0], [12, 222, 31, 0], [13, 172, 25, 1], [11, 136, 23, 1], [9, 102, 21, 1]].flatMap(([n, len, wide, kind], row) => Array.from({length: n}, (_, i) => ({g: (i / (n - 1) * 2 - 1) * (kind === 2 ? .9 : kind === 1 ? .9 : row % 2 ? 1 : .97), len: len + 10 * any(i + row * 31), wide, kind, row, seed: any(i * 3 + row * 17)})).sort((a, b) => Math.abs(b.g) - Math.abs(a.g)));
+const plumes = new Float32Array(PLUMES.length * 12);
+SHOW.mayur = {size: [1000, 920], rest: 3.4, swap: 1.8, turn: .7, words: [64, 76], number: (w, bare) => { const k = Math.min(bare ? .96 : .8, 740 / w); return [500, bare ? 776 : 742, k, Math.max(6.4, 8.8 * k / .8)]; }, draw(G, u, s) {
+  const t = s.t, o = Math.max(0, s.out), sw = s.sw, plate = ease.out(span(t, 0, .6)) * (1 - ease.io(span(o, .68, 1.24)));
+  const rise = ease.out(span(t, .3, .95)) * (1 - ease.io(span(o, .5, .95))), bow = sw >= 0 ? Math.sin(Math.PI * span(sw, .05, 1.15)) : 0, nod = Math.sin(Math.PI * span(t, 1.75, 2.35)) * .5, shake = Math.max(bow, sw >= 0 ? 1 - span(sw, 1.2, 1.8) : 0, span(t, .7, 1.2) * (1 - span(t, 1.8, 2.6)), Math.max(0, Math.sin(t * 1.15 - 1.2)) ** 6 * .8);
+  const sweep = ((t - .9) % 4.2) / 1.5 * 4.4 - 2.2;
+  PLUMES.forEach((f, i) => { const late = Math.abs(f.g) * .2 + (f.kind === 2 ? .09 : f.row * .02); let open = ease.back(span(t, .62 + late, 1.42 + late)) * (1 - ease.io(span(o, (f.kind === 2 ? 0 : .06) + (.2 - Math.abs(f.g) * .2), .56 + (.2 - Math.abs(f.g) * .2)))); if (sw >= 0) open *= 1 - .8 * ease.io(span(sw, .02, .5)) * (1 - ease.back(span(sw, .62 + late, 1.35 + late)));
+    const a = f.g * 1.66 * open + Math.sin(t * .8 + f.g * 2.2) * .018 + Math.sin(t * 46 + f.seed * 6) * .0035 * shake, up = ease.out(span(t, .42, 1)) * (1 - ease.io(span(o, .5, .95)));
+    plumes.set([500, 612 + 24 * (1 - up), a, f.len * (1 + .2 * Math.cos(a) ** 2) * (.55 + .45 * up) * up, f.wide * (.5 + .5 * Math.min(1, open + .3)), f.kind, f.row, f.seed, shake, Math.exp(-((a - sweep) ** 2) * 5), f.g, open], i * 12); });
+  if (rise > .01) G.copies("plume", PLUMEV, COMMON + PLUME, u, plumes, PLUMES.length);
+  const hx = 516 + 9 * Math.sin(t * .9) + 26 * bow, hy = 296 + 6 * Math.sin(t * 1.35) + 520 * (1 - rise) + 74 * bow + 16 * nod, P = [[486, 720], [628, 560 + 40 * bow], [404 - 26 * bow, 436 + 30 * bow], [hx, hy]].map(p => [p[0], Math.max(p[1], p[1] + (1 - rise) * 260)]), neck = [];
+  for (let i = 0; i < 14; i++) { const k = i / 13, m = 1 - k, b = [m * m * m, 3 * m * m * k, 3 * m * k * k, k * k * k]; neck.push(b.reduce((n, v, j) => n + v * P[j][0], 0), b.reduce((n, v, j) => n + v * P[j][1], 0), 23 + 66 * (1 - k) ** 1.5, k); }
+  const inlay = sw >= 0 ? sw < .7 ? 1 - ease.io(span(sw, 0, .5)) : ease.io(span(sw, .74, 1.55)) : ease.io(span(t, 1.05, 1.95)) * (1 - ease.io(span(o, 0, .45)));
+  G.paint("mayur", MAYUR, {...u, N: neck, plate, inlay, pick: sw >= .7 ? 1 : 0, wink: Math.max(0, 1 - Math.abs((t + 1.2) % 3.7 - .1) / .09), tilt: .16 * bow + .1 * nod + .03 * Math.sin(t * 1.1), crest: Math.sin(t * 2.1) * .035 + Math.sin(t * 40) * .02 * shake});
+}};
+const PLUMEV = `#version 300 es
+in vec2 q; layout(location=1) in vec4 a; layout(location=2) in vec4 b; layout(location=3) in vec4 c; uniform vec2 S; out vec2 l; flat out vec4 fb, fc; flat out vec2 fl;
+void main(){float W=b.x*1.45;l=vec2(q.x*W,(q.y*.5+.5)*(a.w+14.));float s=sin(a.z),o=cos(a.z);vec2 p=a.xy+vec2(l.x*o+l.y*s,l.x*s-l.y*o);fb=b;fc=c;fl=vec2(a.w,a.z);gl_Position=vec4(p.x/S.x*2.-1.,1.-p.y/S.y*2.,0,1);}`;
+const PLUME = `in vec2 l; flat in vec4 fb, fc; flat in vec2 fl; out vec4 o;
+void main(){float L=fl.x,W=fb.x,x=l.x,y=l.y,side=abs(x),k=fb.y,row=fb.z,seed=fb.w,shake=fc.x,hot=fc.y,th=fl.y;
+  float ir=.42*sin(th*2.6+t*.55+row*.7);vec3 green=hue(cm,-1.05+ir*.7)*1.12+cp*.10,gold=mix(cp,hue(cp,-.35),.35+ir*.5);vec4 c=vec4(0);
+  if(k>1.5){float v=y/L,w=W*sqrt(max(0.,sin(3.1416*min(pow(v,1.25),1.))))*1.1;float a=smoothstep(w,w-5.,side)*step(.02,v);float st=.7+.3*sin((y-side*1.2)*1.1+seed*9.);c=vec4((cd*(.35+.5*v)+green*.16*st*v),1.)*a*.97;o=c*smoothstep(.12,.62,fc.w);return;}
+  if(k>.5){float d=y>L-W?length(vec2(x,(y-L+W)*.92))-W:side-W*(.55+.45*y/L);float a=smoothstep(.8,-.8,d);float st=.75+.25*sin((y-side*.9)*1.5+seed*8.);vec3 g=mix(cd*.8+green*.12,green*.95,smoothstep(-W*.95,-2.,d));g=mix(g,gold*1.15,smoothstep(-5.5,-3.,d)*.85);g*=st*(.75+.6*hot);c=vec4(g,1.)*a;c.rgb*=1.-.55*smoothstep(L*.75,L*.3,y);o=c;return;}
+  // loose barbs on both sides of the stem
+  float jig=side*.05*shake*sin(t*61.+y*.31+seed*40.),s=y-side*1.3+jig,q=s/4.3+1.4*noise(vec2(s*.16,seed*90.)),id=floor(q),r1=h1(id+seed*331.+step(0.,x)*57.);
+  float env=mix(6.,W*.92,smoothstep(.12,.8,s/L))*(.62+.55*r1),strand=smoothstep(.52,.18,abs(fract(q)-.5)),a=strand*smoothstep(env,env*.6,side)*smoothstep(0.,40.,s)*(1.-smoothstep(L-W*1.2,L-W*.7,y));
+  vec3 bc=mix(green*.62,gold*.80,.16+.45*r1*smoothstep(.2,1.,side/max(env,1.)))*(.45+.62*y/L);c=vec4(bc,1.)*a;
+  float stem=smoothstep(2.3,.9,side)*step(y,L-W);c=mix(c,vec4(mix(cl,gold,.55)*.8,1.),stem);
+  // the eye
+  vec2 e=vec2(x,y-(L-W));float E=W*.74,Rp=length(e*vec2(1.,e.y>0.?.95:.78)),R=Rp/E,an=atan(e.x,e.y),aw=an+.06*sin(Rp*.16+seed*9.)+.035*shake*sin(t*57.+Rp*.2),f=smoothstep(.25,.75,.5+.5*sin(aw*40.+4.*noise(vec2(an*5.+seed*20.,seed))));
+  float far=W*(.96+.36*noise(vec2(floor(aw*6.4)*1.7,seed*50.+3.))),fr=smoothstep(far,far-W*.24,Rp)*(.35+.65*f)*smoothstep(-L,-L*.02,e.y+W*.2*0.);vec3 fc_=mix(green*.95,gold*.95,.25+.55*smoothstep(E,far,Rp))*(.62+.5*f)*(.85+.5*hot);c=mix(c,vec4(fc_,1.),fr*smoothstep(E*.7,E*.95,Rp));
+  float in_=smoothstep(1.03,.97,R);
+  if(in_>0.){float streak=.8+.2*sin(an*74.+seed*30.),sh=.5*sin(th*3.+t*.8+R*3.);vec3 copper=mix(cp*.52,hue(cp,-.55)*.62,.5+.5*sin(th*2.+t*.6))*(.62+.55*R)*(.82+.25*streak);vec3 g=green*(.9+.4*f);g=mix(g,copper*.75,smoothstep(.985,.95,R));g=mix(g,mix(green,cp,.35)*1.25*streak,smoothstep(.925,.895,R));g=mix(g,copper,smoothstep(.83,.79,R));
+    vec2 z=e/E;float R2=length((z-vec2(0,.03))*vec2(1.,1.06));g=mix(g,hue(cm,-.5+sh)*1.55+.05,smoothstep(.60,.55,R2));
+    float notch=.36*(1.-.42*exp(-pow((3.1416-abs(an))/.42,2.)));g=mix(g,mix(cd,hue(cm,.75),.45)*.85,smoothstep(notch+.03,notch-.01,length((z-vec2(0,.06))*vec2(1.,1.05))));
+    g*=.80+.55*hot;g+=cl*.30*hot*smoothstep(.6,.1,length(z-vec2(-.18,.24)));
+    c.rgb*=1.-.45*smoothstep(1.35,1.,R);c=mix(c,vec4(g,1.),in_);}
+  c.rgb*=mix(.70,1.04,smoothstep(1.,5.,row))*(1.+.10*sin(th*2.));o=c;}`;
+const MAYUR = `uniform vec4 N[14]; uniform float plate, inlay, pick, wink, tilt, crest; out vec4 o;
+vec3 metal(float v){vec3 c=mix(cp*vec3(.34,.22,.14),cp*vec3(.86,.72,.58),smoothstep(0.,.45,v));c=mix(c,mix(cp,vec3(1.,.97,.88),.75),smoothstep(.45,1.,v));return c;}
+void over(inout vec4 c,vec3 k,float a){c=mix(c,vec4(k,1.),a);}
+void main(){vec2 p=vec2(gl_FragCoord.x,V.y-gl_FragCoord.y)/V.x;vec4 c=vec4(0);
+  vec2 H=N[13].xy;
+  if(abs(p.x-500.)<150.&&p.y>H.y-130.&&p.y<724.){ // the bird
+    float sn=sin(tilt),cs=cos(tilt);vec2 h=p-H;h=vec2(h.x*cs+h.y*sn,h.y*cs-h.x*sn);
+    for(int i=0;i<9;i++){float a=(float(i)-4.4)*.185-.16+crest*(1.+.3*float(i));vec2 d=vec2(sin(a),-cos(a)),b=vec2(-6,-20),z=h-b;float len=66.-abs(float(i)-4.)*2.2,u=clamp(dot(z,d),0.,len);over(c,mix(cd,cm,.5),ink(length(z-d*u)-1.25));vec2 y=z-d*(len+5.);float s=dot(y,d),w=dot(y,vec2(-d.y,d.x));float tip=length(vec2(w*(1.5-.5*s/9.),s))-8.6;over(c,mix(hue(cm,-.35)*1.35,cp,.55*smoothstep(3.,-7.,s)),ink(tip));over(c,cd,ink(tip+5.6)*.75);}
+    float d=1e4,al=0.,sd=0.,ra=1.;for(int i=0;i<13;i++){vec4 A_=N[i],B_=N[i+1];vec2 v=B_.xy-A_.xy,w=p-A_.xy;float k=clamp(dot(w,v)/dot(v,v),0.,1.),r=mix(A_.z,B_.z,k);vec2 y=w-v*k;float e=length(y)-r;if(e<d){d=e;al=mix(A_.w,B_.w,k);sd=dot(y,normalize(vec2(-v.y,v.x)))/r;ra=r;}}
+    float hd=length(h*vec2(.86,1.05)-vec2(2,0))-28.;float body=min(d,hd);float cover=ink(body);
+    if(cover>0.){float n=hd<d?clamp(-h.x/34.,-1.,1.):sd;float z=sqrt(max(0.,1.-n*n));vec2 sc=vec2(asin(clamp(sd,-1.,1.))*ra/9.,al*46.);float rw=floor(sc.y);vec2 g=vec2(fract(sc.x+.5*mod(rw,2.))-.5,fract(sc.y));float tile=length(vec2(g.x,g.y-.1)*vec2(1.,.8));float edge=smoothstep(.62,.40,tile);
+      vec3 k=hue(cm,-.62*al*al+.7*n+.25*sin(t*.7+al*5.))*(.30+.95*z);k*=mix(1.,.72+.42*edge,smoothstep(.1,.35,z)*step(hd<d?1.:0.,.5));k+=hue(cm,-.8)*.75*pow(max(0.,dot(normalize(vec2(n,z)),normalize(vec2(.62,.6)))),14.)*(.7+.5*edge);k+=cl*.20*pow(max(0.,z*.8+n*.55),40.);
+      k*=mix(.42,1.,smoothstep(600.,470.,p.y));over(c,k,cover);}
+    vec2 b=h-vec2(27,3);float cv=b.x*b.x*.0042;float bk=max(max(-(b.y-cv+9.*(1.-b.x/36.)),b.y-cv-7.*(1.-b.x/36.)),max(-b.x-6.,b.x-36.));over(c,mix(mix(cd,vec3(.45,.42,.38),.55),cl*.75,smoothstep(3.,-8.,b.y-cv)),ink(bk));over(c,cd*.5,ink(abs(b.y-cv-.5)-.7)*step(-4.,b.x)*step(b.x,30.)*.8);
+    float up=length((h-vec2(8,-13))*vec2(.50,1.35)+vec2(0,.010*pow(h.x-8.,2.)))-6.2;over(c,cl,ink(up));float lo=length((h-vec2(8,9))*vec2(.55,1.2)-vec2(0,.013*pow(h.x-8.,2.)))-6.6;over(c,cl,ink(lo));
+    float band=length((h-vec2(10,-2))*vec2(.36,1.5))-7.2;over(c,cd*.55,ink(band));vec2 y=h-vec2(8,-2.5);y.y/=max(.08,1.-wink);over(c,mix(cp*.55,cd,.25),ink(length(y)-6.));over(c,vec3(.02),ink(length(y)-4.1));over(c,vec3(1),ink(length(y-vec2(-1.5,-1.7))-1.3)*(1.-wink));}
+  // the enamel plate
+  float w=446.*plate,hh=mix(9.,166.,smoothstep(.35,1.,plate));vec2 z=p-vec2(500,730);vec2 b=vec2(w,hh);float cr=min(34.,hh*.6);float d=box(z,b,3.);d=smax(d,cr-length(abs(z)-b),7.);
+  if(plate>.002){c.rgb*=1.-.55*exp(-max(d,0.)/16.)*step(0.,d);
+    if(d<2.){vec2 E=vec2(1.4,0);float dx=smax(box(z+E.xy,b,3.),cr-length(abs(z+E.xy)-b),7.)-smax(box(z-E.xy,b,3.),cr-length(abs(z-E.xy)-b),7.),dy=smax(box(z+E.yx,b,3.),cr-length(abs(z+E.yx)-b),7.)-smax(box(z-E.yx,b,3.),cr-length(abs(z-E.yx)-b),7.);vec2 n=vec2(dx,dy)/2.8;
+      vec2 u=z/vec2(446,166);vec3 k=mix(cd*.92+cm*.16,cd*.62,smoothstep(-1.,.9,u.y));
+      vec2 sc=vec2(z.x/46.,z.y/23.+t*.0);float rw=floor(sc.y);vec2 g=vec2(fract(sc.x+.5*mod(rw,2.))-.5,fract(sc.y)-1.);float rr=length(g*vec2(1.,.52));k+=hue(cm,-.6+.5*sin(t*.5+z.x*.006))*(.09*smoothstep(.03,.0,abs(rr-.49))+.07*smoothstep(.17,.13,rr)+.03*smoothstep(.36,.0,rr))*smoothstep(.15,1.,length(u*vec2(.95,.8)));
+      k+=mix(cm,vec3(1),.35)*.12*smoothstep(.16,.0,abs(u.x+u.y*.25-(mod(t*.42,3.4)-1.7)));
+      float rim=smoothstep(-10.5,-9.2,d),pf=(d+5.)/5.;vec2 rn=n*pf;float v=.42-.62*rn.y-.25*rn.x+.45*smoothstep(.12,.0,abs(fract(z.x/900.+z.y/900.-t*.16)-.5));k=mix(k,metal(v),rim);k=mix(k,metal(.55-.4*n.y),smoothstep(1.3,.6,abs(d+18.))*.9);
+      vec2 e=vec2(.9,0);vec2 na=num(A,ta,za,p),nb=num(B,tb,zb,p),q=mix(na,nb,pick);float th=mix(ta.w,tb.w,pick),dist=sqrt(max(q.x,0.)),on=smoothstep(inlay*1.03,inlay*1.03-.012,q.y+.0001);
+      float gx=mix(num(A,ta,za,p+e.xy).x-num(A,ta,za,p-e.xy).x,num(B,tb,zb,p+e.xy).x-num(B,tb,zb,p-e.xy).x,pick),gy=mix(num(A,ta,za,p+e.yx).x-num(A,ta,za,p-e.yx).x,num(B,tb,zb,p+e.yx).x-num(B,tb,zb,p-e.yx).x,pick);vec2 gn=vec2(gx,gy)/(3.6*th);
+      k*=1.-.5*on*smoothstep(th+9.,th,dist);float gv=.60-.50*gn.y-.22*gn.x+.34*smoothstep(.055,.0,abs(fract(p.x/900.+p.y/1500.-t*.2)-.5));k=mix(k,metal(gv),ink(dist-th)*on);k+=cp*.10*on*exp(-max(dist-th,0.)/11.);
+      float head=exp(-pow((q.y-inlay)*60.,2.))*step(.001,inlay)*step(inlay,.999);k+=cl*1.2*head*exp(-dist/7.);
+      over(c,k,ink(d));}}
+  o=c;}
+`;
+// Fireworks: a rocket bursts, its light opens a night sky over a palace, and a sparkler writes the amount.
+const sparks = new Float32Array(2600 * 12); let sparkN = 0;
+const spark = (x, y, dx, dy, w, b, c) => { if (sparkN < 2600 && b > .01) sparks.set([x, y, dx, dy, w, b, 0, 0, c[0], c[1], c[2], 1], sparkN++ * 12); };
+const turned = (c, a) => { const k = .57735, s = Math.sin(a), o = Math.cos(a), d = (c[0] + c[1] + c[2]) * k * k * (1 - o), x = [k * (c[2] - c[1]), k * (c[0] - c[2]), k * (c[1] - c[0])]; return c.map((v, i) => Math.max(0, v * o + x[i] * s + d)); };
+const lit = (c, k = .35) => { const m = Math.max(...c, .01); return c.map(v => v / m * (1 - k) + k); };
+// kind 0: round, 1: two rings, 2: golden willow, 3: crackling
+function burst(age, x, y, size, n, c, c2, kind, seed) {
+  const life = kind === 2 ? 2.3 : 1.6; if (age < 0 || age > life) return 0; const drag = kind === 2 ? 1.7 : 2.6, fall = kind === 2 ? 95 : 62, at = a => [(1 - Math.exp(-drag * a)) / (1 - Math.exp(-drag * 1.2)), fall * a * a];
+  const [r1, g1] = at(age), back = Math.max(0, age - (kind === 2 ? .34 : .13)), [r0, g0] = at(back), fade = (1 - age / life) ** 1.4;
+  for (let i = 0; i < n; i++) { const z = 1 - 2 * (i + .5) / n, a = i * 2.39996 + seed, f = Math.sqrt(1 - z * z), k = kind === 1 ? (i % 2 ? .55 : 1) : .86 + .28 * any(i + seed * 7), vx = Math.cos(a) * (kind === 1 ? 1 : f) * k * size, vy = Math.sin(a) * (kind === 1 ? .92 : f) * k * size;
+    let b = fade * (.75 + .6 * any(i * 5 + seed)); if (age > life * .45) b *= .35 + .9 * any(Math.floor(age * 22) * 3.1 + i); if (kind === 3 && age > .55) b *= any(Math.floor(age * 30) + i * 7.7) > .6 ? 2.6 : .1;
+    const X = x + vx * r1, Y = y + vy * r1 + g1; spark(X, Y, x + vx * r0 - X, y + vy * r0 + g0 - Y, kind === 2 ? 1.9 : 2.5, b, kind === 1 && i % 2 ? c2 : age < .16 ? c.map(v => v * .4 + .6) : c); }
+  return Math.exp(-age * 3.2) * Math.min(1, age * 30);
+}
+const PLACES = [[150, 170, 165], [850, 160, 175], [905, 395, 125], [95, 400, 120], [250, 96, 135], [765, 92, 140]];
+SHOW.aatish = {size: [1000, 720], rest: 3.55, swap: 1.75, turn: .6, words: [72, 78], number: (w, bare) => { const k = Math.min(1.16, 750 / w); return [500, bare ? 342 : 318, k, Math.max(5, 6.4 * k)]; }, draw(G, u, s, f, k) {
+  const t = s.t, o = Math.max(0, s.out), sw = s.sw, [cm, cp, , cl] = s.col, tones = [lit(cp, .2), lit(cm, .25), lit(turned(cm, .55), .25), lit(turned(cm, -.6), .25), lit(cl, .5)], L = [], C = [], flash = (x, y, b, c) => { if (b > .01 && L.length < 24) { L.push(x, y, 0, 0); C.push(c[0], c[1], c[2], b); } };
+  u.hush = sw >= 0 ? Math.max(1 - span(sw, 0, .3), span(sw, .5, .8)) : span(t, .8, 1.25) * (1 - span(o, 0, .25)); sparkN = 0; const rocket = (a, x, y0, y1) => { if (a <= 0 || a >= 1) return; const e = 1 - (1 - a) ** 1.7, y = y0 + (y1 - y0) * e; spark(x, y, 0, 90 * (1 - a) + 20, 8, 2.2, [1, .95, .8]); for (let i = 0; i < 90; i++) { const g = i / 90, yy = y + g * 300 * (1.15 - a), q = any(i * 3 + Math.floor(t * 40)); spark(x + (q - .5) * 46 * g + Math.sin(yy * .05) * 3, yy, 0, 14, 2.4, (1 - g) * 1.9 * any(i + Math.floor(t * 50)), i % 3 ? tones[0] : tones[4]); } };
+  rocket(span(t, 0, .5), 500, 760, 318); flash(500, 318, burst(t - .5, 500, 318, 400, 230, tones[0], tones[4], 0, 1) * 1.6, tones[0]); burst(t - .56, 500, 318, 250, 90, tones[1], tones[4], 0, 4);
+  if (sw >= 0) { rocket(span(sw, .05, .6), 500, 640, 318); flash(500, 318, burst(sw - .6, 500, 318, 380, 170, tones[1], tones[0], 0, 7), tones[1]); }
+  for (let n = Math.max(0, Math.floor((t - 1.35 - 2.4) / .8)); n <= (t - 1.35) / .8; n++) { if (s.out >= 0 && 1.35 + n * .8 > t - o) continue; const [x, y, r] = PLACES[(n * 5 + Math.floor(n / 6)) % 6], c = tones[n % 4], T = t - 1.35 - n * .8, X = x + 40 * (any(n + 3) - .5), Y = y + 36 * (any(n + 8) - .5); flash(X, Y, burst(T, X, Y, r, 84, c, tones[(n + 1) % 5], n % 4 === 1 ? 2 : n % 4 === 2 ? 1 : n % 4 === 3 ? 3 : 0, n), c); }
+  if (s.out >= 0) for (let i = 0; i < 4; i++) { const [x, y, r] = PLACES[i], T = o - .05 - i * .1; flash(x, y, burst(T, x, y, r * 1.15, 80, tones[i], tones[4], i % 2 ? 0 : 2, i + 20), tones[i]); }
+  const sky = ease.out(span(t, .5, 1.15)) * (1 - ease.io(span(o, .62, 1.12))), lamps = span(t, .85, 1.7); while (L.length < 24) { L.push(0, 0, 0, 0); C.push(0, 0, 0, 0); }
+  const iris = sky * 640; G.paint("night", NIGHT, {...u, L, C, iris, lamps, P: G.tex("palace", palace)});
+  G.copies("spark", SPARKV, SPARK, u, sparks, sparkN, true); sparkN = 0;
+  let done = sw >= 0 ? sw < .6 ? 1 : ease.io(span(sw, .66, 1.6)) : ease.io(span(t, .85, 1.95)), burn = sw >= 0 && sw < .6 ? 1 - span(sw, 0, .22) : s.out >= 0 ? 1 - span(o, .02, .24) : 1;
+  const [from, to] = sw >= 0 ? [sw - .66, .94] : [t - .85, 1.1], P = f.path, at = g => P[Math.min(P.length - 1, Math.max(0, Math.floor(g * P.length)))], place = q => [k[0] + q[0] * k[2], k[1] + q[1] * k[2]];
+  if (from > 0 && from < to + .7) for (let i = 0; i < 300; i++) { const e = i / 300 * to, a = from - e; if (a < 0 || a > .62) continue; const [x, y] = place(at(ease.io(e / to))), h = any(i * 7.3) * 6.283, v = 60 + 210 * any(i * 3.1), g = 1 - Math.exp(-3 * a), X = x + Math.cos(h) * v * g / 2, Y = y + Math.sin(h) * v * g / 2 + 210 * a * a; spark(X, Y, -Math.cos(h) * 13 * (1 - a), -Math.sin(h) * 13 * (1 - a) - 60 * a * .12, 1.5, (1 - a / .62) * 1.8, i % 3 ? tones[0] : tones[4]); }
+  if (from > 0 && from < to) { const [x, y] = place(at(done)); for (let i = 0; i < 26; i++) { const h = any(i + Math.floor(t * 60) * 1.7) * 6.283, r = 14 + 44 * any(i * 2.2 + Math.floor(t * 60)); spark(x + Math.cos(h) * r, y + Math.sin(h) * r, -Math.cos(h) * r * .7, -Math.sin(h) * r * .7, 1.4, 1.5, tones[4]); } spark(x, y, 0, .1, 20, 1.6, tones[4]); }
+  if (done >= 1 && burn === 1) for (let i = 0; i < 46; i++) { const T = t * 1.15 + any(i) * 9, n = Math.floor(T), a = T - n; const [x, y] = place(at(any(n * 13.7 + i * 5.1))); spark(x + (any(n + i * 3) - .5) * 30 * a, y + 46 * a * a, 0, -5 * a - 1, 1.5, (1 - a) * 1.5 * (.5 + any(i + Math.floor(t * 24))), i % 2 ? tones[0] : tones[4]); }
+  const dead = sw >= 0 && sw < 1.1 ? sw : s.out >= 0 ? o : -1; if (dead > 0) { const old = sw >= 0 ? write(s.now) : f, z = sw >= 0 ? SHOW.aatish.number(old.w - 120, s.bare) : k; for (let i = 0; i < 520; i++) { const q = old.path[Math.floor(i / 520 * old.path.length)], a = dead - .02 - .1 * any(i), l = .6 + .5 * any(i * 2.7); if (a < 0 || a > l) continue; const h = any(i * 9.1) * 6.283, v = 130 * any(i * 4.4), g = 1 - Math.exp(-2.6 * a), X = z[0] + q[0] * z[2] + Math.cos(h) * v * g, Y = z[1] + q[1] * z[2] + Math.sin(h) * v * g * .7 + 330 * a * a; spark(X, Y, -Math.cos(h) * 6, -5 - 34 * a, 1.8, (1 - a / l) * 1.7, i % 4 ? tones[0] : tones[4]); } }
+  if (s.out > .95) spark(500, 318, 0, .1, 26 * (1 - span(o, .95, 1.35)) + .1, 1.8 * (1 - span(o, 1, 1.35)), tones[4]);
+  G.paint("script", SCRIPT, {...u, done, burn, iris, pick: sw >= .6 ? 1 : 0}); G.copies("spark", SPARKV, SPARK, u, sparks, sparkN, true);
+}};
+function palace() { // red: walls, green: windows, blue: strings of lamps
+  const c = document.createElement("canvas"); c.width = 1840; c.height = 320; const g = c.getContext("2d"), wall = [], win = []; g.fillStyle = "#000"; g.fillRect(0, 0, 1840, 320); g.scale(2, 2); const Y = 160;
+  const add = (l, f) => { const p = new Path2D(); f(p); l.push(p); }, block = (x, w, h) => add(wall, p => p.rect(x - w / 2, Y - h, w, h));
+  const dome = (x, y, r) => add(wall, p => { p.moveTo(x - r * .82, y); p.bezierCurveTo(x - r * 1.35, y - r * .7, x - r * .55, y - r * 1.25, x, y - r * 1.75); p.bezierCurveTo(x + r * .55, y - r * 1.25, x + r * 1.35, y - r * .7, x + r * .82, y); p.closePath(); p.rect(x - .8, y - r * 2.35, 1.6, r * .7); p.moveTo(x + 2, y - r * 2); p.arc(x, y - r * 2, 2, 0, 7); });
+  const arch = (x, y, w, h) => add(win, p => { p.moveTo(x - w / 2, y); p.lineTo(x - w / 2, y - h * .55); p.quadraticCurveTo(x - w / 2, y - h * .85, x, y - h); p.quadraticCurveTo(x + w / 2, y - h * .85, x + w / 2, y - h * .55); p.lineTo(x + w / 2, y); p.closePath(); });
+  const kiosk = (x, h, r) => { block(x - r * .62, 2.4, h + r * 1.1); block(x + r * .62, 2.4, h + r * 1.1); add(wall, p => p.rect(x - r, Y - h - r * 1.1 - 2.5, r * 2, 3)); dome(x, Y - h - r * 1.1 - 2, r * .82); };
+  block(460, 900, 30); for (const m of [-1, 1]) { block(460 + m * 130, 150, 46); block(460 + m * 236, 44, 74); dome(460 + m * 236, Y - 74, 19); block(460 + m * 330, 130, 38); block(460 + m * 420, 36, 58); dome(460 + m * 420, Y - 58, 14); for (const x of [84, 128, 172]) kiosk(460 + m * x, 46, 9); for (const x of [290, 330, 370]) kiosk(460 + m * x, 38, 7); for (let i = 0; i < 8; i++) arch(460 + m * (66 + i * 18.2), Y - 8, 10, 25); for (let i = 0; i < 7; i++) arch(460 + m * (276 + i * 18), Y - 6, 9, 20); arch(460 + m * 236, Y - 10, 20, 30); arch(460 + m * 236, Y - 50, 9, 15); arch(460 + m * 420, Y - 8, 15, 26); arch(460 + m * 420, Y - 40, 7, 11); }
+  block(460, 104, 66); block(460, 58, 76); dome(460, Y - 76, 27); for (const m of [-1, 1]) kiosk(460 + m * 42, 66, 8); arch(460, Y - 8, 34, 46); for (const m of [-1, 1]) { arch(460 + m * 33, Y - 8, 15, 32); arch(460 + m * 33, Y - 45, 9, 15); } arch(460, Y - 57, 10, 14);
+  g.fillStyle = "#f00"; for (const p of wall) g.fill(p); g.globalCompositeOperation = "lighter"; g.fillStyle = "#0f0"; for (const p of win) g.fill(p); g.strokeStyle = g.shadowColor = "#00f"; g.lineCap = "round"; g.lineWidth = 1.5; g.setLineDash([0, 4.6]); for (const b of [0, 9]) { g.shadowBlur = b; for (const p of wall) g.stroke(p); g.setLineDash([0, 4.6]); } return c;
+}
+const WORDS = `float words(vec2 p){return (smoothstep(52.,72.,p.y)*smoothstep(210.,190.,p.y)+smoothstep(396.,410.,p.y)*smoothstep(506.,490.,p.y))*smoothstep(440.,385.,abs(p.x-500.));}`; // where the words are: what flies behind them is dimmed
+const SPARKV = `#version 300 es
+in vec2 q; layout(location=1) in vec4 a; layout(location=2) in vec4 b; layout(location=3) in vec4 c; uniform vec2 S; out vec2 l, at; flat out vec3 k; flat out vec2 z;
+void main(){float n=length(a.zw),w=b.x*3.2;vec2 d=n>.2?a.zw/n:vec2(0,1),s=vec2(-d.y,d.x);l=vec2(q.x*w,mix(-w,n+w,q.y*.5+.5));vec2 p=a.xy+s*l.x+d*l.y;k=c.rgb*b.y;at=p;z=vec2(n,b.x);gl_Position=vec4(p.x/S.x*2.-1.,1.-p.y/S.y*2.,0,1);}`;
+const SPARK = `#version 300 es
+precision highp float; in vec2 l, at; flat in vec3 k; flat in vec2 z; uniform float hush; out vec4 o;
+${WORDS}
+void main(){float y=clamp(l.y,0.,z.x),d=length(vec2(l.x,l.y-y))/z.y,tail=1.-.85*y/max(z.x,1.);float g=(exp(-d*d*2.2)+.10*exp(-d*.9)*smoothstep(3.2,1.6,d))*tail;vec3 c=k*g+vec3(1.)*max(0.,g*max(k.r,max(k.g,k.b))-.75)*.8;c=min(c,1.)*(1.-.92*hush*words(at));o=vec4(c,max(c.r,max(c.g,c.b)));}`;
+const NIGHT = `${WORDS}
+uniform float hush; uniform vec4 L[6], C[6]; uniform float iris, lamps; uniform sampler2D P; out vec4 o;
+vec3 town(vec2 p,float soft){vec2 u=vec2((p.x-40.)/920.,(p.y-468.)/160.);if(u.y<0.||u.y>1.)return vec3(0);return texture(P,u).rgb;}
+void main(){vec2 p=vec2(gl_FragCoord.x,V.y-gl_FragCoord.y)/V.x,m=p-vec2(500,360);float d=box(m,vec2(460,314),48.),r=length(p-vec2(500,318)),in_=ink(d)*smoothstep(iris,iris-14.,r+10.*noise(p*.03+t));if(iris<1.||in_<=0.){o=vec4(0);return;}
+  float v=clamp((p.y-46.)/582.,0.,1.);vec3 k=mix(cd*.62,mix(cd,cm,.36),pow(v,2.1));vec3 li=vec3(0);float calm=1.-.62*smoothstep(1.,.55,length((p-vec2(500,300))/vec2(430,250)));for(int i=0;i<6;i++)li+=C[i].rgb*C[i].w*(.55*exp(-length(p-L[i].xy)/85.)+.22*exp(-length(p-L[i].xy)/260.));
+  vec2 g=p/19.;vec2 id=floor(g);float h=h2(id);if(h>.84){vec2 q=fract(g)-.5-.55*(vec2(h2(id+3.),h2(id+7.))-.5);k+=cl*(.35+.65*pow(.5+.5*sin(t*(1.+3.*h2(id+9.))+h*60.),2.))*exp(-dot(q,q)*190.)*(1.-v*.8)*(1.-.9*hush*words(p));}
+  float sm=fbm(p*vec2(.006,.009)+vec2(t*.035,-t*.02));k+=li*(.32+1.1*sm*sm)*calm*(1.-.5*hush*words(p));k+=mix(cd,cm,.5)*.16*sm*v;
+  float water=smoothstep(627.,629.,p.y);vec2 q=p;if(p.y>628.){float y=p.y-628.;q=vec2(p.x+(1.2+y*.13)*sin(y*.75-t*2.6+p.x*.02)+2.*sin(p.x*.05+t),628.-y*2.6);k=mix(cd*.55,mix(cd,cm,.3),exp(-y*.05))+li*.55*(.5+.5*sin(y*1.4+sin(p.x*.06+t)*2.-t*3.));}
+  vec3 T=town(q,0.);float on=smoothstep(0.,.10,lamps*1.12-abs(p.x-500.)/460.),dim=mix(1.,.62,water);vec3 wall=cd*.34+mix(cd,cm,.5)*.22*smoothstep(500.,628.,q.y)+li*.16+cp*.10*on;k=mix(k,wall,T.r*mix(1.,.75,water));
+  float tw=.8+.2*sin(t*5.+floor(p.x/4.6)*1.9);k+=T.g*on*dim*mix(cp,vec3(1.,.8,.5),.25)*.72*(.75+.25*h2(floor(vec2(p.x/18.,1.))));k+=T.b*on*dim*tw*mix(cp,cl,.45)*1.05;k+=cp*.10*on*exp(-abs(p.y-606.)/46.)*(1.-water);
+  k=mix(k,mix(cp,cl,.3)*.95,smoothstep(1.4,.5,abs(d+2.4))*.75);float ring=smoothstep(26.,0.,abs(iris-r-6.))*step(iris,630.);k+=mix(cp,cl,.5)*ring*.9;o=vec4(min(k,1.),1.)*in_;}`;
+const SCRIPT = `uniform float done, burn, iris, pick; out vec4 o;
+void main(){vec2 p=vec2(gl_FragCoord.x,V.y-gl_FragCoord.y)/V.x;if(abs(p.y-318.)>190.||burn<=0.){o=vec4(0);return;}vec2 q=pick>.5?num(B,tb,zb,p):num(A,ta,za,p);float w=pick>.5?tb.w:ta.w,d=sqrt(max(q.x,0.)),on=smoothstep(done*1.02,done*1.02-.01,q.y);
+  float fl=noise(vec2(q.y*160.,t*9.)),age=clamp((done*1.02-q.y)*9.,0.,1.),ww=w*(.92+.16*fl);float core=ink(d-ww),in2=smoothstep(ww,ww*.25,d);vec3 edge=mix(cp,cl,.12),k=mix(edge,mix(cl,vec3(1),.6),max(in2*.85,1.-age));k*=.94+.12*fl;
+  float run=exp(-pow((fract(q.y-t*.22)-.5)*22.,2.));k+=vec3(1)*run*.35*in2;float glow=(.62*exp(-max(d-ww,0.)/8.)+.24*smoothstep(.97,1.,done)*smoothstep(68.,36.,d)*exp(-max(d-ww,0.)/30.))*(.85+.3*fl);vec3 G=mix(cp,cm,.18)*glow;vec4 c=vec4(G,max(G.r,max(G.g,G.b)));c=mix(c,vec4(min(k,1.),1.),core);o=c*on*burn;}`;
+for (const k in SHOW) STYLE[k] = `<canvas class="live" aria-hidden="true"></canvas>${P.top}${P.name}${P.amount}${P.message}`;
 const LOOKS = {
-  design: {classic: "Classic card", ticker: "News banner", coin: "Gold coin", chat: "Chat", comic: "Comic", neon: "Neon sign", receipt: "Receipt", board: "Railway board", rangoli: "Rangoli", words: "Big words",
+  design: {gold: "Liquid gold", mayur: "Dancing peacock", aatish: "Fireworks",
+    classic: "Classic card", ticker: "News banner", coin: "Gold coin", chat: "Chat", comic: "Comic", neon: "Neon sign", receipt: "Receipt", board: "Railway board", rangoli: "Rangoli", words: "Big words",
     truck: "Painted truck", auto: "Auto rickshaw", postcard: "Postcard", kite: "Kite", arcade: "Arcade game", cassette: "Cassette", news: "Newspaper", mini: "Small bar",
     soundbox: "Payment speaker", shagun: "Shagun envelope", matchbox: "Matchbox", poster: "Film poster", warli: "Warli art", chaiglass: "Glass of chai", samosa: "Samosa", led: "LED sign", diya: "Diya", holi: "Holi colours", eid: "Eid moon", xmas: "Christmas tree", cake: "Birthday cake", pumpkin: "Pumpkin", ghost: "Ghost", scroll: "Quest scroll", battle: "Game battle", cyber: "Cyberpunk", card: "Trading card", jersey: "Cricket jersey", score: "Scoreboard", tv: "Old TV", window: "Old computer", vinyl: "Vinyl record", clapper: "Clapperboard", boarding: "Boarding pass", chalk: "Chalkboard", terminal: "Terminal", cat: "Cat", sakura: "Cherry blossom", planet: "Planet", balloon: "Hot-air balloon", glass: "Glass", line: "Thin lines", highway: "Highway sign", heart: "Heart"},
   theme: {original: "Original", green: "Green", marigold: "Marigold", pink: "Pink", blue: "Blue", purple: "Purple", red: "Red", peacock: "Peacock", chai: "Chai", lime: "Lime", gold: "Gold", black: "Black", tricolour: "Tricolour"},
   animation: {own: "Built-in", drop: "Drop", pop: "Pop", flip: "Flip", swing: "Swing", spin: "Spin", coins: "Coin rain"}};
 // The size of each template on the stream. A longer message is made smaller, so the box never changes for a template.
-const BOX = {classic: [680, 366], ticker: [1000, 234], coin: [640, 610], chat: [740, 380], comic: [840, 590], neon: [800, 584], receipt: [680, 545], board: [860, 460], rangoli: [660, 720], words: [880, 560],
+const BOX = {gold: [1000, 640], mayur: [1000, 920], aatish: [1000, 720],
+  classic: [680, 366], ticker: [1000, 234], coin: [640, 610], chat: [740, 380], comic: [840, 590], neon: [800, 584], receipt: [680, 545], board: [860, 460], rangoli: [660, 720], words: [880, 560],
   truck: [880, 536], auto: [700, 512], postcard: [880, 472], kite: [660, 692], arcade: [860, 524], cassette: [820, 532], news: [820, 640], mini: [620, 200],
   soundbox: [826, 552], shagun: [886, 490], matchbox: [846, 513], poster: [686, 694], warli: [906, 563], chaiglass: [706, 697], samosa: [706, 690], led: [906, 565], diya: [786, 688], holi: [906, 632], eid: [726, 739], xmas: [726, 841], cake: [826, 606], pumpkin: [766, 774], ghost: [726, 741], scroll: [846, 547], battle: [906, 533], cyber: [926, 497], card: [586, 630], jersey: [746, 767], score: [906, 509], tv: [906, 654], window: [846, 533], vinyl: [926, 580], clapper: [866, 698], boarding: [946, 404], chalk: [866, 550], terminal: [906, 557], cat: [766, 721], sakura: [906, 450], planet: [866, 683], balloon: [726, 862], glass: [926, 330], line: [1000, 402], highway: [866, 546], heart: [820, 700]};
 let look = {theme: "original", design: "classic", animation: "own"}, changed = 0, saved = 0, busy = false, unsaved = false;
@@ -806,17 +1096,19 @@ function squares(p, text, size, scale, room) { // draws the text very small and 
   p.replaceChildren(c); p.setAttribute("aria-label", text);
 }
 // For search: the kinds a template belongs to | other words people may type
-const FIND = {classic: "Simple|card box plain", ticker: "Screens|breaking tv bottom lower third strip", coin: "Games and sport|gold money rupee spin", chat: "Screens|message bubble phone sms text", comic: "Retro|pow boom cartoon superhero burst", neon: "Retro|light glow night bar tube", receipt: "Paper|bill printer shop total", board: "Retro,India|train station flap split airport", rangoli: "India,Festivals|flower mandala diwali pongal kolam रंगोली", words: "Simple|text bold letters outline",
+const FIND = {gold: "Animated overlays,Simple|liquid molten metal luxury rich premium wedding सोना", mayur: "Animated overlays,India,Nature|mor bird feather dance national मोर", aatish: "Animated overlays,India,Festivals|diwali new year night sparkler palace crackers patakha rocket आतिशबाज़ी पटाखे",
+  classic: "Simple|card box plain", ticker: "Screens|breaking tv bottom lower third strip", coin: "Games and sport|gold money rupee spin", chat: "Screens|message bubble phone sms text", comic: "Retro|pow boom cartoon superhero burst", neon: "Retro|light glow night bar tube", receipt: "Paper|bill printer shop total", board: "Retro,India|train station flap split airport", rangoli: "India,Festivals|flower mandala diwali pongal kolam रंगोली", words: "Simple|text bold letters outline",
   truck: "India|horn ok please lorry ट्रक", auto: "India|tuk tuk taxi meter yellow ऑटो", postcard: "Paper|letter mail stamp travel", kite: "India,Festivals,Nature|patang sankranti uttarayan sky पतंग", arcade: "Games and sport,Retro|pixel 8-bit coin", cassette: "Retro|tape music 80s 90s", news: "Paper,Retro|headline press daily", mini: "Simple|pill minimal tiny",
   soundbox: "India,Screens|sound box shop machine", shagun: "India,Festivals,Paper|lifafa wedding gift shaadi शगुन", matchbox: "India,Retro|matches vintage label fire", poster: "India,Retro|movie bollywood cinema hero", warli: "India|tribal folk painting dance", chaiglass: "India,Food|tea cutting drink hot चाय", samosa: "India,Food,Cute|snack street face समोसा", led: "Screens|dots matrix bus display lights",
   diya: "India,Festivals|diwali deepavali lamp light दीया दिवाली", holi: "India,Festivals|colors splash paint होली", eid: "Festivals|ramadan lantern mubarak night ईद", xmas: "Festivals,Nature|winter star santa", cake: "Festivals,Food|candles party anniversary", pumpkin: "Festivals|halloween spooky scary", ghost: "Cute,Festivals|halloween spooky boo", scroll: "Games and sport,Paper|fantasy medieval rpg seal", battle: "Games and sport,Retro|rpg fight hp dialog", cyber: "Games and sport,Screens|glitch future sci-fi",
   card: "Games and sport|collect star rare", jersey: "Games and sport,India|shirt team player blue", score: "Games and sport|cricket stadium floodlight ground", tv: "Retro,Screens|television crt antenna", window: "Retro,Screens|pc 95 error dialog", vinyl: "Retro|music lp disc sleeve", clapper: "Retro|film movie director scene action", boarding: "Paper|flight ticket travel plane airport", chalk: "Food|blackboard cafe menu school", terminal: "Screens|code hacker command",
   cat: "Cute|kitten animal billi", sakura: "Nature|japan anime flower spring sakura", planet: "Nature|space saturn stars galaxy", balloon: "Nature,Cute|sky travel", glass: "Simple,Screens|transparent clear modern minimal", line: "Simple|elegant wedding minimal", highway: "India|road street arrow green", heart: "Cute|love valentine pink"};
-const KINDS = ["India", "Festivals", "Games and sport", "Retro", "Screens", "Paper", "Food", "Cute", "Nature", "Simple"];
+const KINDS = ["Animated overlays", "India", "Festivals", "Games and sport", "Retro", "Screens", "Paper", "Food", "Cute", "Nature", "Simple"];
 function find(text, kind) { // the templates that have every typed word
   const words = text.toLowerCase().split(/[\s,]+/).filter(Boolean);
   return Object.keys(LOOKS.design).filter(k => { const [kinds, more] = FIND[k].split("|"); return (!kind || kinds.split(",").includes(kind)) && words.every(w => `${LOOKS.design[k]} ${kinds} ${more}`.toLowerCase().split(/[\s,]+/).some(x => x.startsWith(w) || w.length > 3 && w.startsWith(x) && x.length > 3)); });
 }
+function squeeze(a, show) { for (const [c, high] of [["name", show.words?.[0] ?? 74], ["message", show.words?.[1] ?? 92]]) { const p = a.querySelector("." + c); p.style.fontSize = ""; for (let s = parseFloat(getComputedStyle(p).fontSize); p.scrollHeight > high && s > 18; ) p.style.fontSize = --s + "px"; } }
 function fill(stage, e) {
   const a = stage.querySelector(".alert"), q = c => a.querySelector(c);
   const name = e.name || "Customer", amount = "₹" + e.amount.replace(/\.00$/, "");
@@ -824,6 +1116,7 @@ function fill(stage, e) {
   a.style.cssText = `--n:${amount.length};--m:${letters(name).length}`;
   q(".top").textContent = e.test ? "TEST. No money received" : {chat: "Payment received", neon: "Payment from", mini: ""}[look.design] ?? "Payment received from";
   q(".name").textContent = name; q(".amount").textContent = amount; q(".message").textContent = e.message;
+  if (SHOW[look.design]) { squeeze(a, SHOW[look.design]); live(a, e, look.animation === "none" ? null : look.animation === "own"); }
   if (look.design === "coin") q("textPath").textContent = e.test ? "Test, not real money" : "Payment received";
   if (look.design === "postcard") q("textPath").textContent = e.test ? "TEST, NOT REAL MONEY" : "PAYMENT RECEIVED";
   if (look.design === "auto" || look.design === "score") { q(".amount").innerHTML = [...amount].map(meter).join(""); q(".amount").setAttribute("aria-label", amount); }
@@ -848,15 +1141,24 @@ function enter(stage, e) { // a template arrives
   move.className = "move"; move.dataset.animation = look.animation; void move.offsetWidth; move.classList.add("in"); if (look.animation === "own") move.classList.add("own");
 }
 async function swap(stage, e, fit) { // the next payment is already waiting: the words change and the template stays
-  const words = () => [...stage.querySelectorAll(".top,.name,.amount,.message")], play = (p, k, o) => p.animate(k, {easing: "ease-in-out", ...o});
+  const a = stage.querySelector(".alert"), show = a.live && !a.classList.contains("flat") && SHOW[look.design], words = () => [...stage.querySelectorAll(".top,.name,.amount,.message")], play = (p, k, o) => p.animate(k, {easing: "ease-in-out", ...o});
+  if (show) a.live.turn(e);
   await Promise.all(words().map((p, i) => play(p, {opacity: [1, 0], translate: ["0 0", "0 -30px"]}, {duration: 240, delay: i * 40, fill: "forwards"}).finished));
-  stage.querySelector(".move").classList.remove("own"); fill(stage, e); fit(); coins(stage);
+  stage.querySelector(".move").classList.remove("own");
+  if (show) { // the picture goes on, only the words are new
+    const q = c => a.querySelector(c); a.classList.toggle("tall", /[\u0900-\u0dff]/.test(e.name)); a.classList.toggle("test", !!e.test); a.classList.toggle("bare", !e.message);
+    q(".top").textContent = e.test ? "TEST. No money received" : "Payment received from"; q(".name").textContent = e.name || "Customer"; q(".amount").textContent = "₹" + e.amount.replace(/\.00$/, ""); q(".message").textContent = e.message; squeeze(a, show);
+    words().forEach((p, i) => p.classList.contains("amount") || p.animate([{opacity: 0, transform: "translateY(18px)", filter: "blur(6px)"}, {}], {duration: 520, delay: show.turn * 1000 - 100 + i * 90, fill: "backwards", easing: "cubic-bezier(.2,.7,.2,1)"})); for (const p of words()) for (const x of p.getAnimations()) if (x.effect.getComputedTiming().fill === "forwards") x.cancel();
+    return;
+  }
+  fill(stage, e); fit(); coins(stage);
   words().forEach((p, i) => play(p, {opacity: [0, 1], translate: ["0 30px", "0 0"]}, {duration: 340, delay: i * 70, fill: "backwards"}));
 }
 async function leave(stage, speed = 1) { // a template goes out in its own way
   const m = stage.querySelector(".move"); if (!m.classList.contains("in")) return;
+  const a = stage.querySelector(".alert"); if (m.dataset.animation === "own") a.live?.leave(speed);
   m.classList.replace("in", "out"); const all = m.getAnimations().filter(a => a.animationName?.startsWith("out-")); for (const a of all) a.playbackRate = speed;
-  await Promise.race([Promise.allSettled(all.map(a => a.finished)), wait(1600)]); m.classList.remove("out");
+  await Promise.race([Promise.allSettled(all.map(a => a.finished)), wait(1900)]); if (m.classList.contains("out")) { m.classList.remove("out"); a.live?.pause(); }
 }
 
 const calm = matchMedia("(prefers-reduced-motion:reduce)").matches, sheet = new CSSStyleSheet();
@@ -867,17 +1169,17 @@ function stage(view) { // a small stream of its own, so the page and the alert c
   const host = document.createElement("div"), root = host.attachShadow({mode: "open"}); root.adoptedStyleSheets = [sheet];
   const s = document.createElement("div"); s.className = "stage"; s.innerHTML = $("template").innerHTML; root.append(s); view.append(host); return s;
 }
-function fit(s) { const f = s.querySelector(".fit"); f.style.transform = ""; f.style.transform = `scale(${Math.min(1, s.clientWidth * .94 / f.offsetWidth, s.clientHeight * .92 / f.offsetHeight)})`; }
+function fit(s) { const f = s.querySelector(".fit"); f.style.transform = ""; f.style.transform = `scale(${Math.min(1, s.clientWidth * .94 * (s.room ?? 1) / f.offsetWidth, s.clientHeight * .92 * (s.room ?? 1) / f.offsetHeight)})`; }
 function draw(s, design, e, animation = "own") { look = {design, theme, animation: calm ? "none" : animation}; s.querySelector(".fit").style.transform = ""; enter(s, e); fit(s); }
 const running = s => s.getAnimations({subtree: true}), forever = a => a.effect.getComputedTiming().iterations === Infinity;
 
 // The wall. A template arrives when it is first scrolled into view, then rests until it is pointed at.
-const cards = $$("#wall a").map((a, i) => ({a, id: a.hash.slice(1), e: people[i % people.length], turn: 0, s: null, hot: false}));
+const cards = $$("#shows a, #wall a").map((a, i) => ({a, id: a.hash.slice(1), e: people[i % people.length], turn: 0, s: null, hot: false})), shows = cards.filter(c => SHOW[c.id]), wall = cards.filter(c => !SHOW[c.id]);
 async function rest(c, turn) { await Promise.allSettled(running(c.s).filter(a => !forever(a)).map(a => a.finished)); if (turn === c.turn && !c.hot) for (const a of running(c.s)) if (forever(a)) a.pause(); }
 function arrive(c) { c.s ??= stage(c.a.querySelector(".view")); draw(c.s, c.id, c.e); rest(c, ++c.turn); }
 async function again(c) { const turn = ++c.turn; await leave(c.s, 1.4); if (turn === c.turn) arrive(c); }
 const seen = new IntersectionObserver(all => { for (const x of all) if (x.isIntersecting) { seen.unobserve(x.target); arrive(cards.find(c => c.a === x.target)); } }, {threshold: .3});
-for (const c of cards) {
+for (const c of wall) {
   seen.observe(c.a); let soon;
   const on = () => { c.hot = true; clearTimeout(soon); soon = setTimeout(() => c.s && !$("dialog").open && again(c), 130); }, off = () => { c.hot = false; clearTimeout(soon); if (c.s) rest(c, c.turn); };
   c.a.addEventListener("pointerenter", x => x.pointerType === "mouse" && on()); c.a.addEventListener("pointerleave", off);
@@ -886,14 +1188,35 @@ for (const c of cards) {
 new IntersectionObserver(([x]) => { $(".bar .back").hidden = x.isIntersecting; }).observe($(".top")); // the way back stays in reach while scrolling
 let width = innerWidth; addEventListener("resize", () => { if (innerWidth === width) return; width = innerWidth; for (const c of cards) if (c.s && c.a.offsetWidth) fit(c.s); if (big) fit(big); });
 
+// The animated overlays play one at a time, in turn, so a slow computer keeps up. The others wait as pictures. Pointing at one plays it.
+let march = 0, playing = null;
+const film = c => c.s.querySelector(".alert").live;
+function scene(c) { if (!c.s) { c.s = stage(c.a.querySelector(".view")); c.s.room = 1.05; } draw(c.s, c.id, c.e); }
+function still(c) { scene(c); if (calm) return; const l = film(c); l.t = l.rest; l.pause(); for (const a of running(c.s)) if (!forever(a)) a.finish(); }
+async function play(c, id) {
+  const turn = ++c.turn, on = () => id === march && turn === c.turn; playing = c;
+  if (c.s) { film(c).play(); await leave(c.s, 1.3); if (turn !== c.turn) return; } scene(c); await wait(4400);
+  if (on()) { c.e = people[(people.indexOf(c.e) + 1) % people.length]; look = {design: c.id, theme, animation: "own"}; await swap(c.s, c.e, () => {}); await wait(on() ? 3900 : 2000); }
+  if (turn === c.turn) film(c)?.pause();
+}
+async function parade(i) {
+  const id = ++march, there = c => c.near && !c.a.parentNode.hidden;
+  for (;; i++) { while (id === march && (document.hidden || $("dialog").open || !shows.some(there))) await wait(250); if (id !== march) return; const c = shows[i % shows.length]; if (there(c)) { await play(c, id); if (id !== march) return; } }
+}
+const near = new IntersectionObserver(all => {
+  for (const x of all) shows.find(c => c.a === x.target).near = x.isIntersecting; const first = shows.find(c => c.near);
+  for (const c of shows) if (c.near && !c.s && (calm || march || c !== first)) still(c); if (!calm && !march && first) parade(shows.indexOf(first));
+}, {threshold: .35});
+shows.forEach((c, i) => { near.observe(c.a); let soon; const go = () => { clearTimeout(soon); soon = setTimeout(() => { if (!calm && playing !== c && !$("dialog").open) parade(i); }, 160); }; c.a.addEventListener("pointerenter", x => x.pointerType === "mouse" && go()); c.a.addEventListener("pointerleave", () => clearTimeout(soon)); c.a.addEventListener("focus", () => c.a.matches(":focus-visible") && go()); });
+
 // Search
 let kind = "";
 function filter() {
   const list = find($("#q").value, kind); for (const c of cards) c.a.parentNode.hidden = !list.includes(c.id);
-  $(".count").textContent = list.length === 1 ? "1 template" : `${list.length} templates`; $(".none").hidden = list.length > 0; $(".count").hidden = !list.length;
+  $(".count").textContent = list.length === 1 ? "1 template" : `${list.length} templates`; $("#shows").hidden = !list.some(k => SHOW[k]); $("#shows ul").classList.toggle("few", list.filter(k => SHOW[k]).length < 3); for (const c of shows) if (c.s && c.a.offsetWidth) fit(c.s); $("#wall").hidden = !list.some(k => !SHOW[k]); $(".none").hidden = list.length > 0; $(".count").hidden = !list.length;
 }
 $("#q").addEventListener("input", filter);
-for (const k of ["", ...KINDS]) { const b = document.createElement("button"); b.type = "button"; b.textContent = k || "All"; b.setAttribute("aria-pressed", k === kind); b.onclick = () => { kind = k; for (const x of b.parentNode.children) x.setAttribute("aria-pressed", x === b); filter(); if (scrollY > $(".bar").offsetTop) scrollTo({top: $(".head").offsetHeight}); }; $(".kinds").append(b); }
+for (const k of ["", ...KINDS]) { const b = document.createElement("button"); b.type = "button"; b.textContent = k.replace(" overlays", "") || "All"; b.setAttribute("aria-pressed", k === kind); b.onclick = () => { kind = k; for (const x of b.parentNode.children) x.setAttribute("aria-pressed", x === b); filter(); if (scrollY > $(".bar").offsetTop) scrollTo({top: $(".head").offsetHeight}); }; $(".kinds").append(b); }
 $(".none button").onclick = () => { $("#q").value = ""; $(".kinds button").click(); $("#q").focus(); };
 filter();
 
@@ -901,10 +1224,10 @@ filter();
 const made = id => { const a = document.createElement("div"); a.className = "alert"; a.dataset.theme = id; probe.append(a); const c = getComputedStyle(a), v = [c.getPropertyValue("--main"), c.getPropertyValue("--pop")]; a.remove(); return v; }, probe = stage(document.body); probe.getRootNode().host.style.display = "none";
 for (const box of $$(".dots")) for (const [id, label] of Object.entries(LOOKS.theme)) {
   const b = document.createElement("button"), [x, y] = id === "original" ? ["#0b5e3e", "#ffd86b"] : made(id); b.type = "button"; b.title = label; b.dataset.id = id; b.setAttribute("aria-label", label); b.setAttribute("aria-pressed", id === theme); b.style.cssText = `--a:${x};--b:${y}`;
-  b.onclick = () => { theme = id; for (const x of $$(".dots button")) x.setAttribute("aria-pressed", x.dataset.id === id); for (const x of $$(".colour")) x.textContent = label; for (const c of cards) if (c.s) { paint(c.s, c.id, c.e); rest(c, c.turn); } if (big) paint(big, chosen, now); };
+  b.onclick = () => { theme = id; for (const x of $$(".dots button")) x.setAttribute("aria-pressed", x.dataset.id === id); for (const x of $$(".colour")) x.textContent = label; for (const c of cards) if (c.s) { paint(c.s, c.id, c.e); if (!SHOW[c.id]) rest(c, c.turn); } if (big) paint(big, chosen, now); };
   box.append(b);
 }
-function paint(s, design, e) { if (design === "arcade" || design === "led") { look = {design, theme, animation: "none"}; s.querySelector(".move").classList.remove("own"); fill(s, e); fit(s); } else { s.classList.add("paint"); void s.offsetWidth; s.querySelector(".alert").dataset.theme = theme; setTimeout(() => s.classList.remove("paint"), 400); } } // these two are made of dots, so they are drawn again
+function paint(s, design, e) { if (design === "arcade" || design === "led") { look = {design, theme, animation: "none"}; s.querySelector(".move").classList.remove("own"); fill(s, e); fit(s); } else { s.classList.add("paint"); void s.offsetWidth; const a = s.querySelector(".alert"); a.dataset.theme = theme; if (calm && a.live) { a.live.col = null; a.live.draw(); } setTimeout(() => s.classList.remove("paint"), 400); } } // these two are made of dots, so they are drawn again
 
 // One template, large: it arrives, stays, shows the next payment, leaves, and starts again.
 let chosen = "", big = null, run = 0, now = people[0];
@@ -917,9 +1240,9 @@ async function loop() {
   }
 }
 function sync() { // the address says which template is open, so it can be shared
-  const id = location.hash.slice(1), d = $("dialog"); if (!LOOKS.design[id]) { chosen = ""; run++; if (d.open) d.close(); return; }
+  const id = location.hash.slice(1), d = $("dialog"); if (!LOOKS.design[id]) { chosen = ""; run++; if (d.open) { d.close(); if (march) parade(Math.max(0, shows.indexOf(playing))); } return; }
   if (id === chosen && d.open) return; chosen = id; $("#name").textContent = $("#same").textContent = LOOKS.design[id]; $("#kind").textContent = FIND[id].split("|")[0].replaceAll(",", ", ");
-  if (!d.open) d.showModal(); big ??= stage($("dialog .view")); loop();
+  if (!d.open) d.showModal(); if (march) march++; big ??= stage($("dialog .view")); loop();
 }
 const shut = () => { const c = cards.find(x => x.id === chosen); history.replaceState(null, "", location.pathname + location.search); sync(); c?.a.focus({preventScroll: true}); };
 const step = by => { const l = cards.filter(c => !c.a.parentNode.hidden).map(c => c.id), i = l.indexOf(chosen); if (!l.length) return; history.replaceState(null, "", "#" + l[(i + by + l.length) % l.length]); sync(); };
@@ -927,6 +1250,10 @@ $("#prev").onclick = () => step(-1); $("#next").onclick = () => step(1); $("#clo
 $("dialog").addEventListener("cancel", x => { x.preventDefault(); shut(); }); $("dialog").addEventListener("click", x => { if (x.target === $("dialog")) shut(); });
 $("dialog").addEventListener("keydown", x => { if (x.key === "ArrowRight") step(1); if (x.key === "ArrowLeft") step(-1); });
 addEventListener("hashchange", sync); sync();
+</script>
+<script>
+// A browser can keep an old copy of this website. If there is a newer one, get it.
+fetch("version.json", {cache: "no-store"}).then(r => r.json()).then(async v => { if (!v.site || v.site === "05e57f07" || sessionStorage.fresh === v.site) return; sessionStorage.fresh = v.site; await fetch(location.pathname + location.search, {cache: "reload"}); location.reload(); }).catch(() => {});
 </script>
 </body>
 </html>

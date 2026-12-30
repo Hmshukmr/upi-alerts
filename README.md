@@ -10,10 +10,11 @@ Someone pays you by UPI. Your phone confirms it from the bank's SMS, and OBS sho
 
 You need both files. Your phone, your computer and the people who pay must be on the same Wi-Fi.
 
+<img src="img/mayur.webp" width="290" alt="Alert in the Dancing peacock overlay"> <img src="img/aatish.webp" width="310" alt="Alert in the Fireworks overlay"> <img src="img/gold.webp" width="310" alt="Alert in the Liquid gold overlay">
 <img src="img/truck.webp" width="270" alt="Alert in the Painted truck template"> <img src="img/comic.webp" width="250" alt="Alert in the Comic template"> <img src="img/auto.webp" width="220" alt="Alert in the Auto rickshaw template"> <img src="img/kite.webp" width="160" alt="Alert in the Kite template">
 <img src="img/cat.webp" width="190" alt="Alert in the Cat template"> <img src="img/diya.webp" width="200" alt="Alert in the Diya template"> <img src="img/cyber.webp" width="260" alt="Alert in the Cyberpunk template"> <img src="img/planet.webp" width="220" alt="Alert in the Planet template">
 
-54 animated templates in 13 colours. [Look through all of them](https://hmshukmr.github.io/upi-alerts/templates.html), search, and watch each one play.
+57 templates in 13 colours. Three of them, Dancing peacock, Fireworks and Liquid gold, are drawn live, frame by frame. [Look through all of them](https://hmshukmr.github.io/upi-alerts/templates.html), search, and watch each one play.
 
 ## On your computer
 
