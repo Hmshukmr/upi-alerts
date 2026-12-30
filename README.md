@@ -38,7 +38,7 @@ You need both files. Your phone, your computer and the people who pay must be on
 
 **8. Scan the code in OBS.** Tap Scan OBS code, allow the camera, and point it at the QR code on your computer.
 
-<img src="img/phone-sms.webp" width="200" alt="Android asks whether UPI Pay may view SMS messages"> <img src="img/phone-upi.webp" width="200" alt="The app with a UPI ID and name filled in"> <img src="img/phone-scan.webp" width="200" alt="The app with the Scan OBS code button marked">
+<img src="img/phone-sms.webp" width="200" alt="Android asks whether UPI Pay may view SMS messages"> <img src="img/phone-upi.webp" width="200" alt="The app with a UPI ID and name filled in"> <img src="img/phone-bank.webp" width="200" alt="The app asks which bank is yours"> <img src="img/phone-scan.webp" width="200" alt="The app with the Scan OBS code button marked">
 
 ## Run them together
 
@@ -48,7 +48,7 @@ You need both files. Your phone, your computer and the people who pay must be on
 
 **10. Take a payment.** The phone app shows an address for customers at the bottom. People on the same Wi-Fi open it, enter an amount, name and message, and pay with any UPI app. Then they type the 12-digit UPI reference ID. When your bank's SMS arrives with the same ID and amount, the alert plays. Pay yourself ₹1 first, to check that your bank's SMS works with it.
 
-<img src="img/pay-1.webp" width="200" alt="The payment page with amount, name and message"> <img src="img/pay-3.webp" width="200" alt="The payment page with the reference ID typed in. The code in this picture is scrambled.">
+<img src="img/pay-1.webp" width="200" alt="The payment page with amount, name and message"> <img src="img/pay-3.webp" width="200" alt="The payment page with the reference ID typed in. The code in this picture is scrambled."> <img src="img/pay-4.webp" width="200" alt="The payment page says Payment confirmed">
 
 ## Good to know
 
