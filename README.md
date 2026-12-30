@@ -2,6 +2,8 @@
 
 Someone pays you by UPI. Your phone confirms it from the bank's SMS, and OBS shows their name, the amount and their message, and speaks it.
 
+**Website: https://hmshukmr.github.io/upi-alerts/**
+
 **[Download the overlay](https://github.com/Hmshukmr/upi-alerts/releases/latest/download/UPI-Alerts-for-OBS.lua)** for OBS on a Mac, or Windows 10 or 11
 
 **[Download the phone app](https://github.com/Hmshukmr/upi-alerts/releases/latest/download/UPI-Pay.apk)** for Android 8 or newer
