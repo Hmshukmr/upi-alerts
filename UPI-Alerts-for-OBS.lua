@@ -721,7 +721,7 @@ p{margin:0;overflow-wrap:anywhere}
 .s-auto .amount svg{height:100%;overflow:visible;fill:none;stroke:currentColor;stroke-width:12;stroke-linecap:round;transform:skewX(-5deg)}.s-auto .amount .no{opacity:.1}
 .nose{position:relative;padding:22px 96px 30px;border-radius:14px 14px 90px 90px;background:var(--main)}.nose::before,.nose::after{content:"";position:absolute;top:24px;left:30px;width:44px;height:44px;border-radius:50%;border:6px solid var(--light);background:var(--pop)}.nose::after{left:auto;right:30px}
 .s-auto .message{padding:10px 18px;border:5px solid var(--dark);border-radius:10px;background:var(--light);color:var(--dark);font-size:33px;font-weight:700;line-height:1.28}
-.nose:not(:has(.message:not(:empty))){height:44px}.wheel{position:absolute;left:50%;bottom:0;width:92px;height:60px;margin-left:-46px;border-radius:0 0 26px 26px;background:var(--dark);z-index:-1}
+.s-auto.bare .nose{height:44px}.wheel{position:absolute;left:50%;bottom:0;width:92px;height:60px;margin-left:-46px;border-radius:0 0 26px 26px;background:var(--dark);z-index:-1}
 
 /* 13. Postcard with a stamp */
 .s-postcard{--main:#a3261e;--pop:#2a5ca8;--dark:#22252b;--light:#fbf3df;width:860px;padding:20px;font-family:"Bradley Hand","Segoe Print","Kohinoor Devanagari","Nirmala UI",cursive}
@@ -774,12 +774,266 @@ p{margin:0;overflow-wrap:anywhere}
 .s-mini .top{font-size:19px;font-weight:600;line-height:1.2}.s-mini .top:empty{display:none}.s-mini .name{font-size:max(23px,min(37px,calc(560px/var(--m))));font-weight:700;line-height:1.12}.s-mini .amount{color:var(--pop);font-size:min(50px,calc(300px/var(--n)));font-weight:800}
 .s-mini .message{width:max-content;max-width:560px;box-sizing:border-box;margin:8px 0 0 28px;padding:8px 22px 10px;border-radius:8px 24px 24px 24px;background:var(--light);color:var(--dark);font-size:27px;font-weight:600;line-height:1.28;text-align:left}
 
+/* 19 and on. The parts of these templates are called .a, .b, .c and .d inside each template. */
+.alert{--in:"Kohinoor Devanagari","Nirmala UI";--hand:"Bradley Hand","Segoe Print",var(--in),cursive;--serif:"Georgia","Times New Roman",var(--in),serif;--slab:"Rockwell","Cooper Black","Georgia",var(--in),serif;--mono:"Menlo","Consolas",var(--in),monospace;--cond:"Avenir Next Condensed","Bahnschrift Condensed","Bahnschrift",var(--in),sans-serif}
+.art{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}.a,.b,.c,.d{position:relative;box-sizing:border-box}
+
+/* Payment speaker, as shops have */
+.s-soundbox{--main:#0e5a66;--pop:#ffd166;--dark:#08232b;--light:#fff;width:800px}
+.s-soundbox .a{width:540px;margin:0 auto;padding:30px 30px 124px;border-radius:64px 64px 40px 40px;background:linear-gradient(#0000 calc(100% - 14px),#0004 0),var(--main)}
+.s-soundbox .a::after{content:"";position:absolute;left:42px;right:42px;bottom:30px;height:72px;background:radial-gradient(circle,var(--dark) 0 6px,#0000 7px) 50% 0/24px 24px}
+.s-soundbox .b{padding:20px 20px 22px;border-radius:38px;background:var(--dark)}
+.s-soundbox svg{position:absolute;right:-116px;top:80px;width:100px;height:240px;fill:none;stroke:var(--pop);stroke-width:15;stroke-linecap:round;overflow:visible}.s-soundbox svg:first-child{right:auto;left:-116px;transform:scaleX(-1)}
+.s-soundbox .top{font-size:26px;font-weight:600}.s-soundbox .name{font-size:max(28px,min(54px,calc(780px/var(--m))));font-weight:800;line-height:1.12}.s-soundbox .amount{color:var(--pop);font-size:min(124px,calc(680px/var(--n)));font-weight:800;line-height:1.1}
+.s-soundbox .message{width:max-content;max-width:780px;box-sizing:border-box;margin:20px auto 0;padding:14px 34px 16px;border-radius:38px;background:var(--light);color:var(--dark);font-size:35px;font-weight:600;line-height:1.3}
+
+/* Shagun envelope */
+.s-shagun{--main:#a3142a;--pop:#ffd76a;--dark:#4a0713;--light:#fff4dd;width:860px;font-family:var(--serif)}
+.s-shagun .a{overflow:hidden;min-height:390px;padding:44px 50px 44px 246px;display:flex;flex-direction:column;justify-content:center;border-radius:12px;background:radial-gradient(circle,#ffffff1f 0 3px,#0000 4px) 0 0/26px 26px,var(--main);box-shadow:inset 0 0 0 12px var(--main),inset 0 0 0 17px var(--pop)}
+.s-shagun svg{position:absolute;left:-196px;top:50%;width:400px;height:400px;margin-top:-200px;overflow:visible}
+.s-shagun .top{font-size:28px;font-style:italic}.s-shagun .name{font-size:max(34px,min(76px,calc(960px/var(--m))));font-weight:700;line-height:1.1}.s-shagun .amount{color:var(--pop);font:900 min(140px,calc(860px/var(--n)))/1.12 "Times New Roman",serif}
+.s-shagun .message{width:730px;box-sizing:border-box;margin:-12px auto 0;padding:14px 30px 18px;background:var(--light);color:var(--dark);font-size:35px;font-weight:700;line-height:1.3;position:relative;border-radius:0 0 12px 12px}
+
+/* Matchbox */
+.s-matchbox{--main:#c4281c;--pop:#ffc93c;--dark:#1d2b4f;--light:#fff3d4;width:820px;font-family:var(--slab)}
+.s-matchbox .a{display:flex}.s-matchbox .b{flex:1;min-width:0;padding:22px 26px 28px;border:12px solid var(--light);background:repeating-conic-gradient(from 5deg at 50% 66%,var(--pop) 0 10deg,var(--main) 10deg 20deg)}
+.s-matchbox .c{width:max-content;max-width:100%;margin:0 auto;padding:10px 34px 12px;background:var(--light);color:var(--dark);border:5px solid var(--dark)}
+.s-matchbox .d{width:max-content;margin:18px auto 0;padding:26px 56px;border:8px solid var(--light);border-radius:50%;background:var(--dark)}
+.s-matchbox svg{flex:none;width:118px;align-self:stretch;height:auto;background:var(--dark)}
+.s-matchbox .top{font-size:24px}.s-matchbox .name{font-size:max(30px,min(60px,calc(860px/var(--m))));font-weight:800;line-height:1.1}.s-matchbox .amount{color:var(--pop);font:900 min(116px,calc(660px/var(--n)))/1 system-ui,sans-serif}
+.s-matchbox .message{padding:14px 30px 18px;background:radial-gradient(circle,#ffffff2e 0 2px,#0000 3px) 0 0/11px 11px,var(--dark);font-size:34px;font-weight:700;line-height:1.3}
+
+/* Film poster */
+.s-poster{--main:#a51f3a;--pop:#ffd23f;--dark:#2a0f3d;--light:#fff3d6;width:660px}
+.s-poster .a{min-height:660px;display:flex;flex-direction:column;justify-content:space-between;padding:34px 30px 0;border:14px solid var(--light);background:repeating-conic-gradient(from 0deg at 50% 64%,var(--main) 0 8deg,var(--dark) 8deg 16deg);overflow:hidden}
+.s-poster .top{font-size:28px;font-weight:700}.s-poster .name{margin:12px 0;color:var(--pop);font:900 max(46px,min(150px,calc(1000px/var(--m))))/1 "Arial Black","Segoe UI Black",var(--in),sans-serif;letter-spacing:-2px;transform:rotate(-6deg);text-shadow:2px 2px 0 var(--dark),4px 4px 0 var(--dark),6px 6px 0 var(--dark),8px 8px 0 var(--dark),10px 10px 0 var(--dark)}
+.s-poster .amount{font:italic 900 min(190px,calc(930px/var(--n)))/1.05 system-ui,sans-serif;-webkit-text-stroke:16px var(--dark);paint-order:stroke fill}.s-poster .b{color:var(--pop);font-size:36px;letter-spacing:10px;line-height:1;margin:6px 0 24px}
+.s-poster .message{margin:0 -30px;padding:16px 34px 20px;background:var(--pop);color:var(--dark);font-size:34px;font-weight:800;line-height:1.25}
+
+/* Warli wall painting */
+.s-warli{--main:#8a3a1e;--pop:#ffd9a3;--dark:#4a1c0c;--light:#fff6ea;width:880px}
+.s-warli .a{padding:46px 130px 160px;border:10px solid var(--light);background:conic-gradient(from 135deg at 50% 0,var(--light) 90deg,#0000 0) 0 0/32px 16px repeat-x,radial-gradient(circle,#0000001c 0 3px,#0000 4px) 0 0/17px 19px,var(--main)}
+.s-warli svg{position:absolute;fill:var(--light);stroke:var(--light);stroke-width:4;stroke-linecap:round;overflow:visible}.s-warli .r{left:0;right:0;bottom:8px;width:100%;height:132px}.s-warli .n{left:22px;top:44px;width:110px;height:110px}.s-warli .t{right:22px;top:36px;width:110px;height:150px}
+.s-warli .top{font-size:27px;font-weight:600}.s-warli .name{font-size:max(32px,min(66px,calc(960px/var(--m))));font-weight:800;line-height:1.1}.s-warli .amount{color:var(--pop);font-size:min(132px,calc(860px/var(--n)));font-weight:800;line-height:1.12}.s-warli .message{margin-top:6px;font-size:34px;font-weight:600;line-height:1.3}
+
+/* Glass of chai */
+.s-chaiglass{--main:#9a4b18;--pop:#ffd9a0;--dark:#3b1a08;--light:#fff7ea;width:680px}
+.s-chaiglass .a{width:460px;height:520px;margin:0 auto}.s-chaiglass .b{position:absolute;left:70px;right:70px;top:222px}
+.s-chaiglass .amount{font-size:min(118px,calc(470px/var(--n)));font-weight:800;line-height:1.2}
+.s-chaiglass .c{width:max-content;max-width:670px;margin:-52px auto 0;padding:12px 60px 14px;border-radius:26px 26px 70px 70px;background:var(--light);color:var(--dark);border-bottom:12px solid var(--pop)}
+.s-chaiglass .top{font-size:25px;font-weight:600}.s-chaiglass .name{font-size:max(30px,min(56px,calc(1000px/var(--m))));font-weight:800;line-height:1.12}.s-chaiglass .message{margin-top:16px;font-size:38px;font-weight:700;line-height:1.3}
+
+/* Samosa */
+.s-samosa{--main:#2f7d32;--pop:#f5b041;--dark:#4a2408;--light:#fffaf0;width:680px}
+.s-samosa .a{width:620px;height:480px;margin:0 auto}.s-samosa .b{position:absolute;left:90px;right:90px;top:222px;color:var(--dark)}
+.s-samosa .amount{font-size:min(122px,calc(470px/var(--n)));font-weight:900;line-height:1.1}.s-samosa .top{font-size:25px;font-weight:700}
+.s-samosa .name{width:max-content;max-width:660px;box-sizing:border-box;position:relative;margin:-6px auto 0;padding:8px 48px 11px;border-radius:44px;border:7px solid var(--dark);background:var(--main);font-size:max(30px,min(56px,calc(1080px/var(--m))));font-weight:800;line-height:1.12}
+.s-samosa .message{margin-top:14px;font-size:38px;font-weight:700;line-height:1.3}
+
+/* LED sign: the letters are drawn as dots */
+.s-led{--main:#4a4f57;--pop:#ff9d2e;--dark:#0d0d0f;--light:#fff1dc;width:880px;padding-top:46px;font-family:var(--mono)}
+.s-led::before,.s-led::after{content:"";position:absolute;top:0;left:130px;width:12px;height:60px;background:repeating-linear-gradient(var(--main) 0 10px,#0000 10px 14px)}.s-led::after{left:auto;right:130px}
+.s-led .a{padding:26px 26px 30px;border:18px solid var(--main);border-radius:20px;background:radial-gradient(circle,#ffffff17 0 2.4px,#0000 3px) 0 0/9px 9px,var(--dark)}
+.s-led .top{font-size:25px;font-weight:700}.s-led .name,.s-led .amount{display:flex;justify-content:center;margin-top:16px}.s-led .amount{color:var(--pop);margin-top:22px}.s-led canvas{image-rendering:pixelated}
+.s-led .message{margin-top:24px;font-size:32px;font-weight:700;line-height:1.32}
+
+/* Diya */
+.s-diya{--main:#9c3a14;--pop:#ffc53d;--dark:#3a0f2c;--light:#fff8e1;width:760px}
+.s-diya .a{width:680px;height:476px;margin:0 auto}.s-diya .b{position:absolute;left:100px;right:100px;top:296px}.s-diya .amount{font-size:min(124px,calc(720px/var(--n)));font-weight:800;line-height:1.05}
+.s-diya .c{width:max-content;max-width:740px;margin:-6px auto 0;padding:10px 50px 14px;border-radius:36px;background:var(--dark)}.s-diya .top{font-size:25px;font-weight:600}.s-diya .name{color:var(--pop);font-size:max(30px,min(60px,calc(1140px/var(--m))));font-weight:800;line-height:1.12}
+.s-diya .message{margin-top:14px;font-size:38px;font-weight:700;line-height:1.3}
+
+/* Holi */
+.s-holi{--main:#d11a75;--pop:#ffd21f;--dark:#2b1a6b;--light:#fff;width:880px}
+.s-holi .a{width:880px;height:560px;display:grid;place-items:center}.s-holi .b{max-width:520px}
+.s-holi .top{font-size:27px;font-weight:700}.s-holi .name{font-size:max(34px,min(78px,calc(900px/var(--m))));font-weight:900;line-height:1.08}.s-holi .amount{color:var(--pop);font-size:min(146px,calc(620px/var(--n)));font-weight:900;line-height:1.08}
+.s-holi .message{margin-top:-14px;font-size:40px;font-weight:800;line-height:1.3;position:relative}
+
+/* Eid moon */
+.s-eid{--main:#0f6b5c;--pop:#ffd87a;--dark:#0c1f3f;--light:#f5fbff;width:700px}
+.s-eid .a{width:640px;height:640px;margin:0 auto}.s-eid .b{position:absolute;left:80px;right:80px;top:262px;height:300px;display:flex;flex-direction:column;justify-content:center}
+.s-eid .top{font-size:26px;font-weight:600}.s-eid .name{font-size:max(30px,min(64px,calc(820px/var(--m))));font-weight:800;line-height:1.12}.s-eid .amount{color:var(--pop);font-size:min(126px,calc(720px/var(--n)));font-weight:800;line-height:1.12}
+.s-eid .message{margin-top:16px;font-size:38px;font-weight:700;line-height:1.3}
+
+/* Christmas tree */
+.s-xmas{--main:#17693a;--pop:#ffd24a;--dark:#7d1522;--light:#fff;width:700px}
+.s-xmas .a{width:620px;height:660px;margin:0 auto}.s-xmas .b{position:absolute;left:110px;right:110px;top:462px}.s-xmas .amount{font-size:min(116px,calc(560px/var(--n)));font-weight:800;line-height:1}
+.s-xmas .c{width:max-content;max-width:680px;margin:-46px auto 0;padding:10px 46px 14px;border-radius:14px;background:var(--dark);border:6px solid var(--light)}.s-xmas .top{font-size:25px;font-weight:600}.s-xmas .name{font-size:max(30px,min(58px,calc(1040px/var(--m))));font-weight:800;line-height:1.12}
+.s-xmas .message{margin-top:14px;font-size:38px;font-weight:700;line-height:1.3}
+
+/* Birthday cake */
+.s-cake{--main:#b02a5f;--pop:#ffd34f;--dark:#3f1026;--light:#fff5f0;width:800px}
+.s-cake svg{display:block;width:400px;height:104px;margin:0 auto -4px}
+.s-cake .b{width:540px;margin:0 auto;padding:20px 30px 22px;border-radius:30px 30px 0 0;background:var(--light);color:var(--dark)}
+.s-cake .c{width:720px;margin:0 auto;padding:66px 30px 22px;border-radius:26px 26px 0 0;background:radial-gradient(circle,var(--pop) 30px,#0000 31px) 0 -16px/72px 72px repeat-x,linear-gradient(var(--pop) 0 0) 0 0/100% 21px no-repeat,var(--main)}
+.s-cake .d{height:24px;border-radius:12px;background:var(--light)}
+.s-cake .top{font-size:26px;font-weight:600}.s-cake .name{font-size:max(30px,min(62px,calc(880px/var(--m))));font-weight:800;line-height:1.1}.s-cake .amount{font-size:min(140px,calc(960px/var(--n)));font-weight:800;line-height:1.1}
+.s-cake .message{margin-top:16px;font-size:38px;font-weight:700;line-height:1.3}
+
+/* Pumpkin */
+.s-pumpkin{--main:#b84a08;--pop:#ffc42e;--dark:#24102f;--light:#fff4e2;width:740px}
+.s-pumpkin .a{width:680px;height:550px;margin:0 auto}.s-pumpkin .b{position:absolute;left:130px;right:130px;top:398px}.s-pumpkin .amount{color:var(--pop);font-size:min(104px,calc(500px/var(--n)));font-weight:900;line-height:1.1}
+.s-pumpkin .c{width:max-content;max-width:720px;margin:10px auto 0;padding:8px 46px 12px;border-radius:14px;background:var(--dark)}.s-pumpkin .top{font-size:25px;font-weight:600}.s-pumpkin .name{font-size:max(30px,min(60px,calc(1100px/var(--m))));font-weight:800;line-height:1.12}
+.s-pumpkin .message{margin-top:14px;font-size:38px;font-weight:700;line-height:1.3}
+
+/* Ghost */
+.s-ghost{--main:#6235c4;--pop:#b9ffb0;--dark:#221a3a;--light:#faf8ff;width:700px}
+.s-ghost .a{width:600px;height:650px;margin:0 auto}.s-ghost .b{position:absolute;left:62px;right:62px;top:304px;height:266px;display:flex;flex-direction:column;justify-content:center;color:var(--dark)}
+.s-ghost .top{font-size:27px;font-weight:600}.s-ghost .name{font-size:max(32px,min(70px,calc(860px/var(--m))));font-weight:800;line-height:1.08}.s-ghost .amount{color:var(--main);font-size:min(124px,calc(610px/var(--n)));font-weight:900;line-height:1.1}
+.s-ghost .message{margin-top:8px;font-size:38px;font-weight:700;line-height:1.3}
+
+/* Quest scroll */
+.s-scroll{--main:#8c1c13;--pop:#d9a859;--dark:#362111;--light:#f7e6bf;width:820px;font-family:var(--serif)}
+.s-scroll .a{z-index:1;height:56px;margin:0 24px;border-radius:28px;background:linear-gradient(#0000 60%,#0003),var(--pop);box-shadow:-18px 0 0 -8px var(--main),18px 0 0 -8px var(--main)}
+.s-scroll .b{margin:-14px 60px;padding:44px 50px 54px;background:linear-gradient(90deg,var(--pop),#0000 7% 93%,var(--pop)),var(--light);color:var(--dark)}
+.s-scroll svg{position:absolute;z-index:2;right:34px;bottom:-34px;width:130px;height:130px}
+.s-scroll .top{font-size:28px;font-style:italic}.s-scroll .name{font-size:max(36px,min(80px,calc(1040px/var(--m))));font-weight:700;line-height:1.08}.s-scroll .amount{color:var(--main);font:900 min(150px,calc(930px/var(--n)))/1.1 "Times New Roman",serif}.s-scroll .message{font-size:36px;font-weight:700;font-style:italic;line-height:1.32}
+
+/* Role-playing game battle */
+.s-battle{--main:#2743b8;--pop:#ffe14a;--dark:#0b1240;--light:#fff;width:880px;font-family:var(--mono)}
+.s-battle .a,.s-battle .b{border:7px solid var(--light);border-radius:20px;background:linear-gradient(var(--main),var(--dark));box-shadow:0 0 0 5px var(--dark);text-align:left}
+.s-battle .a{width:max-content;min-width:440px;max-width:760px;margin:5px 5px 0;padding:16px 28px 20px}.s-battle .a i{display:block;height:16px;margin-top:10px;border:4px solid var(--light);border-radius:14px;background:linear-gradient(90deg,var(--pop) 84%,var(--dark) 0)}
+.s-battle .b{margin:0 5px 5px;padding:22px 60px 24px 32px}.s-battle .b::after{content:"";position:absolute;right:24px;bottom:22px;border:13px solid #0000;border-top:18px solid var(--light);border-bottom:0}
+.s-battle .name{font-size:max(28px,min(46px,calc(1000px/var(--m))));font-weight:700;line-height:1.15}.s-battle .amount{color:var(--pop);font:900 min(180px,calc(1080px/var(--n)))/1.15 system-ui,sans-serif;-webkit-text-stroke:20px var(--dark);paint-order:stroke fill}
+.s-battle .top{font-size:30px;font-weight:700}.s-battle .message{margin-top:6px;font-size:33px;font-weight:700;line-height:1.35}
+
+/* Cyberpunk */
+.s-cyber{--main:#d61b6f;--pop:#f7f01a;--dark:#0b0a16;--light:#d9fbff;width:900px;font-family:var(--cond)}
+.s-cyber .a{padding:32px 60px 58px 66px;text-align:left;background:repeating-linear-gradient(#ffffff12 0 2px,#0000 2px 7px),linear-gradient(90deg,var(--main) 18px,#0000 0),var(--dark);clip-path:polygon(0 0,calc(100% - 74px) 0,100% 74px,100% 100%,84px 100%,0 calc(100% - 84px))}
+.s-cyber .b{width:max-content;margin:12px 0 0 -30px;padding:4px 74px 6px 30px;background:var(--pop);color:var(--dark);clip-path:polygon(0 0,100% 0,calc(100% - 46px) 100%,0 100%)}
+.s-cyber .a>i{position:absolute;right:44px;bottom:18px;width:210px;height:26px;background:repeating-linear-gradient(90deg,var(--pop) 0 4px,#0000 4px 9px,var(--pop) 9px 18px,#0000 18px 22px)}
+.s-cyber .top{font-size:30px;font-weight:600;letter-spacing:1px}.s-cyber .name{font-size:max(36px,min(88px,calc(1240px/var(--m))));font-weight:800;line-height:1.05;text-shadow:4px 0 0 var(--main)}.s-cyber .amount{font:900 min(136px,calc(980px/var(--n)))/1.1 var(--mono);letter-spacing:-4px}.s-cyber .message{margin-top:18px;font-size:39px;font-weight:600;line-height:1.28}
+
+/* Trading card */
+.s-card{--main:#1c6fae;--pop:#ffd257;--dark:#14223a;--light:#fffbea;width:560px}
+.s-card .a{padding:20px;border:9px solid var(--dark);border-radius:38px;background:var(--pop)}.s-card .b,.s-card .d{border-radius:14px;background:var(--light);color:var(--dark)}
+.s-card .b{padding:8px 20px 10px}.s-card .c{display:grid;place-items:center;height:330px;margin:14px 0;border:9px solid var(--light);background:repeating-conic-gradient(from 6deg at 50% 50%,var(--main) 0 12deg,var(--dark) 12deg 24deg)}.s-card .d{padding:14px 22px 18px}
+.s-card .c svg{position:absolute;left:50%;top:50%;width:300px;height:300px;margin:-158px 0 0 -150px}
+.s-card .name{font-size:max(28px,min(50px,calc(760px/var(--m))));font-weight:800;line-height:1.12}.s-card .amount{position:relative;font-size:min(136px,calc(690px/var(--n)));font-weight:900;line-height:1;-webkit-text-stroke:16px var(--dark);paint-order:stroke fill}.s-card .top{font-size:26px;font-weight:700}.s-card .message{margin-top:4px;font-size:31px;font-weight:600;line-height:1.28}
+
+/* Cricket jersey, from the back */
+.s-jersey{--main:#1b5cb5;--pop:#ffa034;--dark:#0c2550;--light:#fff;width:720px}
+.s-jersey .a{width:700px;height:680px;margin:0 auto}.s-jersey .b{position:absolute;left:164px;right:164px;top:124px;height:470px;display:flex;flex-direction:column;justify-content:center}
+.s-jersey .name{font:800 max(32px,min(78px,calc(700px/var(--m))))/1.08 var(--cond);letter-spacing:1px}.s-jersey .amount{font-size:min(140px,calc(530px/var(--n)));font-weight:900;line-height:1.25;-webkit-text-stroke:12px var(--dark);paint-order:stroke fill;color:var(--pop)}.s-jersey .top{order:3;font-size:25px;font-weight:600}
+.s-jersey .message{margin-top:4px;font-size:38px;font-weight:700;line-height:1.3}
+
+/* Ground scoreboard with floodlights */
+.s-score{--main:#1d5a34;--pop:#ffd93b;--dark:#0c1f14;--light:#fff;width:880px}
+.s-score>svg{display:block;width:860px;height:150px;margin:0 auto -8px}.s-score .a{padding:20px 26px 26px;border:14px solid var(--dark);background:var(--main)}
+.s-score .b{display:flex;gap:16px;margin-top:12px}.s-score .c,.s-score .d{background:var(--dark);padding:18px 24px}.s-score .d{display:grid;align-content:center}.s-score .c{flex:1;min-width:0;display:flex;align-items:center;justify-content:center}
+.s-score .top{font-size:28px;font-weight:700}.s-score .name{font:800 max(30px,min(74px,calc(560px/var(--m))))/1.1 var(--cond)}
+.s-score .amount{display:flex;align-items:center;gap:calc(var(--h)*.1);height:var(--h);--h:min(116px,calc(560px/var(--n)));color:var(--pop);font-size:var(--h);font-weight:700;line-height:1}.s-score .amount svg{height:100%;overflow:visible;fill:none;stroke:currentColor;stroke-width:12;stroke-linecap:round;transform:skewX(-5deg)}.s-score .amount .no{opacity:.12}
+.s-score .message{margin-top:16px;font-size:35px;font-weight:700;line-height:1.3}
+
+/* Old television */
+.s-tv{--main:#8f4a22;--pop:#8dffcf;--dark:#122320;--light:#f2fff9;width:880px;padding-top:110px}
+.s-tv>svg{position:absolute;left:260px;top:0;width:320px;height:124px}
+.s-tv .a{margin-bottom:34px;padding:34px 178px 34px 34px;border:9px solid var(--dark);border-radius:44px;background:repeating-linear-gradient(3deg,#0000001f 0 5px,#0000 5px 17px),var(--main)}
+.s-tv .a::before,.s-tv .a::after{content:"";position:absolute;bottom:-42px;left:110px;width:34px;height:36px;background:var(--dark);transform:skewX(14deg)}.s-tv .a::after{left:auto;right:110px;transform:skewX(-14deg)}
+.s-tv .b{min-height:390px;box-sizing:border-box;padding:28px 34px;display:flex;flex-direction:column;justify-content:center;border:9px solid var(--dark);border-radius:70px/56px;background:repeating-linear-gradient(#ffffff14 0 3px,#0000 3px 9px),radial-gradient(#ffffff26,#0000 70%),var(--dark)}
+.s-tv .c{position:absolute;right:38px;top:44px;width:100px;height:calc(100% - 88px);background:repeating-linear-gradient(var(--dark) 0 8px,#0000 8px 18px) 0 100%/100% 118px no-repeat}.s-tv .c i{display:block;width:84px;height:84px;margin:0 auto 22px;box-sizing:border-box;border:9px solid var(--dark);border-radius:50%;background:linear-gradient(90deg,#0000 44%,var(--dark) 44% 56%,#0000 56%),var(--light)}
+.s-tv .top{font-size:27px;font-weight:600}.s-tv .name{font-size:max(32px,min(74px,calc(980px/var(--m))));font-weight:800;line-height:1.1}.s-tv .amount{color:var(--pop);font-size:min(140px,calc(860px/var(--n)));font-weight:800;line-height:1.1}.s-tv .message{font-size:33px;font-weight:600;line-height:1.3}
+
+/* Old computer window */
+.s-window{--main:#0a2a8c;--pop:#ffd84a;--dark:#15171c;--light:#d9d9d6;width:820px;font-family:"Tahoma","Verdana",var(--in),sans-serif}
+.s-window .a{padding:8px;border:5px solid;border-color:#fff #6d6d6d #6d6d6d #fff;outline:4px solid var(--dark);margin:4px;background:var(--light);color:var(--dark);text-align:left}
+.s-window .b{display:flex;align-items:center;gap:8px;height:58px;padding:0 8px 0 18px;background:var(--main);color:var(--light);font-size:29px;font-weight:700}.s-window .b span{flex:1}.s-window .b i,.s-window .d{box-sizing:border-box;border:4px solid;border-color:#fff #6d6d6d #6d6d6d #fff;background:var(--light);color:var(--dark);font-style:normal;text-align:center}.s-window .b i{width:44px;height:42px;font-size:26px;line-height:32px}
+.s-window .c{display:flex;gap:30px;align-items:center;padding:28px 26px 20px}.s-window .c svg{flex:none;width:150px;height:150px}.s-window .c div{min-width:0}
+.s-window .d{width:200px;margin:0 auto 18px;padding:8px 0 10px;font-size:29px}
+.s-window .top{font-size:28px}.s-window .name{font-size:max(32px,min(58px,calc(920px/var(--m))));font-weight:700;line-height:1.12}.s-window .amount{color:var(--main);font-size:min(118px,calc(790px/var(--n)));font-weight:700;line-height:1.15;letter-spacing:-3px}.s-window .message{margin-top:4px;font-size:31px;line-height:1.35}
+
+/* Vinyl record */
+.s-vinyl{--main:#c2451e;--pop:#ffc857;--dark:#191417;--light:#fff3de;width:900px}
+.s-vinyl .a{height:470px}.s-vinyl .b{position:absolute;right:14px;top:14px;width:442px;height:442px;border-radius:50%;background:radial-gradient(circle,#0000 0 112px,#0000 113px),repeating-radial-gradient(circle,#ffffff21 0 2px,#0000 2px 11px),var(--dark)}
+.s-vinyl .b i{position:absolute;inset:0;border-radius:50%;background:conic-gradient(#0000 20deg,#ffffff38 45deg,#0000 70deg 200deg,#ffffff38 225deg,#0000 250deg)}
+.s-vinyl .amount{position:absolute;inset:104px;display:grid;place-items:center;border:8px solid var(--light);border-radius:50%;background:var(--pop);color:var(--dark);font-size:min(74px,calc(300px/var(--n)));font-weight:900}
+.s-vinyl .c{position:absolute;left:0;top:0;width:470px;height:470px;padding:40px 34px;display:flex;flex-direction:column;justify-content:flex-end;text-align:left;background:radial-gradient(circle at 100% 0,var(--pop) 0 70px,var(--dark) 71px 120px,var(--pop) 121px 170px,var(--dark) 171px 220px,#0000 221px),var(--main)}
+.s-vinyl .top{font-size:27px;font-weight:600}.s-vinyl .name{font-size:max(36px,min(88px,calc(740px/var(--m))));font-weight:900;line-height:1.02;letter-spacing:-1px}
+.s-vinyl .message{padding:14px 34px 18px;background:var(--light);color:var(--dark);font-size:34px;font-weight:700;line-height:1.3;text-align:left}
+
+/* Film clapperboard */
+.s-clapper{--main:#b3261e;--pop:#ffd447;--dark:#1a1c20;--light:#fff;width:840px;padding-top:76px}
+.s-clapper .a{height:74px;margin:0 10px;background:repeating-linear-gradient(-60deg,var(--light) 0 46px,var(--dark) 46px 92px);border:6px solid var(--dark)}.s-clapper .a:first-child{transform-origin:0 100%;transform:rotate(-5deg)}
+.s-clapper .b{margin:0 10px;border:6px solid var(--dark);background:var(--dark);text-align:left}.s-clapper .c{padding:18px 32px 18px;border-bottom:4px solid var(--light)}.s-clapper .d{padding:4px 32px;background:var(--main);text-align:center}
+.s-clapper .top{font-size:27px;font-weight:600}.s-clapper .name{font-size:max(34px,min(78px,calc(1200px/var(--m))));font-weight:800;line-height:1.1}.s-clapper .amount{font-size:min(150px,calc(1100px/var(--n)));font-weight:900;line-height:1.15}.s-clapper .message{padding:16px 32px 20px;border-top:4px solid var(--light);font-family:var(--hand);font-size:38px;font-weight:700;line-height:1.3}
+
+/* Boarding pass */
+.s-boarding{--main:#0d4f8b;--pop:#ffc93d;--dark:#10233c;--light:#fff;width:920px}
+.s-boarding .a{display:flex;min-height:370px;color:var(--dark);text-align:left;-webkit-mask:radial-gradient(circle at calc(100% - 330px) 0,#0000 24px,#000 25px) 0 0/100% 51% no-repeat,radial-gradient(circle at calc(100% - 330px) 100%,#0000 24px,#000 25px) 0 100%/100% 50% no-repeat}
+.s-boarding .b{flex:1;min-width:0;padding:0 34px 26px;background:linear-gradient(var(--main) 84px,var(--light) 0)}.s-boarding .c{width:330px;padding:0 26px 26px;border-left:5px dashed var(--dark);background:linear-gradient(var(--main) 84px,var(--light) 0);display:flex;flex-direction:column}
+.s-boarding .d{display:flex;align-items:center;justify-content:space-between;height:84px;color:var(--light)}.s-boarding .d svg{width:58px;height:58px}
+.s-boarding .c>i{height:92px;background:repeating-linear-gradient(90deg,var(--dark) 0 5px,#0000 5px 9px,var(--dark) 9px 19px,#0000 19px 24px,var(--dark) 24px 27px,#0000 27px 34px)}
+.s-boarding .top{font-size:29px;font-weight:700}.s-boarding .name{margin-top:24px;font-size:max(36px,min(86px,calc(880px/var(--m))));font-weight:800;line-height:1.06}.s-boarding .message{margin-top:12px;font-size:34px;font-weight:600;line-height:1.3}.s-boarding .amount{flex:1;display:grid;place-items:center;color:var(--main);font-size:min(92px,calc(390px/var(--n)));font-weight:900;line-height:1.1}
+
+/* Cafe chalkboard */
+.s-chalk{--main:#96602c;--pop:#ffe28a;--dark:#24332c;--light:#fbfdf8;width:840px;padding-top:74px;font-family:"Chalkduster","Segoe Print",var(--in),cursive}
+.s-chalk>svg{position:absolute;left:220px;top:0;width:400px;height:90px}.s-chalk .a{padding:30px 40px 34px;border:24px solid var(--main);border-radius:10px;background:radial-gradient(ellipse at 22% 74%,#ffffff17,#0000 40%),radial-gradient(ellipse at 78% 22%,#ffffff14,#0000 44%),var(--dark)}
+.s-chalk .a svg{position:absolute;left:26px;top:26px;width:108px;height:108px;opacity:.85}.s-chalk .a svg+svg{left:auto;right:26px}.s-chalk .b{height:12px;margin:2px auto 14px;width:62%;border-bottom:5px solid var(--light);border-radius:50%;opacity:.8}
+.s-chalk .top{max-width:500px;margin:0 auto;font-size:27px}.s-chalk .name{max-width:520px;margin:0 auto;font-size:max(32px,min(66px,calc(760px/var(--m))));line-height:1.2}.s-chalk .amount{color:var(--pop);font-size:min(124px,calc(900px/var(--n)));line-height:1.15}.s-chalk .message{font-size:34px;line-height:1.36}
+
+/* Terminal */
+.s-terminal{--main:#3a4350;--pop:#6dff9c;--dark:#0b0f14;--light:#e4edf5;width:880px;font-family:var(--mono)}
+.s-terminal .a{border-radius:20px;overflow:hidden;background:var(--dark);border:4px solid var(--main);text-align:left}.s-terminal .b{display:flex;gap:14px;align-items:center;height:58px;padding:0 24px;background:var(--main)}.s-terminal .b i{width:22px;height:22px;border-radius:50%;background:var(--light)}.s-terminal .b i:first-child{background:var(--pop)}
+.s-terminal .c{padding:24px 34px 30px}.s-terminal .d{color:var(--pop);font-size:30px;font-weight:700;margin-bottom:8px}
+.s-terminal .top{font-size:28px}.s-terminal .name{font-size:max(32px,min(66px,calc(1160px/var(--m))));font-weight:700;line-height:1.16}.s-terminal .amount{color:var(--pop);font-size:min(128px,calc(1120px/var(--n)));font-weight:700;line-height:1.2;letter-spacing:-4px}.s-terminal .message{font-size:32px;line-height:1.4}
+.s-terminal .c::after{content:"";display:block;width:24px;height:40px;margin-top:12px;background:var(--pop);animation:cursor 1s steps(1) infinite}
+
+/* Cat with a sign */
+.s-cat{--main:#c23b5e;--pop:#ffb45c;--dark:#33202a;--light:#fffaf2;width:740px}
+.s-cat .a{width:460px;height:316px;margin:0 auto}.s-cat .b{margin:-40px auto 0;padding:52px 36px 32px;border:10px solid var(--dark);border-radius:32px;background:var(--light);color:var(--dark)}
+.s-cat .b>svg{position:absolute;left:50%;top:-46px;width:520px;height:92px;margin-left:-260px}
+.s-cat .top{font-size:27px;font-weight:600}.s-cat .name{font-size:max(32px,min(72px,calc(1100px/var(--m))));font-weight:800;line-height:1.1}.s-cat .amount{color:var(--main);font-size:min(134px,calc(960px/var(--n)));font-weight:900;line-height:1.12}.s-cat .message{font-size:35px;font-weight:600;line-height:1.3}
+
+/* Cherry blossom */
+.s-sakura{--main:#bf2a4a;--pop:#ffc0d3;--dark:#3b1f2b;--light:#fff6f3;width:880px;padding:16px 10px 10px}
+.s-sakura .a{display:flex;align-items:center;min-height:390px;padding:34px 370px 34px 48px;border-radius:14px;background:var(--light);color:var(--dark);text-align:left}
+.s-sakura .c{position:absolute;right:36px;top:50%;width:310px;height:310px;margin-top:-140px;border-radius:50%;background:var(--main);display:grid;place-items:center;color:var(--light)}.s-sakura .a>svg{position:absolute;right:-6px;left:auto;top:-22px;width:520px;height:230px}
+.s-sakura .top{font-size:27px;font-weight:600}.s-sakura .name{font:700 max(34px,min(80px,calc(720px/var(--m))))/1.1 var(--serif)}.s-sakura .message{margin-top:12px;font-size:34px;font-weight:600;line-height:1.34}.s-sakura .amount{padding-top:34px;font-size:min(108px,calc(410px/var(--n)));font-weight:800}
+.s-sakura .d{position:absolute;inset:0;overflow:hidden;pointer-events:none}.s-sakura .d i{position:absolute;top:-30px;width:24px;height:18px;border-radius:100% 0 100% 0;background:var(--pop);animation:petal 5s linear infinite}
+
+/* Planet with rings */
+.s-planet{--main:#6b2fb3;--pop:#ffc65c;--dark:#160b33;--light:#fff;width:840px}
+.s-planet .a{width:820px;height:520px;margin:0 auto}.s-planet .b{position:absolute;left:210px;right:210px;top:128px}
+.s-planet .top{font-size:25px;font-weight:600;line-height:1.15}.s-planet .amount{font-size:min(140px,calc(590px/var(--n)));font-weight:900;line-height:1.15}
+.s-planet .name{position:relative;margin-top:-14px;font-size:max(36px,min(78px,calc(1300px/var(--m))));font-weight:900;line-height:1.1}.s-planet .message{margin-top:8px;font-size:38px;font-weight:700;line-height:1.3}
+
+/* Hot-air balloon */
+.s-balloon{--main:#c8322b;--pop:#ffc93a;--dark:#1c2c54;--light:#fffaf0;width:700px}
+.s-balloon .a{width:600px;height:730px;margin:0 auto}.s-balloon .b{position:absolute;left:24px;right:24px;top:210px;padding:12px 10px 16px;background:var(--dark);border-block:8px solid var(--light)}
+.s-balloon .top{font-size:26px;font-weight:600}.s-balloon .amount{color:var(--pop);font-size:min(136px,calc(780px/var(--n)));font-weight:900;line-height:1.05}
+.s-balloon .name{position:relative;width:max-content;max-width:680px;box-sizing:border-box;margin:-64px auto 0;padding:8px 46px 12px;border-radius:16px;background:var(--dark);border:7px solid var(--light);font-size:max(30px,min(58px,calc(1080px/var(--m))));font-weight:800;line-height:1.12}.s-balloon .message{margin-top:14px;font-size:38px;font-weight:700;line-height:1.3}
+
+/* Glass */
+.s-glass{--main:#2f6df0;--pop:#a9d4ff;--dark:#101722;--light:#fff;width:900px}
+.s-glass .a{display:flex;align-items:center;gap:36px;padding:32px 46px;border-radius:44px;text-align:left}.s-glass .a::before,.s-glass .a::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.s-glass .a::before{background:var(--dark);opacity:.76}.s-glass .a::after{border:2px solid #ffffff73;background:linear-gradient(160deg,#ffffff38,#ffffff0a 42%,#0000 60%)}
+.s-glass .amount,.s-glass .b{z-index:1}.s-glass .amount{position:relative;padding-right:36px;border-right:2px solid #ffffff59;font-size:min(108px,calc(640px/var(--n)));font-weight:700;letter-spacing:-3px;line-height:1.2}.s-glass .b{flex:1;min-width:0}
+.s-glass .top{color:var(--pop);font-size:25px;font-weight:600}.s-glass .name{font-size:max(30px,min(56px,calc(720px/var(--m))));font-weight:700;line-height:1.14}.s-glass .message{margin-top:6px;font-size:32px;font-weight:500;line-height:1.32}
+
+/* Thin lines */
+.s-line{--main:#7a6a45;--pop:#f3d9a0;--dark:#0e0f12;--light:#fff;width:980px;padding:32px 130px 36px;background:linear-gradient(90deg,#0000,var(--dark) 24% 76%,#0000)}
+.s-line::before,.s-line::after{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#0000,var(--pop) 25% 75%,#0000)}.s-line::after{top:auto;bottom:0}
+.s-line .top{font-size:27px;font-weight:400}.s-line .name{font-size:max(34px,min(68px,calc(1100px/var(--m))));font-weight:300;line-height:1.16}.s-line .amount{color:var(--pop);font-size:min(120px,calc(1000px/var(--n)));font-weight:200;line-height:1.15}.s-line .message{margin-top:4px;font:italic 400 35px/1.36 var(--serif)}
+
+/* Highway sign */
+.s-highway{--main:#0a6240;--pop:#ffd21f;--dark:#17201c;--light:#fff;width:840px;font-family:"DIN Alternate","Bahnschrift","Avenir Next",var(--in),sans-serif}
+.s-highway::before,.s-highway::after{content:"";position:absolute;top:30px;bottom:0;left:150px;width:30px;background:linear-gradient(90deg,#ffffff4d 30%,#0000 0),var(--dark)}.s-highway::after{left:auto;right:150px}
+.s-highway .a{z-index:1;display:flex;align-items:center;gap:30px;padding:30px 40px 32px;border:9px solid var(--light);outline:9px solid var(--main);margin:9px;border-radius:30px;background:var(--main);text-align:left}.s-highway .a svg{flex:none;width:150px;height:250px}.s-highway .b{flex:1;min-width:0}
+.s-highway .c{z-index:1;width:max-content;max-width:760px;margin:20px auto 34px}
+.s-highway .top{font-size:29px;font-weight:600}.s-highway .name{font-size:max(36px,min(84px,calc(920px/var(--m))));font-weight:700;line-height:1.08}.s-highway .amount{font-size:min(140px,calc(830px/var(--n)));font-weight:700;line-height:1.1}.s-highway .message{padding:14px 32px 17px;border:7px solid var(--dark);border-radius:18px;background:var(--pop);color:var(--dark);font-size:35px;font-weight:700;line-height:1.28}
+
+/* Heart */
+.s-heart{--main:#c4153f;--pop:#ffc9d6;--dark:#4a0719;--light:#fff;width:760px}
+.s-heart .a{width:680px;height:590px;margin:0 auto}.s-heart .b{position:absolute;left:90px;right:90px;top:132px;height:260px;display:flex;flex-direction:column;justify-content:center}
+.s-heart .top{font-size:27px;font-weight:600}.s-heart .name{font-size:max(32px,min(70px,calc(900px/var(--m))));font-weight:800;line-height:1.08}.s-heart .amount{color:var(--light);font-size:min(138px,calc(660px/var(--n)));font-weight:900;line-height:1.08}
+.s-heart .message{margin-top:4px;font-size:39px;font-weight:700;line-height:1.3}
+
 /* A test must never look like money. */
 .alert.test .top{width:max-content;max-width:none;margin:0 auto 6px;padding:3px 16px;box-sizing:border-box;border:2px solid #fff;border-radius:8px;background:#a92116;color:#fff;text-shadow:none}
 .s-ticker.test .top,.s-chat.test .top,.s-comic.test .top,.s-receipt.test .top,.s-board.test .top{margin-left:0}
-.s-postcard.test .top,.s-mini.test .top{margin-left:0}.s-rangoli.test .top,.s-kite.test .top{font-size:22px;padding:3px 10px}.s-mini.test .top{margin-bottom:2px;font-size:19px;padding:1px 10px}
+.s-postcard.test .top,.s-mini.test .top,.s-cyber.test .top,.s-window.test .top,.s-vinyl.test .top,.s-clapper.test .top,.s-boarding.test .top,.s-terminal.test .top,.s-sakura.test .top,.s-glass.test .top,.s-highway.test .top,.s-battle.test .top{margin-left:0}.s-samosa.test .top,.s-planet.test .top,.s-heart.test .top,.s-jersey.test .top,.s-ghost.test .top{font-size:22px;padding:3px 10px}.s-rangoli.test .top,.s-kite.test .top{font-size:22px;padding:3px 10px}.s-mini.test .top{margin-bottom:2px;font-size:19px;padding:1px 10px}
 
-/* Colours for any style. Without one, a style keeps its own. */
+/* Colours for any template. Without one, a template keeps its own. */
 .alert[data-theme=green]{--main:#0b6b46;--pop:#ffe08a;--dark:#06301f;--light:#f1fbf5}
 .alert[data-theme=marigold]{--main:#b3470a;--pop:#ffc738;--dark:#431505;--light:#fff5df}
 .alert[data-theme=pink]{--main:#c2185b;--pop:#ffe14d;--dark:#4a0a2e;--light:#fff0f6}
@@ -793,7 +1047,37 @@ p{margin:0;overflow-wrap:anywhere}
 .alert[data-theme=black]{--main:#3a3d42;--pop:#fff;--dark:#0b0c0d;--light:#f3f4f5}
 .alert[data-theme=tricolour]{--main:#08602f;--pop:#ff9f3d;--dark:#0b1f5e;--light:#fff}
 
-/* Built-in animations: each style arrives in its own way. */
+
+/* While it is on the stream: every template keeps moving a little, whichever way it came in. */
+@keyframes breathe{50%{transform:scale(1.014)}}@keyframes throb{50%{transform:scale(1.05)}}@keyframes tilt{from{transform:rotate(-.7deg)}to{transform:rotate(.7deg)}}@keyframes hum{0%,8%,16%,60%,68%,to{opacity:1}4%,64%{opacity:.62}12%{opacity:.8}}
+@keyframes wobble{0%{transform:rotate(-1deg)}33%{transform:rotate(.8deg)}66%{transform:rotate(-.3deg) scale(1.01)}}@keyframes turny{from{transform:perspective(1400px) rotateY(-11deg)}to{transform:perspective(1400px) rotateY(11deg)}}@keyframes turnx{from{transform:perspective(1400px) rotateX(5deg)}to{transform:perspective(1400px) rotateX(-5deg)}}
+@keyframes bob{50%{transform:translateY(-8px)}}@keyframes nod{0%,70%,to{transform:rotate(0)}76%,88%{transform:rotate(-12deg)}82%,94%{transform:rotate(12deg)}}@keyframes flick{0%,92%,to{transform:rotateX(0)}96%{transform:rotateX(-88deg)}}@keyframes hang2{from{transform:rotate(-1.3deg)}to{transform:rotate(1.3deg)}}
+@keyframes jolt{0%,88%,to{transform:none}90%{transform:translate(-9px,2px) skewX(-6deg)}93%{transform:translate(8px,-2px)}96%{transform:translate(-4px) skewX(3deg)}}@keyframes scan{from{background-position:0 0,0 0,0 0}to{background-position:0 90px,0 0,0 0}}@keyframes lift{from{transform:translate(0,0) rotate(0)}to{transform:translate(8px,-8px) rotate(-6deg)}}
+@keyframes nudge{50%{transform:translateY(-14px)}}@keyframes hearts{0%{opacity:0}30%{opacity:1}to{opacity:0;translate:0 -90px}}@keyframes sheen{0%,60%{transform:translateX(-130%) skewX(-18deg)}to{transform:translateX(420%) skewX(-18deg)}}@keyframes snap{0%,86%,to{transform:rotate(-5deg)}90%{transform:rotate(-14deg)}94%{transform:rotate(0)}}
+.idle{animation:breathe 3s ease-in-out infinite}
+[data-d=ticker]>.idle,[data-d=board]>.idle,[data-d=mini]>.idle,[data-d=neon]>.idle,[data-d=score]>.idle,[data-d=window]>.idle,[data-d=highway]>.idle,[data-d=glass]>.idle,[data-d=line]>.idle,[data-d=terminal]>.idle,[data-d=clapper]>.idle,[data-d=cassette]>.idle,[data-d=arcade]>.idle{animation:none}
+[data-d=coin]>.idle{animation:turny 2.2s ease-in-out infinite alternate}[data-d=card]>.idle{animation:turny 2.6s ease-in-out infinite alternate}[data-d=vinyl]>.idle,[data-d=boarding]>.idle{animation:turnx 2.8s ease-in-out infinite alternate}
+[data-d=comic]>.idle{animation:wobble .6s steps(1) infinite}[data-d=words]>.idle,[data-d=samosa]>.idle{animation:wobble 1.6s ease-in-out infinite}
+[data-d=truck]>.idle,[data-d=auto]>.idle{animation:idle .16s infinite}[data-d=truck]>.idle{animation-duration:.24s}
+[data-d=postcard]>.idle,[data-d=news]>.idle,[data-d=shagun]>.idle,[data-d=matchbox]>.idle{animation:tilt 2.4s ease-in-out infinite alternate}
+[data-d=kite]>.idle{animation:none}.s-kite .sky{animation:sway 2.2s ease-in-out infinite alternate}[data-d=jersey]>.idle,[data-d=receipt]>.idle{transform-origin:50% 0;animation:hang2 2.4s ease-in-out infinite alternate}
+[data-d=chalk]>.idle,[data-d=led]>.idle{transform-origin:50% 0;animation:hang2 2.4s ease-in-out infinite alternate}
+[data-d=ghost]>.idle,[data-d=balloon]>.idle,[data-d=planet]>.idle,[data-d=scroll]>.idle,[data-d=holi]>.idle{animation:floaty 1.7s ease-in-out infinite alternate}
+[data-d=cyber]>.idle{animation:jolt 3.2s 1.4s infinite}
+.s-classic{overflow:hidden}.s-classic::after,.s-glass .b::after,.s-ticker::after,.s-mini .pill::after{content:"";position:absolute;top:0;bottom:0;left:0;width:22%;background:linear-gradient(90deg,#fff0,#ffffff40,#fff0);transform:translateX(-130%) skewX(-18deg);animation:sheen 3.6s 1.2s ease-in-out infinite both;pointer-events:none}.s-mini .pill{position:relative;overflow:hidden}.s-glass .a{overflow:hidden}.s-glass .b::after{top:-60px;bottom:-60px;left:-80%}
+.s-ticker .amount,.s-mini .amount,.s-words .amount{animation:throb 1.4s 1.4s ease-in-out infinite}.s-chat .face{animation:nod 3s 1.6s infinite}.s-neon .amount{animation:hum 3.4s 1.6s infinite}.s-neon .name{animation:hum 4.6s 2s infinite}
+.tiles b{animation:flick 4.8s calc(1.6s + var(--i)*.16s) infinite}
+.s-arcade .amount svg{animation:hop .5s infinite steps(3)}.s-arcade .amount svg:last-child{animation-delay:.25s}.bumper i{animation:blink 1s 1.2s infinite steps(1)}.to>svg{transform-origin:center}
+.s-soundbox svg path{animation:ring .8s .5s infinite both}.s-soundbox svg path+path{animation-delay:.64s}.s-soundbox svg path+path+path{animation-delay:.78s}.s-shagun svg{animation:turn 24s linear infinite}.s-matchbox .d,.s-boarding .c>i{animation:breathe 1.6s ease-in-out infinite}
+.s-poster .b span{display:inline-block;animation:throb 1s calc(var(--i)*.14s) ease-in-out infinite}.s-warli .r .m{animation:bob .62s ease-in-out infinite}.s-warli .r .m:nth-child(2n){animation-delay:-.31s}.s-warli .n{animation:turn 14s linear infinite}
+.s-samosa .art .eye{animation-duration:3s}.s-led .amount{animation:hum 4s 2s infinite}.s-eid .lamps{transform-box:fill-box;transform-origin:50% 0;animation:sway2 1.8s ease-in-out infinite alternate}@keyframes sway2{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}.s-eid .tw{animation:twinkle 1.4s infinite}.s-eid .tw~.tw{animation-delay:.5s}
+.s-xmas .bulbs~path{transform-box:fill-box;transform-origin:center;animation:throb 1.2s infinite}.glow{animation:twinkle 1.1s infinite}.s-battle .b::after{animation:nudge .6s steps(2) infinite}.s-battle .amount{animation:bob 1.1s 1.2s ease-in-out infinite}.s-cyber .a{animation:scan .9s linear infinite}
+.s-card .c svg{animation:turn 9s linear infinite}.lamp circle{animation:twinkle 1.7s infinite}.lamp circle:nth-child(3n){animation-delay:.6s}.s-score .amount{animation:hum 4.4s 2s infinite}.s-tv .b{animation:scan 1.4s linear infinite}.s-window .c svg{animation:bob 1.2s ease-in-out infinite}.s-clapper .a:first-child{animation:snap 3.4s 1.6s infinite}
+.s-boarding .d svg{animation:lift .9s ease-in-out infinite alternate}.s-chalk .a svg{animation:tilt2 1.4s ease-in-out infinite alternate}@keyframes tilt2{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}.s-cat .b>svg{animation:bob 1.3s ease-in-out infinite}.s-planet .st{animation:twinkle 1.3s infinite}.s-planet .st:nth-child(2n){animation-delay:.6s}
+.s-line::before,.s-line::after{animation:gleam 2.2s ease-in-out infinite}@keyframes gleam{50%{opacity:.35;transform:scaleX(.8)}}.s-highway .a svg{animation:nudge 1.1s ease-in-out infinite}[data-d=heart]>.idle{animation:beat 1.1s .6s infinite}.s-heart .small{animation:hearts 2s infinite}.s-heart .small~.small{animation-delay:.5s}.s-heart .small~.small~.small{animation-delay:1s}
+
+
+/* Built-in animations: each template arrives in its own way. */
 @keyframes drop{from{opacity:0;transform:translateY(-50%)}60%{opacity:1;transform:translateY(5px)}}
 @keyframes pop{from{opacity:0;transform:scale(.3)}60%{opacity:1;transform:scale(1.02)}}
 @keyframes wipe{from{clip-path:inset(0 50%)}to{clip-path:inset(0)}}
@@ -807,7 +1091,7 @@ p{margin:0;overflow-wrap:anywhere}
 @keyframes feed{from{transform:translateY(-100%)}}
 @keyframes flap{from{transform:rotateX(-92deg)}25%{transform:rotateX(0)}26%{transform:rotateX(-92deg)}50%{transform:rotateX(0)}51%{transform:rotateX(-92deg)}}
 @keyframes bloom{from{opacity:0;transform:scale(0) rotate(-120deg)}}@keyframes turn{to{transform:rotate(360deg)}}
-.own:has(.s-classic){animation:drop .7s cubic-bezier(.2,.8,.3,1) both}
+.own .s-classic{animation:drop .7s cubic-bezier(.2,.8,.3,1) both}
 .own .s-ticker{animation:wipe .6s cubic-bezier(.2,.8,.2,1) both}.own .s-ticker .name{animation:up .45s .35s ease-out both}.own .s-ticker .amount{animation:up .45s .5s ease-out both}.own .s-ticker .message{animation:up .45s .7s ease-out both}
 .own .disc{animation:toss 1.3s cubic-bezier(.3,.2,.4,1) both}.own .s-coin .name{animation:unroll .4s 1.2s ease-out both}.own .s-coin .message{animation:pop .4s 1.5s both}
 .own .dots{display:flex;animation:gone 0s 1.1s both}.own .dots i{animation:typing .55s infinite}.own .dots i:nth-child(2){animation-delay:.14s}.own .dots i:nth-child(3){animation-delay:.28s}
@@ -828,32 +1112,98 @@ p{margin:0;overflow-wrap:anywhere}
 @keyframes insert{from{opacity:0;transform:translateY(-70%)}55%{opacity:1;transform:translateY(12px)}72%{transform:translateY(12px)}}
 @keyframes press{from{opacity:0;transform:scale(0) rotate(-1080deg)}30%{opacity:1}}
 @keyframes open{from{clip-path:inset(0 44% round 44px)}to{clip-path:inset(0 0 round 44px)}}
-.own .s-truck{animation:drive 1.1s ease-out both}.own .bumper i{animation:blink .7s 1s 6 steps(1)}
-.own .s-auto{animation:ride 1s ease-out both,idle .16s 1s 14}.own .s-auto .amount path:not(.no){animation:lamps .6s .8s both}
+.own .s-truck{animation:drive 1.1s ease-out both}
+.own .s-auto{animation:ride 1s ease-out both}.own .s-auto .amount path:not(.no){animation:lamps .6s .8s both}
 .own .post{animation:post .8s cubic-bezier(.2,.7,.3,1) both}.own .to>svg{animation:cancel .35s 1s both}
 .own .sky{animation:rise 1.4s ease-out both,sway 2.4s 1.4s ease-in-out infinite alternate}.own .s-kite .name{animation:unroll .4s 1.1s ease-out both}.own .s-kite .message{animation:pop .4s 1.4s both}
-.own .game{animation:boot .5s steps(6) both}.own .s-arcade .amount svg{animation:hop .5s .7s 6 steps(3)}.own .s-arcade .amount svg:last-child{animation-delay:.95s}
+.own .game{animation:boot .5s steps(6) both}
 .own .tape{animation:insert .8s ease-out both}.window svg{animation:turn 5s linear infinite}
 .own .page{animation:press .9s cubic-bezier(.2,.7,.3,1) both}
 .own .pill{animation:open .5s .1s cubic-bezier(.2,.8,.2,1) both}.own .s-mini .message{animation:pop .35s .6s both}
 
-/* Animations for any style */
+/* How 19 and on arrive */
+@keyframes ring{50%{opacity:.15}}@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+@keyframes burn{50%{transform:scale(.94,1.05) skewX(2deg)}}@keyframes steam{from{opacity:0;transform:translateY(20px)}50%{opacity:.95}to{opacity:0;transform:translateY(-16px)}}
+@keyframes roll{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 -40px 0)}}@keyframes across{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes hang{from{transform:translateY(-120%)}60%{transform:translateY(0) rotate(1.6deg)}80%{transform:rotate(-1deg)}}
+@keyframes sink{from{transform:translateY(115%)}65%{transform:translateY(-3%)}}@keyframes floaty{from{transform:translateY(-6px)}to{transform:translateY(6px)}}
+@keyframes twinkle{50%{opacity:.35}}@keyframes glitch{0%{opacity:0;clip-path:inset(40% 0 40% 0);transform:translateX(-60px)}20%{opacity:1;clip-path:inset(10% 0 60% 0);transform:translateX(40px)}40%{clip-path:inset(55% 0 5% 0);transform:translateX(-24px)}60%{clip-path:inset(0);transform:translateX(12px)}}
+@keyframes hit{from{opacity:0;transform:translateY(60px) scale(.3)}50%{opacity:1;transform:translateY(-50px) scale(1.12)}}@keyframes hp{from{background-size:0 100%}}
+@keyframes reveal{from{opacity:0;transform:perspective(1500px) rotateY(180deg) scale(.6)}60%{opacity:1}}@keyframes clap{from,30%{transform:rotate(-26deg)}60%{transform:rotate(0)}75%{transform:rotate(-7deg)}to{transform:rotate(-5deg)}}
+@keyframes slide{from{transform:translateX(-46%)}}@keyframes cursor{50%{opacity:0}}@keyframes peek{from{transform:translateY(100%)}70%{transform:translateY(-5%)}}@keyframes wink{94%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
+@keyframes petal{to{transform:translate(-90px,560px) rotate(420deg)}}@keyframes beat{0%,60%{transform:scale(1)}15%{transform:scale(1.045)}30%{transform:scale(1)}42%{transform:scale(1.03)}}@keyframes tune{from{clip-path:inset(49% 4%);filter:brightness(4)}50%{clip-path:inset(49% 0);filter:brightness(3)}to{clip-path:inset(0)}}
+.own .s-soundbox .a{animation:pop .45s ease-out both,shake .35s .6s 3}.own .s-soundbox .message{animation:pop .4s .9s both}
+.own .s-shagun .a{animation:drop .7s ease-out both}.own .s-shagun .message{animation:feed .5s .7s ease-out both;z-index:-1}
+.own .s-matchbox .a{animation:pop .5s ease-out both}.own .s-matchbox .a svg{animation:slide .5s .5s ease-out both;z-index:-1}.own .s-matchbox .message{animation:across .5s .8s ease-out both}
+.own .s-poster .a{animation:roll .8s ease-out both}.own .s-poster .name{animation:poster .5s .6s ease-out both}@keyframes poster{from{opacity:0;transform:rotate(-6deg) scale(2.4)}to{opacity:1;transform:rotate(-6deg)}}.own .s-poster .amount{animation:slam .45s 1s both}
+.own .s-warli .a{animation:across .9s ease-out both}
+.own .s-chaiglass .a{animation:drop .6s ease-out both}.steam path{animation:steam 2.4s ease-in-out infinite}.steam path+path{animation-delay:.5s}.steam path+path+path{animation-delay:1s}.own .s-chaiglass .c{animation:unroll .4s .5s ease-out both}.own .s-chaiglass .message{animation:pop .4s .9s both}
+.own .s-samosa .a{animation:toss2 .9s ease-out both}@keyframes toss2{from{transform:translateY(-120%) rotate(-300deg)}65%{transform:translateY(0)}78%{transform:translateY(-22px)}}.own .s-samosa .name{animation:unroll .4s .8s ease-out both}.own .s-samosa .message{animation:pop .4s 1.1s both}
+.own .s-led{animation:hang .8s ease-out both}.own .s-led .name{animation:across .5s .7s steps(18) both}.own .s-led .amount{animation:across .6s 1.1s steps(18) both}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:burn .5s ease-in-out infinite}.own .s-diya .a{animation:sink .8s ease-out both}.own .s-diya .c{animation:unroll .4s .7s ease-out both}.own .s-diya .message{animation:pop .4s 1s both}
+.own .s-holi .art path,.own .s-holi .art circle{transform-box:fill-box;transform-origin:center;animation:pop .35s both}.own .s-holi .art path~path{animation-delay:.15s}.own .s-holi .art path~path~path{animation-delay:.28s}.own .s-holi .art path~path~path~path~path{animation-delay:.5s}.own .s-holi .b{animation:slam .4s .75s both}.own .s-holi .message{animation:pop .4s 1.1s both}
+.own .s-eid .a{animation:roll 1s ease-out both}.own .s-eid .message{animation:pop .4s 1s both}
+.own .s-xmas .a{transform-origin:50% 100%;animation:grow .7s cubic-bezier(.2,.8,.3,1.2) both}@keyframes grow{from{transform:scale(.4,0)}}.bulbs circle{animation:twinkle 1s infinite}.bulbs circle:nth-child(2n){animation-delay:.5s}.own .s-xmas .c{animation:pop .4s .6s both}.own .s-xmas .message{animation:pop .4s .9s both}
+.own .s-cake .d{animation:unroll .3s both}.own .s-cake .c{animation:drop .5s .25s ease-out both}.own .s-cake .b{animation:drop .5s .6s ease-out both}.own .s-cake>svg{animation:drop .5s .95s ease-out both}.own .s-cake .message{animation:pop .4s 1.3s both}
+.own .s-pumpkin .a{animation:boom .6s ease-out both}.own .s-pumpkin .c{animation:unroll .4s .6s ease-out both}.own .s-pumpkin .message{animation:pop .4s .9s both}
+.own .s-ghost .a{animation:peek 1s ease-out both}.eye{transform-box:fill-box;transform-origin:center;animation:wink 4s infinite}.own .s-ghost .message{animation:pop .4s 1s both}
+.own .s-scroll{animation:roll 1s .15s ease-out both}.own .s-scroll svg{animation:slam .35s 1.1s both}
+.own .s-battle .a{animation:slide2 .4s ease-out both}@keyframes slide2{from{transform:translateX(-110%)}}.own .s-battle .a i{animation:across .8s .4s ease-out both}.own .s-battle .amount{animation:hit .6s .5s ease-out both}.own .s-battle .b{animation:sink .45s .2s ease-out both}
+.own .s-cyber .a{animation:tune .35s ease-out both}.own .s-cyber .name{animation:glitch .5s .3s steps(6) both}.own .s-cyber .b{animation:slide2 .4s .5s ease-out both}.own .s-cyber .message{animation:glitch .45s .8s steps(5) both}
+.own .s-card .a{animation:reveal 1s ease-out both}
+.own .s-jersey .a{animation:drop .6s ease-out both}.own .s-jersey .amount{animation:slam .45s .5s both}.own .s-jersey .message{animation:pop .4s .9s both}
+.own .s-score{animation:sink .8s ease-out both}.own .lamp circle{animation:flicker .8s .8s both}.own .s-score .amount path:not(.no){animation:lamps .6s .9s both}
+.own .s-tv{animation:drop .5s ease-out both}.own .s-tv .b{animation:tune .5s .5s ease-out both}
+.own .s-window .a{animation:zoom .3s steps(5) both}@keyframes zoom{from{transform:scale(.1)}}
+.own .s-vinyl .a{animation:drop .5s ease-out both}.own .s-vinyl .b{animation:slide .7s .45s ease-out both}.s-vinyl .b i{animation:turn 2.4s linear infinite}.own .s-vinyl .message{animation:across .5s .9s ease-out both}
+.own .s-clapper .b{animation:pop .4s both}.own .s-clapper .a{animation:pop .4s both}.own .s-clapper .a:first-child{animation:clap .8s .2s ease-in both}
+.own .s-boarding .a{animation:slide2 .7s cubic-bezier(.2,.8,.3,1) both}.own .s-boarding .c{animation:reveal .5s .7s ease-out both}.own .s-boarding .d svg{animation:slide3 .8s .5s ease-out both}@keyframes slide3{from{opacity:0;transform:translateX(-260px)}}
+.own .s-chalk{transform-origin:50% 0;animation:hang .9s ease-out both}.own .s-chalk .name{animation:across .6s .7s both}.own .s-chalk .amount{animation:across .5s 1.1s both}.own .s-chalk .message{animation:across .5s 1.4s both}
+.own .s-terminal .a{animation:zoom .25s both}.own .s-terminal .top{animation:across .3s .3s steps(20) both}.own .s-terminal .name{animation:across .4s .6s steps(14) both}.own .s-terminal .amount{animation:across .4s 1s steps(9) both}.own .s-terminal .message{animation:across .7s 1.4s steps(24) both}
+.own .s-cat .b{animation:sink .5s ease-out both}.own .s-cat .a{animation:peek .5s .45s ease-out both;z-index:-1}
+.own .s-sakura .a{animation:across .8s ease-out both}.own .s-sakura .c{animation:pop .5s .5s both}
+.own .s-planet .a{animation:boom .7s ease-out both}.own .s-planet .name{animation:pop .4s .6s both}.own .s-planet .message{animation:pop .4s .9s both}
+.own .s-balloon{animation:sink 1.1s ease-out both}
+.own .s-glass .a{animation:soft .6s ease-out both}@keyframes soft{from{opacity:0;transform:translateY(26px) scale(.97)}}
+.own .s-line::before,.own .s-line::after{animation:unroll .6s ease-out both}.own .s-line{animation:wipe .8s ease-out both}.own .s-line p{animation:soft .5s .5s both}.own .s-line .amount{animation-delay:.7s}.own .s-line .message{animation-delay:.9s}
+.own .s-highway{animation:sink .8s ease-out both}.own .s-highway .c{animation:swing2 .7s .7s ease-out both}@keyframes swing2{from{opacity:0;transform:perspective(900px) rotateX(-90deg)}}
+.own .s-heart .a{animation:boom .5s ease-out both}.own .s-heart .message{animation:pop .4s .7s both}
+/* These parts arrive and then keep moving */
+.own .s-words .amount{animation:slam .45s .45s both,throb 1.4s 1.4s ease-in-out infinite}.own .s-ticker .amount{animation:up .45s .5s ease-out both,throb 1.4s 1.4s ease-in-out infinite}.own .s-chat .face{animation:pop .3s both,nod 3s 1.6s infinite}
+.own .s-neon .name{animation:flicker 1s both,hum 4.6s 2s infinite}.own .s-neon .amount{animation:flicker 1.1s .35s both,hum 3.4s 1.8s infinite}.own .tiles b{animation:flap .9s calc(var(--i)*45ms) linear both,flick 4.8s calc(1.8s + var(--i)*.16s) infinite}
+.own .s-battle .amount{animation:hit .6s .5s ease-out both,bob 1.1s 1.2s ease-in-out infinite}.own .lamp circle{animation:flicker .8s .8s both,twinkle 1.7s 1.7s infinite}.own .lamp circle:nth-child(3n){animation-delay:.8s,2.2s}.own .s-led .amount{animation:across .6s 1.1s steps(18) both,hum 4s 2.2s infinite}
+.own .s-line::before,.own .s-line::after{animation:unroll .6s ease-out both,gleam 2.2s 1s ease-in-out infinite}.own .s-clapper .a:first-child{animation:clap .8s .2s ease-in both,snap 3.4s 1.6s infinite}.own .s-boarding .d svg{animation:slide3 .8s .5s ease-out both,lift .9s 1.3s ease-in-out infinite alternate}
+.own .s-cyber .a{animation:tune .35s ease-out both,scan .9s linear infinite}.own .s-tv .b{animation:tune .5s .5s ease-out both,scan 1.4s 1s linear infinite}.own .s-heart .message{animation:pop .4s .7s both}
+
+/* Animations for any template */
 @keyframes flip{from{opacity:0;transform:perspective(1600px) rotateX(-90deg)}40%{opacity:1}65%{transform:perspective(1600px) rotateX(14deg)}}
 @keyframes swing{from{opacity:0;transform:rotate(var(--sw))}15%{opacity:1}30%{transform:rotate(calc(var(--sw)*-.85))}50%{transform:rotate(calc(var(--sw)*.55))}70%{transform:rotate(calc(var(--sw)*-.3))}}
 @keyframes spin{from{opacity:0;transform:scale(0) rotate(-540deg)}}
-@keyframes leave{to{opacity:0;transform:scale(.9)}}
-.move{--sw:1.6deg}.move:has(.s-ticker){--sw:.5deg}
+.move{--sw:1.6deg}.move[data-d=ticker]{--sw:.5deg}
 .in[data-animation=drop]{animation:drop .7s cubic-bezier(.2,.8,.3,1) both}
 .in[data-animation=pop],.in[data-animation=coins]{animation:pop .5s ease-out both}
 .in[data-animation=flip]{animation:flip .8s ease-out both;transform-origin:top}
 .in[data-animation=swing]{animation:swing 1.6s ease-in-out both;transform-origin:top}
 .in[data-animation=spin]{animation:spin .8s cubic-bezier(.2,.8,.3,1) both}
-.move.out{animation:leave .4s ease-in both}.move.out:has(.s-ticker){animation:wipe .45s ease-in reverse both}
+/* Leaving: every template has its own way out. */
+@keyframes out-fade{to{opacity:0;transform:scale(.9)}}@keyframes out-up{30%{transform:translateY(4%)}to{transform:translateY(-125%)}}@keyframes out-down{25%{transform:translateY(-4%)}to{transform:translateY(125%)}}@keyframes out-left{25%{transform:translateX(3%)}to{transform:translateX(-120%)}}@keyframes out-right{25%{transform:translateX(-3%)}to{transform:translateX(120%)}}
+@keyframes out-small{30%{opacity:1;transform:scale(1.06)}to{opacity:0;transform:scale(.1)}}@keyframes out-spin{to{opacity:0;transform:scale(0) rotate(400deg)}}@keyframes out-toss{to{opacity:0;transform:perspective(1400px) translateY(-60%) scale(.2) rotateY(900deg)}}@keyframes out-fold{to{opacity:0;transform:perspective(1500px) rotateX(-92deg)}}@keyframes out-flip{to{opacity:0;transform:perspective(1500px) rotateY(180deg) scale(.5)}}
+@keyframes out-wipe{from{clip-path:inset(-30px)}to{clip-path:inset(0 50%)}}@keyframes out-erase{from{clip-path:inset(-30px)}to{clip-path:inset(0 0 0 100%)}}@keyframes out-roll{from{clip-path:inset(-30px)}to{clip-path:inset(0 0 100% 0)}}@keyframes out-shut{from{clip-path:inset(-30px)}to{clip-path:inset(49.5% 0)}}@keyframes out-pill{from{clip-path:inset(0 0 round 44px)}to{opacity:0;clip-path:inset(0 46% round 44px)}}
+@keyframes out-burst{20%{transform:scale(.92)}to{opacity:0;transform:scale(1.45)}}@keyframes out-zoom{to{opacity:0;transform:scale(3)}}@keyframes out-flicker{0%,20%,44%{opacity:1}12%,32%{opacity:.15}60%,to{opacity:0}}@keyframes out-blink{0%,40%,80%{opacity:1}20%,60%,to{opacity:0}}
+@keyframes out-tear{20%{transform:translateY(3%)}to{opacity:0;transform:translate(24%,110%) rotate(24deg)}}@keyframes out-post{to{opacity:0;transform:translate(90%,-90%) rotate(30deg) scale(.6)}}@keyframes out-fly{20%{transform:translateY(5%) rotate(-5deg)}to{transform:translate(35%,-130%) rotate(22deg)}}@keyframes out-press{to{opacity:0;transform:scale(0) rotate(-720deg)}}
+@keyframes out-tip{40%{transform:rotate(-16deg)}to{opacity:0;transform:translate(-60%,30%) rotate(-70deg)}}@keyframes out-bite{0%,24%{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}25%,49%{clip-path:polygon(0 0,72% 0,64% 18%,74% 34%,62% 52%,72% 72%,64% 100%,0 100%)}50%,74%{clip-path:polygon(0 0,42% 0,34% 18%,44% 34%,32% 52%,42% 72%,34% 100%,0 100%)}75%,99%{clip-path:polygon(0 0,16% 0,9% 18%,18% 34%,7% 52%,16% 72%,9% 100%,0 100%)}to{clip-path:polygon(0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 100%)}}
+@keyframes out-dark{30%{opacity:1;filter:brightness(.4)}to{opacity:0;filter:brightness(0)}}@keyframes out-sink{to{transform:scale(1,0)}}@keyframes out-vanish{to{opacity:0;transform:translateY(-34%) scale(.8,1.25)}}@keyframes out-tv{45%{transform:scale(1,.012);filter:brightness(3)}to{opacity:0;transform:scale(0,.012);filter:brightness(4)}}
+@keyframes out-glitch{20%{transform:translateX(30px);clip-path:inset(20% 0 30% 0)}40%{transform:translateX(-50px);clip-path:inset(60% 0 8% 0)}60%{transform:translateX(40px);clip-path:inset(5% 0 80% 0)}to{opacity:0;transform:translateX(-120px);clip-path:inset(48% 0 48% 0)}}@keyframes out-shutwin{to{transform:translateY(45%) scale(.05)}}@keyframes out-takeoff{25%{transform:translateX(-4%)}to{transform:translate(110%,-60%) rotate(-14deg)}}
+@keyframes out-blow{to{opacity:0;transform:translateX(26%) skewX(-10deg)}}@keyframes out-warp{35%{transform:scale(1.25,.7)}to{opacity:0;transform:translateX(70%) scale(.02,.02)}}@keyframes out-rise{15%{transform:translateY(3%)}to{transform:translateY(-130%) rotate(3deg)}}@keyframes out-soft{to{opacity:0;transform:translateY(24px)}}@keyframes out-pass{to{opacity:0;transform:translateY(40%) scale(1.9)}}@keyframes out-pop{45%{transform:scale(1.16)}to{opacity:0;transform:scale(0)}}@keyframes out-duck{20%{transform:translateY(-5%)}to{transform:translateY(130%)}}@keyframes out-swing{30%{transform:rotate(5deg)}to{opacity:0;transform:rotate(-40deg) translateY(60%)}}
+.move.out{animation:out-fade .4s ease-in both}
+.out[data-animation=drop]{animation:out-down .6s ease-in both}.out[data-animation=pop]{animation:out-small .4s ease-in both}.out[data-animation=coins]{animation:out-small .4s ease-in both}.out[data-animation=flip]{animation:out-fold .5s ease-in both}.out[data-animation=swing]{animation:out-swing .7s ease-in both}.out[data-animation=spin]{animation:out-spin .6s ease-in both}.out[data-animation=flip],.out[data-animation=swing]{transform-origin:top}
+.out[data-animation=own][data-d=classic]{animation:out-up .5s ease-in both}.out[data-animation=own][data-d=ticker]{animation:out-wipe .5s ease-in both}.out[data-animation=own][data-d=coin]{animation:out-toss .7s ease-in both}.out[data-animation=own][data-d=chat]{animation:out-soft .4s ease-in both}.out[data-animation=own][data-d=comic]{animation:out-burst .4s ease-in both}.out[data-animation=own][data-d=neon]{animation:out-flicker .6s ease-in both}.out[data-animation=own][data-d=receipt]{animation:out-tear .7s ease-in both}.out[data-animation=own][data-d=board]{transform-origin:50% 0;animation:out-fold .5s ease-in both}.out[data-animation=own][data-d=rangoli]{animation:out-spin .7s ease-in both}.out[data-animation=own][data-d=words]{animation:out-zoom .4s ease-in both}.out[data-animation=own][data-d=truck]{animation:out-right .8s ease-in both}.out[data-animation=own][data-d=auto]{animation:out-left .8s ease-in both}.out[data-animation=own][data-d=postcard]{animation:out-post .7s ease-in both}.out[data-animation=own][data-d=kite]{animation:out-fly .8s ease-in both}.out[data-animation=own][data-d=arcade]{animation:out-shut .4s steps(6) both}.out[data-animation=own][data-d=cassette]{animation:out-up .6s ease-in both}.out[data-animation=own][data-d=news]{animation:out-press .7s ease-in both}.out[data-animation=own][data-d=mini]{animation:out-pill .4s ease-in both}.out[data-animation=own][data-d=soundbox]{animation:out-small .4s ease-in both}.out[data-animation=own][data-d=shagun]{animation:out-down .6s ease-in both}.out[data-animation=own][data-d=matchbox]{animation:out-left .6s ease-in both}.out[data-animation=own][data-d=poster]{animation:out-roll .6s ease-in both}.out[data-animation=own][data-d=warli]{animation:out-erase .6s ease-in both}.out[data-animation=own][data-d=chaiglass]{animation:out-tip .8s ease-in both}.out[data-animation=own][data-d=samosa]{animation:out-bite .9s steps(1) both}.out[data-animation=own][data-d=led]{animation:out-up .7s ease-in both}.out[data-animation=own][data-d=diya]{animation:out-dark .7s ease-in both}.out[data-animation=own][data-d=holi]{animation:out-burst .5s ease-in both}.out[data-animation=own][data-d=eid]{animation:out-roll .7s ease-in both}.out[data-animation=own][data-d=xmas]{transform-origin:50% 100%;animation:out-sink .5s ease-in both}.out[data-animation=own][data-d=cake]{animation:out-down .6s ease-in both}.out[data-animation=own][data-d=pumpkin]{animation:out-spin .6s ease-in both}.out[data-animation=own][data-d=ghost]{animation:out-vanish .7s ease-in both}.out[data-animation=own][data-d=scroll]{animation:out-roll .7s ease-in both}.out[data-animation=own][data-d=battle]{animation:out-blink .6s steps(1) both}.out[data-animation=own][data-d=cyber]{animation:out-glitch .5s ease-in both}.out[data-animation=own][data-d=card]{animation:out-flip .7s ease-in both}.out[data-animation=own][data-d=jersey]{animation:out-up .6s ease-in both}.out[data-animation=own][data-d=score]{animation:out-down .7s ease-in both}.out[data-animation=own][data-d=tv]{animation:out-tv .5s ease-in both}.out[data-animation=own][data-d=window]{animation:out-shutwin .3s steps(6) both}.out[data-animation=own][data-d=vinyl]{animation:out-right .6s ease-in both}.out[data-animation=own][data-d=clapper]{transform-origin:0 100%;animation:out-fold .5s ease-in both}.out[data-animation=own][data-d=boarding]{animation:out-takeoff .8s ease-in both}.out[data-animation=own][data-d=chalk]{animation:out-erase .6s ease-in both}.out[data-animation=own][data-d=terminal]{animation:out-shut .3s steps(8) both}.out[data-animation=own][data-d=cat]{animation:out-duck .6s ease-in both}.out[data-animation=own][data-d=sakura]{animation:out-blow .7s ease-in both}.out[data-animation=own][data-d=planet]{animation:out-warp .7s ease-in both}.out[data-animation=own][data-d=balloon]{animation:out-rise 1s ease-in both}.out[data-animation=own][data-d=glass]{animation:out-soft .45s ease-in both}.out[data-animation=own][data-d=line]{animation:out-wipe .5s ease-in both}.out[data-animation=own][data-d=highway]{animation:out-pass .5s ease-in both}.out[data-animation=own][data-d=heart]{animation:out-pop .5s ease-in both}
+.out .s-diya .flame{animation:out-sink .2s both}
 .coin{position:absolute;top:-70px;width:60px;height:60px;box-sizing:border-box;border:5px solid #c98a00;border-radius:50%;background:#ffcf33;color:#8a5a00;font:800 36px/50px system-ui,sans-serif;text-align:center;animation:fall var(--t) var(--d) ease-in both}
 @keyframes fall{75%{opacity:1}to{opacity:0;transform:translateY(var(--fall)) rotateY(900deg) rotate(40deg)}}
 /* OBS 30 and older: their browser cannot mix colours. */
 @supports not (color:color-mix(in srgb,red,red)){.s-neon{background:radial-gradient(closest-side,var(--dark) 40%,#0000)}.s-postcard .note{border-right:3px solid #a9a496}.s-postcard .to>i{background:var(--dark);opacity:.35}.s-news .page{box-shadow:0 0 0 2px #0003}.cols i{background:repeating-linear-gradient(var(--dark) 0 5px,#0000 5px 14px);opacity:.3}}
-/* 2000 by 1080. The alert is at the top left, in a box of its style's size (BOX). obs-voice.lua crops the scene to that box, so the controls show only in Interact. */
+/* 2000 by 1080. The alert is at the top left, in a box of its template's size (BOX). obs-voice.lua crops the scene to that box, so the controls show only in Interact. */
 #menu{position:absolute;left:1000px;top:0;width:1000px;height:1080px;box-sizing:border-box;padding:28px 40px;background:#f3f5f4;color:#1b2b24;font:46px/1.3 system-ui,sans-serif}
 #menu h1{flex:1;font-size:52px;line-height:1.1;margin:0}#menu .note{font-size:38px;color:#4b5a53;margin-top:18px}
 .row{display:flex;align-items:center;gap:16px;margin:0 0 22px}.row>span{width:350px;flex:none}[hidden]{display:none!important}
@@ -862,18 +1212,22 @@ button:hover{background:#dcebe3}button.on{background:#0b6b46;color:#fff}button:f
 #pair p{margin-bottom:14px}#qr{width:530px;margin:0 auto 18px}#qr svg{display:block;width:100%}
 .step{margin-bottom:16px}.step>span{width:220px}.tabs button{flex:1;padding-left:0;padding-right:0}.step b{flex:1;text-align:center;font-weight:700}.step small{display:block;font-size:32px;font-weight:400;color:#4b5a53}.step button{width:140px;padding:20px 0}
 #preview{position:relative;width:920px;height:388px;align-items:center;background:#56646b;border-radius:18px;cursor:pointer}
+#all{position:absolute;left:40px;right:40px;top:236px;padding-top:10px;bottom:80px;background:#f3f5f4;z-index:1}#q{flex:1;min-width:0;box-sizing:border-box;height:112px;padding:0 28px;border:3px solid #0b6b46;border-radius:18px;background:#fff;color:#1b2b24;font:500 44px system-ui,sans-serif}
+#hits{height:600px;overflow-y:auto;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:94px;gap:14px;align-content:start;padding:3px}#hits button{padding:0 22px;white-space:nowrap;font-size:39px;text-align:left;overflow:hidden;text-overflow:ellipsis}#hits p{grid-column:1/-1;font-size:40px;color:#4b5a53}
+.step button.name{flex:1;min-width:0;padding:10px 4px 12px;font-size:40px;letter-spacing:-.5px;border-color:#a9c4b6;color:#1b2b24}.step button.name small{color:#0b6b46;text-decoration:underline}
 #update{position:absolute;left:0;right:0;bottom:0;height:80px;box-sizing:border-box;padding:0 40px;display:flex;align-items:center;justify-content:space-between;border-top:3px solid #d5dcd8;font-size:36px;color:#4b5a53}#update button{padding:8px 24px;font-size:36px}
 #update.new{border:0;background:#ffe08a;color:#1b2b24}
 </style>
-<template><div class="fit"><div class="move"><div class="alert"></div></div></div></template>
+<template><div class="fit"><div class="move"><div class="idle"><div class="alert"></div></div></div></div></template>
 <div id="card" class="stage" aria-live="polite"></div>
 <div id="menu">
     <div class="row"><h1 id="head"></h1><button id="test" hidden>Test alert</button></div>
-    <div class="row tabs"><button data-tab="look" class="on">Alert style</button><button data-tab="voice">Voice</button><button data-tab="phone">Phone</button></div>
+    <div class="row tabs"><button data-tab="look" class="on">Template</button><button data-tab="voice">Voice</button><button data-tab="phone">Phone</button></div>
     <div id="look">
-      <div class="row step" data-l="design"><span>Style</span></div>
+      <div class="row step" data-l="design"><span>Template</span></div>
       <div class="row step" data-l="theme"><span>Colour</span></div>
       <div class="row step" data-l="animation"><span>Animation</span></div>
+      <div id="all" hidden><div class="row"><input id="q" type="search" placeholder="Try diwali, game, chai" aria-label="Search templates" autocomplete="off" spellcheck="false"><button id="back">Close</button></div><div id="hits"></div></div>
       <div id="preview" class="stage" role="button" tabindex="0" aria-label="Play the preview again"></div>
     </div>
     <div id="voice" hidden>
@@ -932,14 +1286,67 @@ const STYLE = {
   cassette: `<div class="tape"><div class="label">${P.top + P.name}<div class="window">${reel + P.amount + reel}</div></div>${P.message}</div>`,
   news: `<div class="page"><div class="mast">Daily Payments</div><div></div>${P.top + P.name + P.amount + P.message}<div class="cols"><i></i><i></i><i></i></div></div>`,
   mini: `<div class="pill"><svg viewBox="0 0 72 72"><circle cx="36" cy="36" r="36" fill="var(--pop)"/><path d="M20 37l11 11l21 -23" fill="none" stroke="var(--dark)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg><div>${P.top + P.name}</div>${P.amount}</div>${P.message}`};
+const rep = (n, f) => Array.from({length: n}, (_, i) => f(i)).join(""), art = (w, h, s, c = "art") => `<svg class="${c}" viewBox="0 0 ${w} ${h}">${s}</svg>`, F = c => `fill="var(--${c})"`, L = (c, w) => `fill="none" stroke="var(--${c})" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"`, B = (c, l, w = 8) => `${F(c)} stroke="var(--${l})" stroke-width="${w}" stroke-linejoin="round"`;
+const star = (x, y, r, c, more = "") => `<path ${F(c)} ${more} d="M${Array.from({length: 10}, (_, i) => { const a = i * Math.PI / 5 - Math.PI / 2, k = i % 2 ? r * .45 : r; return (x + k * Math.cos(a)).toFixed(1) + " " + (y + k * Math.sin(a)).toFixed(1); }).join("L")}Z"/>`;
+const any = i => ((Math.sin(i * 12.9898) * 43758.5453) % 1 + 1) % 1; // looks random, but is the same every time
+function splash(x, y, r, wide, n, c, seed) { // a smooth blot with drops around it
+  const p = Array.from({length: n * 2}, (_, i) => { const a = i * Math.PI / n, k = r * (i % 2 ? .72 + .1 * any(seed + i) : .98 + .34 * any(seed + i)); return [x + k * wide * Math.cos(a), y + k * Math.sin(a)]; });
+  const mid = i => { const a = p[i % p.length], b = p[(i + 1) % p.length]; return `${((a[0] + b[0]) / 2).toFixed(1)} ${((a[1] + b[1]) / 2).toFixed(1)}`; };
+  return `<path ${F(c)} d="M${mid(0)}${rep(p.length, i => `Q${p[(i + 1) % p.length].map(v => v.toFixed(1)).join(" ")} ${mid(i + 1)}`)}Z"/>` + rep(9, i => { const a = any(seed + 40 + i) * 6.3, k = r * (1.12 + .3 * any(seed + 60 + i)); return `<circle ${F(c)} cx="${(x + k * wide * Math.cos(a)).toFixed(1)}" cy="${(y + k * Math.sin(a)).toFixed(1)}" r="${(5 + 11 * any(seed + 80 + i)).toFixed(1)}"/>`; });
+}
+const waves = '<svg viewBox="0 0 100 240"><path d="M16 88q18 32 0 64"/><path d="M44 62q36 58 0 116"/><path d="M72 36q54 84 0 168"/></svg>';
+Object.assign(STYLE, {
+  soundbox: `<div class="a">${waves + waves}<div class="b">${P.top + P.name + P.amount}</div></div>${P.message}`,
+  shagun: `<div class="a"><svg viewBox="-200 -200 400 400">${petals(14, 104, 88, 52, "pop")}${petals(14, 108, 60, 30, "dark")}<circle r="106" ${F("pop")}/><circle r="90" ${F("dark")}/>${dots(20, 76, 6, "pop")}${petals(8, 14, 46, 26, "pop")}</svg>${P.top + P.name + P.amount}</div>${P.message}`,
+  matchbox: `<div class="a"><div class="b"><div class="c">${P.top + P.name}</div><div class="d">${P.amount}</div></div><svg viewBox="0 0 118 400" preserveAspectRatio="none">${rep(8, i => `<path ${F("light")} d="M0 ${20 + i * 48}h76v15h-76z"/><ellipse ${F("main")} cx="84" cy="${27.5 + i * 48}" rx="20" ry="15"/>`)}</svg></div>${P.message}`,
+  poster: `<div class="a">${P.top + P.name + P.amount}<div class="b">${rep(5, i => `<span style="--i:${i}">★</span>`)}</div>${P.message}</div>`,
+  warli: `<div class="a">${art(110, 110, `<circle cx="55" cy="55" r="16"/><circle cx="55" cy="55" r="28" fill="none"/>${rep(16, i => `<path transform="rotate(${i * 22.5} 55 55)" d="M55 20V4"/>`)}`, "n")}${art(110, 150, `<path fill="none" d="M55 148V40M55 100L25 72M55 84L86 58M55 62L34 40"/>${rep(14, i => `<circle stroke="none" cx="${18 + any(i) * 76}" cy="${10 + any(i + 9) * 62}" r="8"/>`)}`, "t")}${P.top + P.name + P.amount + P.message}${art(860, 132, rep(9, i => `<g class="m"><g transform="translate(${50 + i * 95} ${i % 2 ? 8 : 0})"><circle cx="0" cy="12" r="9"/><path d="M-20 28h40L0 60zM0 54L18 86h-36z"/><path fill="none" d="M-20 28L-48 ${i % 2 ? 40 : 56}M20 28L48 ${i % 2 ? 48 : 48}M-9 86L-20 118h-8M9 86L22 114h8"/></g></g>`), "r")}</div>`,
+  chaiglass: `<div class="a">${art(460, 520, `<g class="steam">${[150, 230, 310].map(x => `<path ${L("light", 13)} d="M${x} 104q-34 -26 0 -50t0 -50"/>`).join("")}</g><path fill="var(--light)" opacity=".45" d="M40 130H420L374 508Q230 528 86 508Z"/><path ${F("main")} d="M47 184H413L374 500Q230 520 86 500Z"/>${rep(7, i => `<path stroke="var(--light)" stroke-width="7" opacity=".16" d="M${92 + i * 46} 200L${122 + i * 36} 500"/>`)}<ellipse cx="230" cy="184" rx="183" ry="24" ${F("pop")}/><path ${L("light", 12)} d="M40 130H420L374 508Q230 528 86 508Z"/>`)}<div class="b">${P.amount}</div></div><div class="c">${P.top + P.name}</div><p class="message line"></p>`,
+  samosa: `<div class="a">${art(620, 480, `<path ${B("pop", "dark", 12)} d="M310 12Q340 12 358 42L600 404Q624 462 564 464H56Q-4 462 20 404L262 42Q280 12 310 12Z"/><path ${L("dark", 7)} opacity=".45" d="M54 432${rep(14, () => "q18 -30 36 0")}"/><path ${L("dark", 7)} opacity=".35" d="M286 48q24 18 48 0M268 78q42 24 84 0"/><circle cx="262" cy="158" r="15" ${F("dark")}/><circle cx="358" cy="158" r="15" ${F("dark")}/><circle cx="267" cy="153" r="5" fill="#fff"/><circle cx="363" cy="153" r="5" fill="#fff"/><path ${L("dark", 8)} d="M286 176q24 30 48 0"/><ellipse cx="232" cy="186" rx="18" ry="10" fill="#e2572b" opacity=".6"/><ellipse cx="388" cy="186" rx="18" ry="10" fill="#e2572b" opacity=".6"/>`)}<div class="b">${P.amount + P.top}</div></div>${P.name}<p class="message line"></p>`,
+  led: `<div class="a">${P.top + P.name + P.amount + P.message}</div>`,
+  diya: `<div class="a">${art(680, 476, `<circle cx="340" cy="150" r="146" ${F("pop")} opacity=".2"/><circle cx="340" cy="150" r="104" ${F("pop")} opacity=".25"/><g class="flame"><path ${F("pop")} d="M340 6C400 100 428 160 396 214Q340 268 284 214C252 160 304 96 340 6Z"/><path ${F("light")} d="M340 96C370 150 380 180 364 212Q340 236 316 212C300 180 322 146 340 96Z"/></g><path ${B("main", "pop", 10)} d="M20 236Q340 330 660 236Q632 466 340 466Q48 466 20 236Z"/><path ${F("dark")} d="M40 242Q340 206 640 242Q340 322 40 242Z"/><path stroke="var(--light)" stroke-width="8" stroke-linecap="round" d="M340 214v36"/>${rep(13, i => { const x = 88 + i * 42; return `<circle cx="${x}" cy="${(296 - ((x - 340) / 280) ** 2 * 32 + 4).toFixed(0)}" r="7" ${F("pop")}/>`; })}`)}<div class="b">${P.amount}</div></div><div class="c">${P.top + P.name}</div><p class="message line"></p>`,
+  holi: `<div class="a">${art(880, 560, splash(230, 190, 170, 1, 9, "pop", 3) + splash(660, 340, 180, 1, 9, "main", 11) + splash(640, 150, 110, 1, 8, "pop", 23) + splash(230, 400, 120, 1, 8, "main", 31) + splash(440, 280, 206, 1.42, 13, "dark", 7))}<div class="b">${P.top + P.name + P.amount}</div></div><p class="message line"></p>`,
+  eid: `<div class="a">${art(640, 640, `<path ${B("dark", "pop", 11)} d="M16 628V320Q16 212 148 170Q272 126 320 12Q368 126 492 170Q624 212 624 320V628Z"/><path ${L("pop", 4)} opacity=".7" d="M40 606V324Q40 232 156 194Q276 154 320 66Q364 154 484 194Q600 232 600 324V606Z"/><path ${F("pop")} d="M346 128a58 58 0 1 0 38 86a46 46 0 1 1 -38 -86Z"/>${[[374, 168, 17], [220, 212, 10], [438, 214, 10], [268, 158, 8]].map(([x, y, r], i) => star(x, y, r, i ? "light" : "pop", 'class="tw"')).join("")}${[98, 542].map(x => `<g class="lamps"><path ${L("pop", 5)} d="M${x} 196v60"/><path ${B("main", "pop", 6)} d="M${x - 14} 256h28l16 24v44l-16 24h-28l-16 -24v-44z"/><circle cx="${x}" cy="302" r="13" ${F("pop")}/></g>`).join("")}<path ${F("main")} d="M40 606V580${rep(14, () => "q20 -34 40 0")}V606Z"/>`)}<div class="b">${P.top + P.name + P.amount}</div></div><p class="message line"></p>`,
+  xmas: `<div class="a">${art(620, 660, `<path ${F("dark")} d="M268 590h84v60h-84z"/>${[[310, 262, 592, 296], [310, 154, 400, 226], [310, 62, 246, 150]].map(([x, y, b, w]) => `<path ${B("main", "light", 7)} d="M${x} ${y}L${x + w} ${b}${rep(6, () => `q${-w / 6} 34 ${-w / 3} 0`)}Z"/>`).join("")}<g class="bulbs">${[[250, 208], [320, 232], [376, 204], [196, 352], [282, 372], [360, 374], [432, 350], [270, 304], [350, 306], [310, 150]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="13" fill="${i % 3 ? "var(--pop)" : i % 2 ? "#ff6b5e" : "var(--light)"}"/>`).join("")}</g>${star(310, 52, 48, "pop", 'stroke="var(--light)" stroke-width="6" stroke-linejoin="round"')}`)}<div class="b">${P.amount}</div></div><div class="c">${P.top + P.name}</div><p class="message line"></p>`,
+  cake: `<svg viewBox="0 0 400 104">${rep(5, i => `<g transform="translate(${40 + i * 80})"><path ${F("main")} stroke="var(--light)" stroke-width="4" d="M-10 44h20v62h-20z"/><path stroke="var(--light)" stroke-width="5" d="M-10 66l20 -12M-10 88l20 -12"/><path class="flame" ${F("pop")} d="M0 2q18 24 0 38q-18 -14 0 -38z"/></g>`)}</svg><div class="b">${P.top + P.name}</div><div class="c">${P.amount}</div><div class="d"></div><p class="message line"></p>`,
+  pumpkin: `<div class="a">${art(680, 550, `<path ${B("dark", "main", 6)} d="M306 118Q316 60 276 26L330 6Q376 50 372 118Z"/>${[[150, 335, 142, 176], [530, 335, 142, 176], [240, 330, 150, 200], [440, 330, 150, 200], [340, 326, 140, 210]].map(([x, y, a, b]) => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" ${B("main", "dark", 9)}/>`).join("")}<path class="glow" ${B("pop", "dark", 8)} d="M206 208L276 306H136ZM474 208L544 306H404ZM340 296L366 338H314Z"/><path ${B("dark", "pop", 7)} d="M74 358Q340 414 606 358Q580 526 340 526Q100 526 74 358Z"/><path ${F("main")} d="M168 374l46 8v26h-44zM466 382l46 -8l-2 34h-44zM312 524h56v-20h-56z"/>`)}<div class="b">${P.amount}</div></div><div class="c">${P.top + P.name}</div><p class="message line"></p>`,
+  ghost: `<div class="a">${art(600, 650, `<path ${B("light", "dark", 10)} d="M36 604V280A264 264 0 0 1 564 280V604${rep(4, () => "q-33 56 -66 0t-66 0")}Z"/><path ${B("light", "dark", 10)} d="M40 330q-60 40 -26 92M560 330q60 40 26 92"/><ellipse class="eye" cx="226" cy="182" rx="27" ry="38" ${F("dark")}/><ellipse class="eye" cx="374" cy="182" rx="27" ry="38" ${F("dark")}/><circle cx="235" cy="168" r="10" fill="#fff"/><circle cx="383" cy="168" r="10" fill="#fff"/><ellipse cx="300" cy="248" rx="21" ry="26" ${F("dark")}/><ellipse cx="160" cy="236" rx="28" ry="15" ${F("main")} opacity=".4"/><ellipse cx="440" cy="236" rx="28" ry="15" ${F("main")} opacity=".4"/>`)}<div class="b">${P.top + P.name + P.amount}</div></div><p class="message line"></p>`,
+  scroll: `<div class="a"></div><div class="b">${P.top + P.name + P.amount + P.message}</div><div class="a"><svg viewBox="-65 -65 130 130">${rep(12, i => `<circle ${F("main")} r="14" cy="-48" transform="rotate(${i * 30})"/>`)}<circle r="52" ${F("main")}/><circle r="40" ${L("light", 4)}/><path ${L("light", 9)} d="M-18 2l13 14l24 -28"/></svg></div>`,
+});
+const flower = (x, y, k, c = "pop") => `<g transform="translate(${x} ${y}) scale(${k})">${rep(5, i => `<path ${B(c, "main", 2)} transform="rotate(${i * 72})" d="M0 -4C-20 -16 -18 -40 -5 -42L0 -36L5 -42C18 -40 20 -16 0 -4Z"/>`)}<circle r="6" ${F("main")}/></g>`;
+const plane = `<svg viewBox="0 0 60 60"><path ${F("pop")} d="M54 6q-6 -4 -14 4l-9 9L8 12l-5 5l19 11l-9 10l-8 -1l-4 4l10 5l5 10l4 -4l-1 -8l10 -9l11 19l5 -5l-7 -23l9 -9q8 -8 7 -11z"/></svg>`;
+Object.assign(STYLE, {
+  battle: `<div class="a">${P.name}<i></i></div>${P.amount}<div class="b">${P.top + P.message}</div>`,
+  cyber: `<div class="a">${P.top + P.name}<div class="b">${P.amount}</div>${P.message}<i></i></div>`,
+  card: `<div class="a"><div class="b">${P.name}</div><div class="c"><svg viewBox="0 0 300 300">${star(150, 156, 148, "pop", 'stroke="var(--dark)" stroke-width="9" stroke-linejoin="round"')}</svg>${P.amount}</div><div class="d">${P.top + P.message}</div></div>`,
+  jersey: `<div class="a">${art(700, 680, `<path ${B("main", "dark", 9)} d="M236 28Q350 84 464 28L572 66L692 248L572 320L540 274V668H160V274L128 320L8 248L128 66Z"/><path ${F("pop")} d="M236 28Q350 84 464 28L488 36Q350 116 212 36ZM8 248L128 320L144 296L26 224ZM692 248L572 320L556 296L674 224ZM160 612H540V634H160Z"/><path ${L("dark", 6)} opacity=".35" d="M160 274Q176 200 168 150M540 274Q524 200 532 150"/>`)}<div class="b">${P.name + P.amount + P.top}</div></div><p class="message line"></p>`,
+  score: `<svg viewBox="0 0 860 150">${[110, 750].map(x => `<path ${F("dark")} d="M${x - 8} 90h16v60h-16zM${x - 92} 6h184v92h-184z"/><g class="lamp">${rep(8, i => `<circle ${F(i % 3 ? "pop" : "light")} r="17" cx="${x - 66 + (i % 4) * 44}" cy="${30 + (i >> 2) * 43}"/>`)}</g>`).join("")}</svg><div class="a">${P.top}<div class="b"><div class="c">${P.name}</div><div class="d">${P.amount}</div></div>${P.message}</div>`,
+  tv: `<svg viewBox="0 0 320 124"><path ${L("dark", 11)} d="M150 120L50 14M170 120L280 22"/><circle cx="50" cy="14" r="13" ${F("pop")}/><circle cx="280" cy="22" r="13" ${F("pop")}/><path ${F("dark")} d="M100 124q60 -56 120 0z"/></svg><div class="a"><div class="b">${P.top + P.name + P.amount + P.message}</div><div class="c"><i></i><i></i></div></div>`,
+  window: `<div class="a"><div class="b"><span>UPI payment</span><i>–</i><i>×</i></div><div class="c"><svg viewBox="0 0 150 150"><circle cx="82" cy="82" r="62" ${F("dark")}/><circle cx="70" cy="70" r="62" ${B("pop", "dark", 7)}/><path ${L("dark", 14)} d="M40 72l22 24l40 -48"/></svg><div>${P.top + P.name + P.amount + P.message}</div></div><div class="d">OK</div></div>`,
+  vinyl: `<div class="a"><div class="b"><i></i>${P.amount}</div><div class="c">${P.top + P.name}</div></div>${P.message}`,
+  clapper: `<div class="a"></div><div class="a"></div><div class="b"><div class="c">${P.top + P.name}</div><div class="d">${P.amount}</div>${P.message}</div>`,
+  boarding: `<div class="a"><div class="b"><div class="d">${P.top + plane}</div>${P.name + P.message}</div><div class="c"><div class="d"></div>${P.amount}<i></i></div></div>`,
+  chalk: `<svg viewBox="0 0 400 90"><path ${L("main", 9)} d="M10 88L200 10L390 88"/><circle cx="200" cy="12" r="11" ${F("light")}/></svg><div class="a"><svg viewBox="0 0 108 108"><path ${L("light", 5)} d="M16 46h58v26q0 24 -29 24t-29 -24zM74 54q22 -4 20 14t-22 14M30 32q-8 -10 0 -18M46 32q-8 -10 0 -18M62 32q-8 -10 0 -18"/></svg><svg viewBox="0 0 108 108"><path ${L("light", 5)} d="M20 40q0 -24 34 -24t34 24zM16 56q9 -10 18 0t18 0t18 0t22 0M20 74h68q0 18 -16 18h-36q-16 0 -16 -18zM44 26v2M58 24v2M68 30v2"/></svg>${P.top + P.name}<div class="b"></div>${P.amount + P.message}</div>`,
+  terminal: `<div class="a"><div class="b"><i></i><i></i><i></i></div><div class="c"><div class="d">$ upi --watch</div>${P.top + P.name + P.amount + P.message}</div></div>`,
+  cat: `<div class="a">${art(460, 316, `<path ${B("pop", "dark", 10)} d="M62 156L48 20Q48 6 64 14L156 74Q230 52 304 74L396 14Q412 6 412 20L398 156Q428 210 410 316H50Q32 210 62 156Z"/><path ${F("main")} d="M76 118L68 44L124 82ZM384 118L392 44L336 82Z"/><g class="eye"><ellipse cx="156" cy="180" rx="19" ry="26" ${F("dark")}/><ellipse cx="304" cy="180" rx="19" ry="26" ${F("dark")}/><circle cx="163" cy="170" r="8" fill="#fff"/><circle cx="311" cy="170" r="8" fill="#fff"/></g><path ${F("main")} d="M214 208h32l-16 18z"/><path ${L("dark", 7)} d="M230 226q-2 22 -26 18M230 226q2 22 26 18M108 214l-74 -12M108 232l-72 12M352 214l74 -12M352 232l72 12"/><path ${L("dark", 8)} d="M206 66v30M230 62v40M254 66v30"/>`)}</div><div class="b"><svg viewBox="0 0 520 92">${[60, 460].map(x => `<path ${B("pop", "dark", 9)} d="M${x - 50} 6h100v36a50 44 0 0 1 -100 0z"/><path ${L("dark", 7)} d="M${x - 16} 58v24M${x + 16} 58v24"/>`).join("")}</svg>${P.top + P.name + P.amount + P.message}</div>`,
+  sakura: `<div class="a"><div>${P.top + P.name + P.message}</div><div class="c">${P.amount}</div><svg viewBox="0 0 520 230"><path ${L("dark", 11)} d="M520 40Q400 30 300 74Q220 104 130 96"/><path ${L("dark", 7)} d="M400 42Q352 92 330 142M282 82Q252 56 214 50M190 100Q168 124 134 138"/>${[[130, 96, 1], [214, 48, .9], [330, 146, 1.1], [276, 84, 1.2], [392, 40, 1.1], [456, 44, .9], [136, 142, .8], [186, 104, .8]].map(([x, y, k]) => flower(x, y, k)).join("")}</svg><div class="d">${rep(6, i => `<i style="left:${8 + i * 16}%;animation-delay:${(-i * 1.7).toFixed(1)}s"></i>`)}</div></div>`,
+  planet: `<div class="a">${art(820, 520, `${rep(16, i => { const x = any(i + 1) * 800 + 10, y = any(i + 20) * 490 + 10; return Math.hypot(x - 410, y - 256) < 236 ? "" : star(x, y, 7 + 9 * any(i + 40), i % 3 ? "light" : "pop", 'class="st"'); })}<g transform="rotate(-14 410 260)"><path ${L("pop", 30)} d="M44 300A372 92 0 0 1 776 300"/></g><circle cx="410" cy="256" r="224" ${B("main", "dark", 9)}/><path ${F("dark")} opacity=".28" d="M192 206Q410 270 628 206Q636 236 634 262Q410 330 186 262Q184 236 192 206ZM224 134Q410 182 596 134L570 100Q410 138 250 100Z"/><g transform="rotate(-14 410 260)"><path ${L("dark", 40)} d="M44 300A372 92 0 0 0 776 300"/><path ${L("pop", 28)} d="M44 300A372 92 0 0 0 776 300"/></g>`)}<div class="b">${P.top + P.amount}</div></div><p class="name line"></p><p class="message line"></p>`,
+  balloon: `<div class="a">${art(600, 730, `<path ${B("main", "light", 9)} d="M300 10C480 10 588 136 588 272C588 420 450 490 372 580H228C150 490 12 420 12 272C12 136 120 10 300 10Z"/><path ${F("pop")} d="M300 14C392 60 430 150 430 272C430 420 372 500 340 576H260C228 500 170 420 170 272C170 150 208 60 300 14Z"/><path ${F("main")} d="M300 14C334 80 346 160 346 272C346 420 328 500 318 576H282C272 500 254 420 254 272C254 160 266 80 300 14Z"/><path ${L("light", 6)} d="M232 580L254 660M368 580L346 660"/><path ${B("dark", "light", 7)} d="M244 640h112l-10 84h-92z"/>`)}<div class="b">${P.top + P.amount}</div></div>${P.name}<p class="message line"></p>`,
+  glass: `<div class="a">${P.amount}<div class="b">${P.top + P.name + P.message}</div></div>`,
+  line: P.top + P.name + P.amount + P.message,
+  highway: `<div class="a"><svg viewBox="0 0 150 250"><path ${L("light", 24)} d="M75 238V34M24 84L75 28L126 84"/></svg><div class="b">${P.top + P.name + P.amount}</div></div><div class="c">${P.message}</div>`,
+  heart: `<div class="a">${art(680, 590, `<path ${B("main", "light", 11)} d="M340 576C70 394 12 280 12 184C12 82 94 14 184 14C252 14 312 50 340 110C368 50 428 14 496 14C586 14 668 82 668 184C668 280 610 394 340 576Z"/><path ${L("pop", 13)} opacity=".8" d="M66 190Q66 96 150 72"/>${[[52, 470, 1], [612, 480, 1.2], [118, 540, .7], [560, 552, .7]].map(([x, y, k]) => `<path class="small" ${B("pop", "dark", 5)} transform="translate(${x} ${y}) scale(${k})" d="M0 34C-40 6 -44 -28 -20 -30C-8 -30 -2 -22 0 -14C2 -22 8 -30 20 -30C44 -28 40 6 0 34Z"/>`).join("")}`)}<div class="b">${P.top + P.name + P.amount}</div></div><p class="message line"></p>`,
+});
 const LOOKS = {
   design: {classic: "Classic card", ticker: "News banner", coin: "Gold coin", chat: "Chat", comic: "Comic", neon: "Neon sign", receipt: "Receipt", board: "Railway board", rangoli: "Rangoli", words: "Big words",
-    truck: "Painted truck", auto: "Auto rickshaw", postcard: "Postcard", kite: "Kite", arcade: "Arcade game", cassette: "Cassette", news: "Newspaper", mini: "Small bar"},
+    truck: "Painted truck", auto: "Auto rickshaw", postcard: "Postcard", kite: "Kite", arcade: "Arcade game", cassette: "Cassette", news: "Newspaper", mini: "Small bar",
+    soundbox: "Payment speaker", shagun: "Shagun envelope", matchbox: "Matchbox", poster: "Film poster", warli: "Warli art", chaiglass: "Glass of chai", samosa: "Samosa", led: "LED sign", diya: "Diya", holi: "Holi colours", eid: "Eid moon", xmas: "Christmas tree", cake: "Birthday cake", pumpkin: "Pumpkin", ghost: "Ghost", scroll: "Quest scroll", battle: "Game battle", cyber: "Cyberpunk", card: "Trading card", jersey: "Cricket jersey", score: "Scoreboard", tv: "Old TV", window: "Old computer", vinyl: "Vinyl record", clapper: "Clapperboard", boarding: "Boarding pass", chalk: "Chalkboard", terminal: "Terminal", cat: "Cat", sakura: "Cherry blossom", planet: "Planet", balloon: "Hot-air balloon", glass: "Glass", line: "Thin lines", highway: "Highway sign", heart: "Heart"},
   theme: {original: "Original", green: "Green", marigold: "Marigold", pink: "Pink", blue: "Blue", purple: "Purple", red: "Red", peacock: "Peacock", chai: "Chai", lime: "Lime", gold: "Gold", black: "Black", tricolour: "Tricolour"},
   animation: {own: "Built-in", drop: "Drop", pop: "Pop", flip: "Flip", swing: "Swing", spin: "Spin", coins: "Coin rain"}};
-// The size of each style on the stream. A longer message is made smaller, so the box never changes for a style.
+// The size of each template on the stream. A longer message is made smaller, so the box never changes for a template.
 const BOX = {classic: [680, 366], ticker: [1000, 234], coin: [640, 610], chat: [740, 380], comic: [840, 590], neon: [800, 584], receipt: [680, 545], board: [860, 460], rangoli: [660, 720], words: [880, 560],
-  truck: [880, 536], auto: [700, 512], postcard: [880, 472], kite: [660, 692], arcade: [860, 524], cassette: [820, 532], news: [820, 640], mini: [620, 200]};
+  truck: [880, 536], auto: [700, 512], postcard: [880, 472], kite: [660, 692], arcade: [860, 524], cassette: [820, 532], news: [820, 640], mini: [620, 200],
+  soundbox: [826, 552], shagun: [886, 490], matchbox: [846, 513], poster: [686, 694], warli: [906, 563], chaiglass: [706, 697], samosa: [706, 690], led: [906, 565], diya: [786, 688], holi: [906, 632], eid: [726, 739], xmas: [726, 841], cake: [826, 606], pumpkin: [766, 774], ghost: [726, 741], scroll: [846, 547], battle: [906, 533], cyber: [926, 497], card: [586, 630], jersey: [746, 767], score: [906, 509], tv: [906, 654], window: [846, 533], vinyl: [926, 580], clapper: [866, 698], boarding: [946, 404], chalk: [866, 550], terminal: [906, 557], cat: [766, 721], sakura: [906, 450], planet: [866, 683], balloon: [726, 862], glass: [926, 330], line: [1000, 402], highway: [866, 546], heart: [820, 700]};
 let look = {theme: "original", design: "classic", animation: "own"}, changed = 0, saved = 0, busy = false, unsaved = false;
 for (const s of document.querySelectorAll(".stage")) s.append($("template").content.cloneNode(true));
 const letters = t => [...new Intl.Segmenter("hi", {granularity: "grapheme"}).segment(t)].map(x => x.segment);
@@ -953,34 +1360,65 @@ function squares(p, text, size, scale, room) { // draws the text very small and 
   const by = Math.max(1, Math.min(scale, Math.floor(room / c.width * 2) / 2)); c.style.width = c.width * by + "px"; c.style.height = c.height * by + "px";
   p.replaceChildren(c); p.setAttribute("aria-label", text);
 }
-function enter(stage, e) {
-  const move = stage.querySelector(".move"), a = stage.querySelector(".alert"), q = c => a.querySelector(c);
+// For search: the kinds a template belongs to | other words people may type
+const FIND = {classic: "Simple|card box plain", ticker: "Screens|breaking tv bottom lower third strip", coin: "Games and sport|gold money rupee spin", chat: "Screens|message bubble phone sms text", comic: "Retro|pow boom cartoon superhero burst", neon: "Retro|light glow night bar tube", receipt: "Paper|bill printer shop total", board: "Retro,India|train station flap split airport", rangoli: "India,Festivals|flower mandala diwali pongal kolam रंगोली", words: "Simple|text bold letters outline",
+  truck: "India|horn ok please lorry ट्रक", auto: "India|tuk tuk taxi meter yellow ऑटो", postcard: "Paper|letter mail stamp travel", kite: "India,Festivals,Nature|patang sankranti uttarayan sky पतंग", arcade: "Games and sport,Retro|pixel 8-bit coin", cassette: "Retro|tape music 80s 90s", news: "Paper,Retro|headline press daily", mini: "Simple|pill minimal tiny",
+  soundbox: "India,Screens|sound box shop machine", shagun: "India,Festivals,Paper|lifafa wedding gift shaadi शगुन", matchbox: "India,Retro|matches vintage label fire", poster: "India,Retro|movie bollywood cinema hero", warli: "India|tribal folk painting dance", chaiglass: "India,Food|tea cutting drink hot चाय", samosa: "India,Food,Cute|snack street face समोसा", led: "Screens|dots matrix bus display lights",
+  diya: "India,Festivals|diwali deepavali lamp light दीया दिवाली", holi: "India,Festivals|colors splash paint होली", eid: "Festivals|ramadan lantern mubarak night ईद", xmas: "Festivals,Nature|winter star santa", cake: "Festivals,Food|candles party anniversary", pumpkin: "Festivals|halloween spooky scary", ghost: "Cute,Festivals|halloween spooky boo", scroll: "Games and sport,Paper|fantasy medieval rpg seal", battle: "Games and sport,Retro|rpg fight hp dialog", cyber: "Games and sport,Screens|glitch future sci-fi",
+  card: "Games and sport|collect star rare", jersey: "Games and sport,India|shirt team player blue", score: "Games and sport|cricket stadium floodlight ground", tv: "Retro,Screens|television crt antenna", window: "Retro,Screens|pc 95 error dialog", vinyl: "Retro|music lp disc sleeve", clapper: "Retro|film movie director scene action", boarding: "Paper|flight ticket travel plane airport", chalk: "Food|blackboard cafe menu school", terminal: "Screens|code hacker command",
+  cat: "Cute|kitten animal billi", sakura: "Nature|japan anime flower spring sakura", planet: "Nature|space saturn stars galaxy", balloon: "Nature,Cute|sky travel", glass: "Simple,Screens|transparent clear modern minimal", line: "Simple|elegant wedding minimal", highway: "India|road street arrow green", heart: "Cute|love valentine pink"};
+const KINDS = ["India", "Festivals", "Games and sport", "Retro", "Screens", "Paper", "Food", "Cute", "Nature", "Simple"];
+function find(text, kind) { // the templates that have every typed word
+  const words = text.toLowerCase().split(/[\s,]+/).filter(Boolean);
+  return Object.keys(LOOKS.design).filter(k => { const [kinds, more] = FIND[k].split("|"); return (!kind || kinds.split(",").includes(kind)) && words.every(w => `${LOOKS.design[k]} ${kinds} ${more}`.toLowerCase().split(/[\s,]+/).some(x => x.startsWith(w) || w.length > 3 && w.startsWith(x) && x.length > 3)); });
+}
+function fill(stage, e) {
+  const a = stage.querySelector(".alert"), q = c => a.querySelector(c);
   const name = e.name || "Customer", amount = "₹" + e.amount.replace(/\.00$/, "");
-  a.className = `alert s-${look.design}${e.test ? " test" : ""}${/[\u0900-\u0dff]/.test(name) ? " tall" : ""}`; a.dataset.theme = look.theme; a.innerHTML = STYLE[look.design]; // names and messages only go in as text
+  a.className = `alert s-${look.design}${e.test ? " test" : ""}${/[\u0900-\u0dff]/.test(name) ? " tall" : ""}${e.message ? "" : " bare"}`; a.dataset.theme = look.theme; a.innerHTML = STYLE[look.design]; // names and messages only go in as text
   a.style.cssText = `--n:${amount.length};--m:${letters(name).length}`;
   q(".top").textContent = e.test ? "TEST. No money received" : {chat: "Payment received", neon: "Payment from", mini: ""}[look.design] ?? "Payment received from";
   q(".name").textContent = name; q(".amount").textContent = amount; q(".message").textContent = e.message;
   if (look.design === "coin") q("textPath").textContent = e.test ? "Test, not real money" : "Payment received";
   if (look.design === "postcard") q("textPath").textContent = e.test ? "TEST, NOT REAL MONEY" : "PAYMENT RECEIVED";
-  if (look.design === "auto") { q(".amount").innerHTML = [...amount].map(meter).join(""); q(".amount").setAttribute("aria-label", amount); }
+  if (look.design === "auto" || look.design === "score") { q(".amount").innerHTML = [...amount].map(meter).join(""); q(".amount").setAttribute("aria-label", amount); }
   if (look.design === "arcade") { a.classList.contains("tall") ? squares(q(".name"), name, 24, 3.5, 740) : squares(q(".name"), name, 13, 7, 740); squares(q(".amount"), amount, 13, 13, 500); q(".amount").insertAdjacentHTML("afterbegin", coin8); q(".amount").insertAdjacentHTML("beforeend", coin8); }
+  if (look.design === "led") for (const c of ["name", "amount"]) { const p = q("." + c), big = c === "amount"; squares(p, big ? amount : name, a.classList.contains("tall") && !big ? 20 : 13, big ? 13 : 7, 770); const k = parseFloat(p.firstChild.style.height) / p.firstChild.height; if (k > 3) p.firstChild.style.webkitMask = `radial-gradient(circle closest-side,#000 86%,#0000) 0 0/${k}px ${k}px`; }
   if (look.design === "chat") q(".face").textContent = letters(name)[0];
   if (look.design === "board") { split(q(".name"), letters(name).map(c => c === " " ? "\u00a0" : c), "b"); split(q(".amount"), letters(amount), "b"); }
   if (look.design === "words" && e.message) split(q(".message"), e.message.split(/\s+/), "span");
-  for (const c of stage.querySelectorAll(".coin")) c.remove();
-  move.className = "move"; move.dataset.animation = look.animation; void move.offsetWidth; move.classList.add("in"); if (look.animation === "own") move.classList.add("own");
   const over = look.design === "ticker" ? q(".message").offsetWidth - q(".run").clientWidth : 0; // a long message scrolls once
   if (over > 0) q(".message").animate([{transform: "none"}, {transform: `translateX(${-over - 10}px)`}], {delay: 2200, duration: Math.min(7000, over * 6), fill: "forwards"});
+}
+function coins(stage) {
+  for (const c of stage.querySelectorAll(".coin")) c.remove();
   if (look.animation === "coins") for (let i = 0; i < 28; i++) {
     const c = document.createElement("i"); c.className = "coin"; c.textContent = "₹"; c.style.left = Math.random() * (stage.clientWidth - 60) + "px";
     c.style.cssText += `;--t:${1.4 + Math.random()}s;--d:${Math.random() * 1.6}s;--fall:${stage.clientHeight}px`; c.onanimationend = () => c.remove(); stage.prepend(c);
   }
 }
-function leave(stage) { const m = stage.querySelector(".move"); m.classList.replace("in", "out"); return wait(480).then(() => m.classList.remove("out")); }
+function enter(stage, e) { // a template arrives
+  const move = stage.querySelector(".move"); for (const a of move.getAnimations()) a.cancel();
+  move.dataset.d = look.design; fill(stage, e); coins(stage);
+  move.className = "move"; move.dataset.animation = look.animation; void move.offsetWidth; move.classList.add("in"); if (look.animation === "own") move.classList.add("own");
+}
+async function swap(stage, e, fit) { // the next payment is already waiting: the words change and the template stays
+  const words = () => [...stage.querySelectorAll(".top,.name,.amount,.message")], play = (p, k, o) => p.animate(k, {easing: "ease-in-out", ...o});
+  await Promise.all(words().map((p, i) => play(p, {opacity: [1, 0], translate: ["0 0", "0 -30px"]}, {duration: 240, delay: i * 40, fill: "forwards"}).finished));
+  stage.querySelector(".move").classList.remove("own"); fill(stage, e); fit(); coins(stage);
+  words().forEach((p, i) => play(p, {opacity: [0, 1], translate: ["0 30px", "0 0"]}, {duration: 340, delay: i * 70, fill: "backwards"}));
+}
+async function leave(stage, speed = 1) { // a template goes out in its own way
+  const m = stage.querySelector(".move"); if (!m.classList.contains("in")) return;
+  m.classList.replace("in", "out"); const all = m.getAnimations().filter(a => a.animationName?.startsWith("out-")); for (const a of all) a.playbackRate = speed;
+  await Promise.race([Promise.allSettled(all.map(a => a.finished)), wait(1600)]); m.classList.remove("out");
+}
 // [/looks]
-function preview() {
-  const p = $("#preview"), fit = p.querySelector(".fit"); fit.style.transform = "";
-  enter(p, {name: "Rahul", amount: "500", message: "Chai bahut badhiya thi! 😂"});
+let turns = 0;
+async function preview(change) { // with a new template, the old one leaves first
+  const p = $("#preview"), fit = p.querySelector(".fit"), n = ++turns;
+  if (change === true) { await leave(p, 2); if (n !== turns) return; }
+  fit.style.transform = ""; enter(p, {name: "Rahul", amount: "500", message: "Chai bahut badhiya thi! 😂"});
   fit.style.transform = `scale(${Math.min(1, (p.clientHeight - 24) / fit.offsetHeight, (p.clientWidth - 10) / fit.offsetWidth)})`;
 }
 function save() { // not while an alert is on the stream, because its box would change under it
@@ -988,20 +1426,29 @@ function save() { // not while an alert is on the stream, because its box would 
   unsaved = false; saved = Date.now();
   get("/local/look", {...look, w: BOX[look.design][0], h: BOX[look.design][1]}).catch(() => { $("#head").textContent = "Not saved"; });
 }
-function names() { for (const r of document.querySelectorAll("[data-l]")) { const o = LOOKS[r.dataset.l], k = Object.keys(o), v = look[r.dataset.l]; r.querySelector("b").innerHTML = `${o[v]}<small>${k.indexOf(v) + 1} of ${k.length}</small>`; } }
+function names() { for (const r of document.querySelectorAll("[data-l]")) { const o = LOOKS[r.dataset.l], k = Object.keys(o), v = look[r.dataset.l]; r.querySelector("b,.name").innerHTML = `${o[v]}<small>${r.dataset.l === "design" ? `Search all ${k.length}` : `${k.indexOf(v) + 1} of ${k.length}`}</small>`; } }
 function use(l) { for (const k in LOOKS) if (Object.hasOwn(LOOKS[k], l?.[k])) look[k] = l[k]; names(); }
 for (const r of document.querySelectorAll("[data-l]")) {
   const k = r.dataset.l, turn = (sign, by, label) => { const b = document.createElement("button"); b.textContent = sign; b.setAttribute("aria-label", label + " " + k); b.onclick = () => {
-    const all = Object.keys(LOOKS[k]); look[k] = all[(all.indexOf(look[k]) + by + all.length) % all.length]; changed = Date.now(); names(); preview(); save(); }; return b; };
-  r.append(turn("‹", -1, "Previous"), document.createElement("b"), turn("›", 1, "Next"));
+    const all = Object.keys(LOOKS[k]); look[k] = all[(all.indexOf(look[k]) + by + all.length) % all.length]; changed = Date.now(); names(); preview(k === "design"); save(); }; return b; };
+  const mid = document.createElement(k === "design" ? "button" : "b"); if (k === "design") { mid.className = "name"; mid.onclick = () => search(true); }
+  r.append(turn("‹", -1, "Previous"), mid, turn("›", 1, "Next"));
 }
+function search(on) { $("#all").hidden = !on; if (on) { $("#q").value = ""; hits(); $("#q").focus(); } }
+function hits() {
+  const list = find($("#q").value);
+  $("#hits").replaceChildren(...list.map(k => { const b = document.createElement("button"); b.textContent = LOOKS.design[k]; b.classList.toggle("on", k === look.design); b.onclick = () => { look.design = k; changed = Date.now(); names(); search(false); preview(true); save(); }; return b; }));
+  if (!list.length) { const p = document.createElement("p"); p.textContent = "No template found. Try India, festival, game or cute."; $("#hits").append(p); }
+  $("#hits").scrollTop = 0;
+}
+$("#q").oninput = hits; $("#q").onkeydown = e => { if (e.key === "Enter") $("#hits button")?.click(); if (e.key === "Escape") search(false); }; $("#back").onclick = () => search(false);
 names();
 $("#preview").onclick = preview; $("#preview").onkeydown = e => { if (e.key === "Enter" || e.key === " ") preview(); };
 function tab(name) {
   for (const o of document.querySelectorAll("[data-tab]")) { o.classList.toggle("on", o.dataset.tab === name); $("#" + o.dataset.tab).hidden = o.dataset.tab !== name; }
-  if (name === "look") preview();
+  search(false); if (name === "look") preview();
 }
-let picked = false; // until a page is picked, show the QR code if a phone is needed, otherwise the alert style
+let picked = false; // until a page is picked, show the QR code if a phone is needed, otherwise the templates
 for (const b of document.querySelectorAll("[data-tab]")) b.onclick = () => { picked = true; tab(b.dataset.tab); };
 preview();
 
@@ -1025,7 +1472,7 @@ $("#test").onclick = () => get("voice", {}).catch(() => { $("#head").textContent
 $("#forget").onclick = () => get("/local/forget", {}).then(draw, draw);
 
 // Asks the website for the newest version number, when OBS starts and once a day. Nothing is sent.
-const VERSION = "6.3", SITE = "https://hmshukmr.github.io/upi-alerts/";
+const VERSION = "6.4", SITE = "https://hmshukmr.github.io/upi-alerts/";
 function strip(text, label, act, fresh = false) {
   $("#update span").textContent = text; $("#update").classList.toggle("new", fresh);
   const b = $("#update button"); b.hidden = !label; b.textContent = label; b.onclick = act;
@@ -1056,19 +1503,25 @@ async function speak(clips) {
     await Promise.race([new Promise(done => { src.onended = done; src.start(); }), wait(src.buffer.duration * 1000 + 2000)]);
   } catch {}
 }
+let waiting = 0, up = ""; // payments still to come, and the look of the alert that is on the stream now
+async function off() { await leave($("#card")); up = ""; busy = false; if (unsaved) save(); }
 async function show(e, voice) {
+  waiting--;
   const clips = []; // the next line is made while this one plays
   for (let i = 0, last = Promise.resolve(); voice && i < e.lines; i++) { clips[i] = last = last.catch(() => {}).then(() => clip(e.id, i)); last.catch(() => {}); }
   if (clips.length) await Promise.race([clips[0].catch(() => {}), wait(7000)]); // show the card as the voice starts
   if (!unsaved && Date.now() - changed > 3000) try { use((await (await get("/local/state")).json()).look); } catch {}
+  const same = up === JSON.stringify(look); if (up && !same) await off();
   if (unsaved) save();
   await wait(Math.max(0, saved + 900 - Date.now())); // OBS needs a moment to change the box
   busy = true;
   const stage = $("#card"), fit = stage.querySelector(".fit"), [w, h] = BOX[look.design];
-  stage.style.width = w + "px"; stage.style.height = h + "px"; enter(stage, e);
-  fit.style.transform = `scale(${Math.min(1, (w - 16) / fit.offsetWidth, (h - 16) / fit.offsetHeight)})`;
+  const size = () => { fit.style.transform = ""; fit.style.transform = `scale(${Math.min(1, (w - 16) / fit.offsetWidth, (h - 16) / fit.offsetHeight)})`; };
+  stage.style.width = w + "px"; stage.style.height = h + "px";
+  if (same) await swap(stage, e, size); else { fit.style.transform = ""; enter(stage, e); size(); }
+  up = JSON.stringify(look);
   await Promise.all([wait(8000 + Math.min(4000, e.message.length * 50)), Promise.race([speak(clips), wait(60000)])]);
-  await leave(stage); busy = false; if (unsaved) save();
+  if (!waiting || unsaved) await off(); // with another payment waiting, it takes over
 }
 (async () => {
   let epoch = "new", last = 0;
@@ -1076,7 +1529,7 @@ async function show(e, voice) {
     const d = await (await get(`events/${epoch}/${last}`)).json();
     if (epoch !== "new" && epoch !== "restarted" && d.epoch !== epoch) { epoch = "restarted"; continue; }
     epoch = d.epoch; last = d.last;
-    for (const e of d.events) queue = queue.then(() => show(e, d.obsVoice)).catch(() => {});
+    for (const e of d.events) { waiting++; queue = queue.then(() => show(e, d.obsVoice)).catch(off); }
   } catch { await wait(3000); }
 })();
 </script>
@@ -1128,7 +1581,7 @@ local function fit(item, w, h, canvas_w, canvas_h)
 end
 
 local last
-local function follow_style() -- the page saves the size of the chosen style in look.json
+local function follow_template() -- the page saves the size of the chosen template in look.json
 	local text = read("look.json")
 	if not text then return end
 	local w, h = tonumber(text:match('"w": (%d+)')), tonumber(text:match('"h": (%d+)'))
@@ -1176,7 +1629,7 @@ local function add_alert() -- to the scene that is open now, at the top centre
 	if source and not obs.obs_scene_find_source(scene, obs.obs_source_get_name(source)) then
 		local item, crop, pos, scale = obs.obs_scene_add(scene, source), obs.obs_sceneitem_crop(), obs.vec2(), obs.vec2()
 		local size = obs.obs_source_get_height(current) / 1080
-		crop.left, crop.top, crop.right, crop.bottom = 0, 0, PAGE_W - 680, PAGE_H - 366 -- the classic style; follow_style changes it
+		crop.left, crop.top, crop.right, crop.bottom = 0, 0, PAGE_W - 680, PAGE_H - 366 -- the classic template; follow_template changes it
 		pos.x, pos.y, scale.x, scale.y = (obs.obs_source_get_width(current) - 680 * size) / 2, 40 * size, size, size
 		obs.obs_sceneitem_set_crop(item, crop)
 		obs.obs_sceneitem_set_scale(item, scale)
@@ -1224,7 +1677,7 @@ end
 
 function script_properties()
 	local props = obs.obs_properties_create()
-	obs.obs_properties_add_button(props, "controls", "Connect phone, choose style and voice", function() if not open_controls() then add_alert() end end)
+	obs.obs_properties_add_button(props, "controls", "Connect phone, choose template and voice", function() if not open_controls() then add_alert() end end)
 	obs.obs_properties_add_button(props, "add", "Add the alert to this scene", function() add_alert() end)
 	return props
 end
@@ -1256,7 +1709,7 @@ function script_load(settings)
 		added = just_added
 	end
 	obs.timer_add(when_ready, 300)
-	obs.timer_add(follow_style, 250)
+	obs.timer_add(follow_template, 250)
 end
 
 function script_save(settings) obs.obs_data_set_bool(settings, "added", added) end

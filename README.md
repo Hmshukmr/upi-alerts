@@ -10,9 +10,10 @@ Someone pays you by UPI. Your phone confirms it from the bank's SMS, and OBS sho
 
 You need both files. Your phone, your computer and the people who pay must be on the same Wi-Fi.
 
-<img src="img/truck.webp" width="270" alt="Alert in the Painted truck style"> <img src="img/comic.webp" width="250" alt="Alert in the Comic style"> <img src="img/auto.webp" width="220" alt="Alert in the Auto rickshaw style"> <img src="img/kite.webp" width="160" alt="Alert in the Kite style">
+<img src="img/truck.webp" width="270" alt="Alert in the Painted truck template"> <img src="img/comic.webp" width="250" alt="Alert in the Comic template"> <img src="img/auto.webp" width="220" alt="Alert in the Auto rickshaw template"> <img src="img/kite.webp" width="160" alt="Alert in the Kite template">
+<img src="img/cat.webp" width="190" alt="Alert in the Cat template"> <img src="img/diya.webp" width="200" alt="Alert in the Diya template"> <img src="img/cyber.webp" width="260" alt="Alert in the Cyberpunk template"> <img src="img/planet.webp" width="220" alt="Alert in the Planet template">
 
-18 styles and 13 colours. [Try them on the website](https://hmshukmr.github.io/upi-alerts/).
+54 animated templates in 13 colours. [Look through all of them](https://hmshukmr.github.io/upi-alerts/templates.html), search, and watch each one play.
 
 ## On your computer
 
@@ -44,7 +45,7 @@ You need both files. Your phone, your computer and the people who pay must be on
 
 ## Run them together
 
-**9. Send a test alert.** The phone now says "OBS is connected". In the OBS window, press Test alert. The alert appears in your scene and you hear it. Pick a style, colour, animation and voice in the same window.
+**9. Send a test alert.** The phone now says "OBS is connected". In the OBS window, press Test alert. The alert appears in your scene and you hear it. Pick a template, colour, animation and voice in the same window.
 
 <img src="img/pc-alert.webp" width="560" alt="OBS showing a test alert in the scene">
 
