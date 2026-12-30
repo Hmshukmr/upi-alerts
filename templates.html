@@ -19,7 +19,8 @@ p,ul,ol{margin:0;padding:0}a{color:inherit}button,input{font:inherit;color:inher
 
 .head{background:var(--green)}
 .top{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-top:20px}
-.top a{white-space:nowrap}.top a:first-child{font:700 1.25rem/1.2 "Baloo 2",system-ui,sans-serif;text-decoration:none}.top a:first-child:hover{text-decoration:underline}
+.top a{white-space:nowrap}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:46px;padding:0 18px 0 11px;border-radius:12px;background:#fff;color:var(--ink);font-weight:700;text-decoration:none}.back i{font-style:normal}.back:hover{background:#e6f3ec}.back:active{transform:scale(.98)}.bar .back{min-height:50px}
 .gold{display:inline-block;padding:9px 18px 10px;border-radius:12px;background:var(--gold);color:var(--ink);font-weight:700;text-decoration:none}.gold:active{transform:scale(.98)}
 .title{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 56px;align-items:end;padding-top:44px;padding-bottom:26px}
 h1{font-size:clamp(2.4rem,5vw,3.9rem);font-weight:800}
@@ -31,8 +32,8 @@ h1{font-size:clamp(2.4rem,5vw,3.9rem);font-weight:800}
 
 .bar{position:sticky;top:0;z-index:2;background:var(--green);padding:12px 0 14px;box-shadow:0 1px 0 #ffffff24}
 .bar .wrap{display:flex;gap:14px 22px;align-items:center;flex-wrap:wrap}
-.bar input{flex:0 1 330px;min-width:0;height:50px;padding:0 18px;border:0;border-radius:12px;background:#fff;color:var(--ink);font-size:1.15rem}.bar input::placeholder{color:#5b6d63;opacity:1}
-.kinds{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 640px}
+.bar input{flex:1 1 200px;max-width:330px;min-width:0;height:50px;padding:0 18px;border:0;border-radius:12px;background:#fff;color:var(--ink);font-size:1.15rem}.bar input::placeholder{color:#5b6d63;opacity:1}
+.kinds{display:flex;flex-wrap:wrap;gap:8px}
 .kinds button{padding:7px 14px;border:1.5px solid #ffffff73;border-radius:99px;background:none;font-weight:600;font-size:1rem;line-height:1.3;white-space:nowrap;cursor:pointer}
 .kinds button:hover{border-color:#fff}.kinds button[aria-pressed=true]{background:#fff;border-color:#fff;color:var(--ink)}
 
@@ -56,12 +57,13 @@ dialog :focus-visible{outline-color:#1d6fe0}
 .side ol{margin:6px 0 22px;padding-left:1.2em}.side li+li{margin-top:6px}
 .side .gold{align-self:start;margin-bottom:10px}
 .go{display:flex;gap:10px}.go button{padding:8px 16px;border:1.5px solid #8fa79a;border-radius:10px;background:#fff;font-weight:600;cursor:pointer}.go button:hover{border-color:var(--ink)}.go button:last-child{margin-left:auto}
-footer{border-top:1px solid #ffffff2e;padding:24px 0 44px;color:#d5e8dd;font-size:1rem}
+footer p{margin-bottom:20px}footer{border-top:1px solid #ffffff2e;padding:24px 0 44px;color:#d5e8dd;font-size:1rem}
 
+@media (max-width:1360px){.kinds{flex:1 1 100%}.bar input{max-width:460px}}
 @media (max-width:960px){.title{grid-template-columns:minmax(0,1fr);padding-top:32px}.big{grid-template-columns:minmax(0,1fr)}.big .view{min-height:0;aspect-ratio:4/3}.side{padding:20px 22px 26px}.side h2{margin-top:16px}}
 @media (max-width:720px){
-  .wrap{padding-inline:18px}.top{gap:12px;padding-top:16px}.top a:first-child{font-size:1.1rem}.top .gold{padding:7px 12px 8px;font-size:1rem}
-  .bar input{flex:1 1 100%}.kinds{flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;margin:0 -18px;padding:3px 18px;scrollbar-width:none}.kinds::-webkit-scrollbar{display:none}
+  .wrap{padding-inline:18px}.top{gap:12px;padding-top:16px}.top a{font-size:1rem}.top .back i{display:none}.top .back{min-height:41px;padding:0 13px 0 7px;gap:3px}.top .gold{padding:8px 12px 9px}.bar .back{padding:0 14px 0 8px}
+  .bar input{flex:1 1 180px;max-width:none}.kinds{flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;margin:0 -18px;padding:3px 18px;scrollbar-width:none}.kinds::-webkit-scrollbar{display:none}
   #wall{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}#wall b{font-size:1.05rem}
   dialog{width:calc(100vw - 20px);max-height:calc(100dvh - 20px)}
 }
@@ -666,13 +668,14 @@ p{margin:0;overflow-wrap:anywhere}
 </head>
 <body>
 <header class="head">
-  <nav class="wrap top" aria-label="Website"><a href="./">UPI alerts for OBS</a><a class="gold" href="UPI-Alerts-for-OBS.lua" download="UPI Alerts for OBS.lua">Download the overlay</a></nav>
+  <nav class="wrap top" aria-label="Website"><a class="back" href="./"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back <i>to main page</i></span></a><a class="gold" href="UPI-Alerts-for-OBS.lua" download="UPI Alerts for OBS.lua">Download the overlay</a></nav>
   <div class="wrap title">
     <div><h1>54 templates for your alerts</h1><p>They all come with the free overlay. Open one to watch it arrive, stay on screen and leave.</p></div>
     <div><p class="ask" id="c1">Colour: <span class="colour">Original</span></p><div class="dots" role="group" aria-labelledby="c1"></div></div>
   </div>
 </header>
 <div class="bar"><div class="wrap">
+  <a class="back" href="./" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Back</a>
   <input id="q" type="search" placeholder="Try diwali, game or chai" aria-label="Search templates" autocomplete="off" spellcheck="false">
   <div class="kinds" role="group" aria-label="Kind of template"></div>
 </div></div>
@@ -681,7 +684,7 @@ p{margin:0;overflow-wrap:anywhere}
   <ul id="wall"><li><a href="#truck"><span class="view" aria-hidden="true"></span><b>Painted truck</b></a></li><li><a href="#cyber"><span class="view" aria-hidden="true"></span><b>Cyberpunk</b></a></li><li><a href="#cat"><span class="view" aria-hidden="true"></span><b>Cat</b></a></li><li><a href="#diya"><span class="view" aria-hidden="true"></span><b>Diya</b></a></li><li><a href="#kite"><span class="view" aria-hidden="true"></span><b>Kite</b></a></li><li><a href="#tv"><span class="view" aria-hidden="true"></span><b>Old TV</b></a></li><li><a href="#comic"><span class="view" aria-hidden="true"></span><b>Comic</b></a></li><li><a href="#heart"><span class="view" aria-hidden="true"></span><b>Heart</b></a></li><li><a href="#boarding"><span class="view" aria-hidden="true"></span><b>Boarding pass</b></a></li><li><a href="#samosa"><span class="view" aria-hidden="true"></span><b>Samosa</b></a></li><li><a href="#arcade"><span class="view" aria-hidden="true"></span><b>Arcade game</b></a></li><li><a href="#planet"><span class="view" aria-hidden="true"></span><b>Planet</b></a></li><li><a href="#classic"><span class="view" aria-hidden="true"></span><b>Classic card</b></a></li><li><a href="#ticker"><span class="view" aria-hidden="true"></span><b>News banner</b></a></li><li><a href="#coin"><span class="view" aria-hidden="true"></span><b>Gold coin</b></a></li><li><a href="#chat"><span class="view" aria-hidden="true"></span><b>Chat</b></a></li><li><a href="#neon"><span class="view" aria-hidden="true"></span><b>Neon sign</b></a></li><li><a href="#receipt"><span class="view" aria-hidden="true"></span><b>Receipt</b></a></li><li><a href="#board"><span class="view" aria-hidden="true"></span><b>Railway board</b></a></li><li><a href="#rangoli"><span class="view" aria-hidden="true"></span><b>Rangoli</b></a></li><li><a href="#words"><span class="view" aria-hidden="true"></span><b>Big words</b></a></li><li><a href="#auto"><span class="view" aria-hidden="true"></span><b>Auto rickshaw</b></a></li><li><a href="#postcard"><span class="view" aria-hidden="true"></span><b>Postcard</b></a></li><li><a href="#cassette"><span class="view" aria-hidden="true"></span><b>Cassette</b></a></li><li><a href="#news"><span class="view" aria-hidden="true"></span><b>Newspaper</b></a></li><li><a href="#mini"><span class="view" aria-hidden="true"></span><b>Small bar</b></a></li><li><a href="#soundbox"><span class="view" aria-hidden="true"></span><b>Payment speaker</b></a></li><li><a href="#shagun"><span class="view" aria-hidden="true"></span><b>Shagun envelope</b></a></li><li><a href="#matchbox"><span class="view" aria-hidden="true"></span><b>Matchbox</b></a></li><li><a href="#poster"><span class="view" aria-hidden="true"></span><b>Film poster</b></a></li><li><a href="#warli"><span class="view" aria-hidden="true"></span><b>Warli art</b></a></li><li><a href="#chaiglass"><span class="view" aria-hidden="true"></span><b>Glass of chai</b></a></li><li><a href="#led"><span class="view" aria-hidden="true"></span><b>LED sign</b></a></li><li><a href="#holi"><span class="view" aria-hidden="true"></span><b>Holi colours</b></a></li><li><a href="#eid"><span class="view" aria-hidden="true"></span><b>Eid moon</b></a></li><li><a href="#xmas"><span class="view" aria-hidden="true"></span><b>Christmas tree</b></a></li><li><a href="#cake"><span class="view" aria-hidden="true"></span><b>Birthday cake</b></a></li><li><a href="#pumpkin"><span class="view" aria-hidden="true"></span><b>Pumpkin</b></a></li><li><a href="#ghost"><span class="view" aria-hidden="true"></span><b>Ghost</b></a></li><li><a href="#scroll"><span class="view" aria-hidden="true"></span><b>Quest scroll</b></a></li><li><a href="#battle"><span class="view" aria-hidden="true"></span><b>Game battle</b></a></li><li><a href="#card"><span class="view" aria-hidden="true"></span><b>Trading card</b></a></li><li><a href="#jersey"><span class="view" aria-hidden="true"></span><b>Cricket jersey</b></a></li><li><a href="#score"><span class="view" aria-hidden="true"></span><b>Scoreboard</b></a></li><li><a href="#window"><span class="view" aria-hidden="true"></span><b>Old computer</b></a></li><li><a href="#vinyl"><span class="view" aria-hidden="true"></span><b>Vinyl record</b></a></li><li><a href="#clapper"><span class="view" aria-hidden="true"></span><b>Clapperboard</b></a></li><li><a href="#chalk"><span class="view" aria-hidden="true"></span><b>Chalkboard</b></a></li><li><a href="#terminal"><span class="view" aria-hidden="true"></span><b>Terminal</b></a></li><li><a href="#sakura"><span class="view" aria-hidden="true"></span><b>Cherry blossom</b></a></li><li><a href="#balloon"><span class="view" aria-hidden="true"></span><b>Hot-air balloon</b></a></li><li><a href="#glass"><span class="view" aria-hidden="true"></span><b>Glass</b></a></li><li><a href="#line"><span class="view" aria-hidden="true"></span><b>Thin lines</b></a></li><li><a href="#highway"><span class="view" aria-hidden="true"></span><b>Highway sign</b></a></li></ul>
   <p class="none" hidden>No template matches that. Try another word, or <button type="button">show all 54</button>.</p>
 </main>
-<footer><div class="wrap">Not made by or connected to NPCI, any bank, Google or the OBS Project. <a href="./#setup">How to set it up</a></div></footer>
+<footer><div class="wrap"><p><a class="back" href="./"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to main page</a></p>Not made by or connected to NPCI, any bank, Google or the OBS Project. <a href="./#setup">How to set it up</a></div></footer>
 
 <dialog aria-labelledby="name"><div class="big">
   <div class="view" aria-hidden="true"></div>
@@ -880,6 +883,7 @@ for (const c of cards) {
   c.a.addEventListener("pointerenter", x => x.pointerType === "mouse" && on()); c.a.addEventListener("pointerleave", off);
   c.a.addEventListener("focus", () => c.a.matches(":focus-visible") && on()); c.a.addEventListener("blur", off);
 }
+new IntersectionObserver(([x]) => { $(".bar .back").hidden = x.isIntersecting; }).observe($(".top")); // the way back stays in reach while scrolling
 let width = innerWidth; addEventListener("resize", () => { if (innerWidth === width) return; width = innerWidth; for (const c of cards) if (c.s && c.a.offsetWidth) fit(c.s); if (big) fit(big); });
 
 // Search

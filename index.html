@@ -39,7 +39,7 @@ h1{font-size:clamp(2.5rem,5vw,3.9rem);font-weight:800}
 .pick{display:flex;flex-wrap:wrap;gap:8px}
 .pick button{padding:7px 14px;border:1.5px solid color-mix(in srgb,var(--green) 45%,#fff);border-radius:99px;background:none;color:#fff;font:600 1rem/1.3 Mukta,system-ui,sans-serif;cursor:pointer}
 .pick button:hover{border-color:#fff}
-.all{margin-top:14px;font-weight:600}.all a{display:inline-block;padding:4px 0;text-underline-offset:3px}
+.all{margin-top:16px}.all a{display:block;padding:13px 22px 14px;border-radius:14px;background:var(--gold);color:var(--ink);font:700 1.35rem/1.25 "Baloo 2",system-ui,sans-serif;text-align:center;text-decoration:none;transition:background-color .35s}.all a:hover{background:color-mix(in srgb,var(--gold) 80%,#fff)}.all a:active{transform:scale(.985)}
 .pick button[aria-pressed=true]{background:#fff;border-color:#fff;color:var(--ink)}
 #colours button{width:40px;height:40px;padding:0;border:3px solid var(--deep);background:linear-gradient(135deg,var(--a) 50%,var(--b) 50%)}
 #colours button:hover{border-color:#fff}#colours button[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 3px var(--deep)}
@@ -100,10 +100,10 @@ code{font:600 .8rem/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anyw
   </div>
   <div id="try">
     <div class="stage"><img id="alert" src="img/classic.webp" width="990" height="519" alt="Alert in the Classic card template: Payment received from Rahul, ₹500, with a message"></div>
+    <p class="all"><a href="templates.html">See all 54 templates</a></p>
     <div id="picks" hidden>
       <p class="ask" id="s1">Try a template</p>
       <div class="pick" id="styles" role="group" aria-labelledby="s1"></div>
-      <p class="all"><a href="templates.html">See all 54 templates</a></p>
       <p class="ask" id="s2">Colour: <span id="colour">Original</span></p>
       <div class="pick" id="colours" role="group" aria-labelledby="s2"></div>
     </div>
