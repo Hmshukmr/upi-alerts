@@ -52,8 +52,9 @@ You need both files. Your phone, your computer and the people who pay must be on
 
 ## Good to know
 
+- **How to update:** the app and the OBS window tell you when there is a newer version. Phone: download `UPI-Pay.apk` and open it. OBS: put the new `UPI Alerts for OBS.lua` in place of your old file, then open Tools, Scripts, and click the round arrow. Your settings stay.
 - **"App blocked to protect your device":** Google Play Protect blocks apps that can read SMS when they are installed from a website, and it does this on many phones in India. If your phone blocks it, the app can't be installed from here on that phone.
-- **Where your messages go:** the app reads your SMS on the phone and doesn't send them anywhere. The phone and computer talk directly over your Wi-Fi.
+- **Where your messages go:** the app reads your SMS on the phone and doesn't send them anywhere. The phone and computer talk directly over your Wi-Fi. Once a day, the app and the overlay ask the website for the newest version number.
 - **The voice:** Macs with an Apple chip download a natural Hindi and English voice by themselves (1.8 GB). Windows and older Macs use the voice that comes with the computer.
 - **If the window doesn't open:** in OBS, open Tools, Scripts, and click Script Log. It says what went wrong.
 

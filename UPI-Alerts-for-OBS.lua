@@ -242,11 +242,12 @@ main()
 ]==],
 ["phone.py"] = [==[
 """Finds the phone and serves the alert page to OBS. Only this computer can open the page."""
-import concurrent.futures, hashlib, hmac, http.client, http.server, json, os, re, secrets, socket, subprocess, sys, threading, time, urllib.error, urllib.request
+import concurrent.futures, hashlib, hmac, http.client, http.server, json, os, re, secrets, socket, subprocess, sys, threading, time, urllib.error, urllib.request, webbrowser
 from qr import qr_svg
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PORT, PHONE_PORT = 8020, 8000
+SITE = "https://hmshukmr.github.io/upi-alerts/"
 
 
 def networks():
@@ -271,8 +272,21 @@ class Phone:
         self.where, self.saved = None, {"secret": "".join(secrets.choice("ABCDEFGHJKMNPQRSTUVWXYZ23456789") for _ in range(26))}
         self.save()
 
-    def proves(self, address):
-        secret, nonce = self.saved["secret"], secrets.token_hex(16)
+    def disconnect(self):
+        """A new code, and the phone is told, so that it does not go on saying that OBS is connected."""
+        address, secret = self.where or self.saved.get("address"), self.saved["secret"]
+        self.forget()
+        def tell():
+            for _ in range(3):
+                if self.proves(address, secret):  # the old code goes only to the phone that knows it
+                    try: urllib.request.urlopen(urllib.request.Request(f"http://{address}/api/pc/bye", b"{}", {"X-Code": secret}), timeout=4).close(); return
+                    except urllib.error.HTTPError: return  # an older app
+                    except OSError: pass
+                time.sleep(2)
+        if address: threading.Thread(target=tell, daemon=True).start()
+
+    def proves(self, address, secret=None):
+        secret, nonce = secret or self.saved["secret"], secrets.token_hex(16)
         try:
             c = http.client.HTTPConnection(address, timeout=1.5)
             c.request("GET", "/api/pc/hello/" + nonce)
@@ -346,7 +360,8 @@ def serve(phone, status):
             if self.path == "/" and self.command == "GET": return self.reply(200, "text/html; charset=utf-8", open(HERE + "/overlay.html", "rb").read())
             if self.headers.get("X-UPI") != "1": return self.reply(403, "text/plain", b"")
             body = self.rfile.read(min(int(self.headers.get("Content-Length") or 0), 10_000)) if self.command == "POST" else None
-            if self.path == "/local/forget" and self.command == "POST": phone.forget()
+            if self.path == "/local/forget" and self.command == "POST": phone.disconnect()
+            if self.path == "/local/site" and self.command == "POST": webbrowser.open(SITE + "#update")
             if self.path == "/local/look" and self.command == "POST" and not save_look(body): return self.reply(400, "text/plain", b"")
             if self.path.startswith("/local/"):
                 info = {"connected": bool(phone.where), "voice": status["voice"], "note": status["note"], "look": read_look(), "known": bool(phone.saved.get("address")) and not phone.where, "qr": "" if phone.where else qr_svg("UPIPAY1:" + phone.saved["secret"])}
@@ -366,7 +381,7 @@ def serve(phone, status):
     for tries in range(20):  # an earlier copy may still be closing
         try: server = http.server.ThreadingHTTPServer(("127.0.0.1", PORT), Handler); break
         except OSError:
-            if tries == 149: raise
+            if tries == 19: raise
             time.sleep(.5)
     threading.Thread(target=server.serve_forever, daemon=True).start()
     with open(HERE + "/ready", "w") as f: f.write("yes")
@@ -747,6 +762,8 @@ button:hover{background:#dcebe3}button.on{background:#0b6b46;color:#fff}button:f
 #pair p{margin-bottom:14px}#qr{width:530px;margin:0 auto 18px}#qr svg{display:block;width:100%}
 .step{margin-bottom:16px}.step>span{width:220px}.tabs button{flex:1;padding-left:0;padding-right:0}.step b{flex:1;text-align:center;font-weight:700}.step small{display:block;font-size:32px;font-weight:400;color:#4b5a53}.step button{width:140px;padding:20px 0}
 #preview{position:relative;width:920px;height:388px;align-items:center;background:#56646b;border-radius:18px;cursor:pointer}
+#update{position:absolute;left:0;right:0;bottom:0;height:80px;box-sizing:border-box;padding:0 40px;display:flex;align-items:center;justify-content:space-between;border-top:3px solid #d5dcd8;font-size:36px;color:#4b5a53}#update button{padding:8px 24px;font-size:36px}
+#update.new{border:0;background:#ffe08a;color:#1b2b24}
 </style>
 <template><div class="fit"><div class="move"><div class="alert"></div></div></div></template>
 <div id="card" class="stage" aria-live="polite"></div>
@@ -772,6 +789,7 @@ button:hover{background:#dcebe3}button.on{background:#0b6b46;color:#fff}button:f
       <div id="pair"><div id="qr"></div><p></p></div>
       <div id="paired" hidden><p>OBS is connected to UPI Pay on your phone.</p><div class="row" style="margin-top:26px"><button id="forget">Disconnect phone</button></div></div>
     </div>
+    <div id="update"><span></span><button></button></div>
 </div>
 <script>
 // Runs inside OBS. The controls are used from the Interact window.
@@ -875,6 +893,24 @@ addEventListener("mousemove", () => { if (Date.now() - used > 5000) next = 0; us
 for (const b of document.querySelectorAll("[data-v]")) b.onclick = () => get("set", {name: b.parentNode.dataset.k, value: b.dataset.v}).then(draw, draw);
 $("#test").onclick = () => get("voice", {}).catch(() => { $("#head").textContent = "Test failed. Try again"; });
 $("#forget").onclick = () => get("/local/forget", {}).then(draw, draw);
+
+// Asks the website for the newest version number, when OBS starts and once a day. Nothing is sent.
+const VERSION = "6.2", SITE = "https://hmshukmr.github.io/upi-alerts/";
+function strip(text, label, act, fresh = false) {
+  $("#update span").textContent = text; $("#update").classList.toggle("new", fresh);
+  const b = $("#update button"); b.hidden = !label; b.textContent = label; b.onclick = act;
+}
+const same = text => strip(text, "Check for updates", () => { same("Checking..."); check(true); });
+async function check(pressed) {
+  try {
+    const there = (await (await fetch(SITE + "version.json", {cache: "no-store"})).json()).overlay;
+    if (!/^\d{1,5}(\.\d{1,5}){1,3}$/.test(there)) throw Error("not a version file"); // such as a Wi-Fi login page
+    const a = there.split("."), b = VERSION.split("."), by = [0, 1, 2, 3].map(i => (a[i] || 0) - (b[i] || 0)).find(n => n) || 0;
+    if (by > 0) strip(`Version ${there} is available`, "Get the update", () => get("/local/site", {}).then(() => strip("Save it over the old file, then reload the script", "", null, true), () => {}), true);
+    else if (pressed) same("You have the newest version");
+  } catch { if (pressed) same("Could not check. Is the internet on?"); }
+}
+same(`Version ${VERSION}`); check(); setInterval(() => check(), 86400000);
 
 let ctx;
 async function clip(id, line) {

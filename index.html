@@ -89,7 +89,7 @@ code{font:600 .8rem/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anyw
     <h1>UPI payments, shown and read out loud in OBS</h1>
     <p class="lead">Someone pays you by UPI. Your phone confirms it from the bank's SMS, and OBS shows their name, the amount and their message, and speaks it.</p>
     <div class="get">
-      <a href="UPI-Alerts-for-OBS.lua" download="UPI Alerts for OBS.lua"><b>Download the overlay</b><span>For OBS on a Mac, or Windows 10 or 11 (74 KB)</span></a>
+      <a href="UPI-Alerts-for-OBS.lua" download="UPI Alerts for OBS.lua"><b>Download the overlay</b><span>For OBS on a Mac, or Windows 10 or 11 (77 KB)</span></a>
       <a href="UPI-Pay.apk" download="UPI Pay.apk"><b>Download the phone app</b><span>For Android 8 or newer (283 KB)</span></a>
     </div>
     <p class="need">You need both files. Your phone, your computer and the people who pay must be on the same Wi-Fi. <a href="#setup">See how to set it up</a></p>
@@ -131,14 +131,15 @@ code{font:600 .8rem/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anyw
 <section class="notes"><div class="wrap">
   <h2>Good to know</h2>
   <dl>
+    <div id="update"><dt>How to update</dt><dd>The app and the OBS window tell you when there is a newer version. Phone: download <a href="UPI-Pay.apk" download="UPI Pay.apk">UPI Pay.apk</a> and open it. OBS: download <a href="UPI-Alerts-for-OBS.lua" download="UPI Alerts for OBS.lua">UPI Alerts for OBS.lua</a> and put it in place of your old file, in the same folder with the same name. Then open Tools, Scripts, and click the round arrow. Your settings stay. The newest are UPI Pay 6.2 and overlay 6.2; if yours shows no version number, it is older.</dd></div>
     <div id="blocked"><dt>"App blocked to protect your device"</dt><dd>Google Play Protect blocks apps that can read SMS when they are installed from a website, and it does this on many phones in India. UPI Pay needs SMS to find your bank's payment messages. If your phone blocks it, the app can't be installed from here on that phone.</dd></div>
-    <div><dt>Where your messages go</dt><dd>The app reads your SMS on the phone and doesn't send them anywhere. The phone and computer talk directly over your Wi-Fi. There is no account.</dd></div>
+    <div><dt>Where your messages go</dt><dd>The app reads your SMS on the phone and doesn't send them anywhere. The phone and computer talk directly over your Wi-Fi. There is no account. Once a day, the app and the overlay ask this website for the newest version number.</dd></div>
     <div><dt>The voice</dt><dd>Macs with an Apple chip download a natural Hindi and English voice by themselves (1.8 GB). Windows and older Macs use the voice that comes with the computer. For Hindi on Windows, add a Hindi voice in Settings, under Time &amp; language, Speech.</dd></div>
     <div><dt>If the window doesn't open</dt><dd>In OBS, open Tools, Scripts, and click Script Log. It says what went wrong. The round arrow in the same window starts the overlay again.</dd></div>
   </dl>
 </div></section>
 </main>
-<footer><div class="wrap"><p>Not made by or connected to NPCI, any bank, Google or the OBS Project. To check a download, compare its SHA-256:<br>UPI Alerts for OBS.lua <code>9c394d7651574c246e021bcaae073488198eabb51c79aa6d360b665924913f49</code><br>UPI Pay.apk <code>3da08d5b308347b7f3131c808acf927d538d0a69ecf31f83494ea985d3cd684e</code></p></div></footer>
+<footer><div class="wrap"><p>Not made by or connected to NPCI, any bank, Google or the OBS Project. To check a download, compare its SHA-256:<br>UPI Alerts for OBS.lua <code>1492a390424b2d7f857d50a5d62d5f8250ee0223361defe77e77451b0945df87</code><br>UPI Pay.apk <code>52e3a32e474fdc2074b3765a97350427b563fead5f8bceb6a89a6b7e3e06aea7</code></p></div></footer>
 <script>
 const styles = {classic: ["Classic card", "Rahul, ₹500"], ticker: ["News banner", "Ananya, ₹250"], coin: ["Gold coin", "Kabir, ₹1000"], chat: ["Chat", "Meera, ₹100"], comic: ["Comic", "Arjun, ₹750"], neon: ["Neon sign", "Zoya, ₹300"], receipt: ["Receipt", "Vikram, ₹2000"], board: ["Railway board", "Isha, ₹150"], rangoli: ["Rangoli", "प्रिया, ₹501"], words: ["Big words", "Dev, ₹400"]};
 const alertBox = document.querySelector(".stage"), pick = document.querySelector("#pick");
