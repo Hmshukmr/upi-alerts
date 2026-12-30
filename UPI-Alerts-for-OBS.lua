@@ -618,7 +618,7 @@ p{margin:0;overflow-wrap:anywhere}
 .alert{position:relative;box-sizing:border-box;color:var(--light);font-family:system-ui,"Kohinoor Devanagari","Nirmala UI",sans-serif;text-align:center}
 .message:empty{display:none!important}.amount{white-space:nowrap;font-variant-numeric:tabular-nums}
 .alert.tall .name{line-height:1.45} /* Hindi letters reach higher and lower than English ones */
-.alert.tall.s-ticker .name{font-size:max(28px,min(53px,calc(850px/var(--m))))}.alert.tall.s-words{padding-top:16px}
+.alert.tall.s-ticker .name{font-size:max(22px,min(53px,calc(640px/var(--m))))}.alert.tall.s-words{padding-top:16px}
 .line{color:var(--light);-webkit-text-stroke:9px var(--dark);paint-order:stroke fill}
 
 /* 1. Classic */
@@ -673,7 +673,7 @@ p{margin:0;overflow-wrap:anywhere}
 .s-receipt{--main:#23211c;--pop:#fff;--dark:#23211c;--light:#fbfaf4;width:660px}
 .slot{position:relative;z-index:1;height:58px;border-radius:16px;background:linear-gradient(#4a4d52,#25272b)}.slot::before{content:"";position:absolute;left:24px;right:24px;bottom:12px;height:12px;border-radius:6px;background:#000}.slot::after{content:"";position:absolute;right:26px;top:12px;width:14px;height:14px;border-radius:50%;background:#4be37c}
 .feed{overflow:hidden;margin:-18px 40px 0;position:relative;z-index:2}
-.paper{padding:34px 44px 56px;text-align:left;background:var(--light);color:var(--main);font-family:"Courier New","Kohinoor Devanagari","Nirmala UI",monospace;font-weight:700;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/29px 100%}
+.paper{padding:34px 44px 56px;text-align:left;background:var(--light);color:var(--main);font-family:"Courier New","Kohinoor Devanagari","Nirmala UI",monospace;font-weight:700;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/29px 100%}
 .s-receipt .top{font-size:27px}.s-receipt .name{font-size:40px;line-height:1.2;padding-bottom:16px;border-bottom:4px dashed}
 .s-receipt .total{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0;font-size:34px}.s-receipt .amount{font-size:min(84px,calc(480px/var(--n)));letter-spacing:-3px}
 .s-receipt .message{padding-top:16px;border-top:4px dashed;font-size:32px;line-height:1.3}
@@ -700,10 +700,84 @@ p{margin:0;overflow-wrap:anywhere}
 .s-words .amount{font:400 min(270px,calc(1550px/var(--n)))/1.05 Impact,"Segoe UI Black",sans-serif;color:var(--pop);-webkit-text-stroke-width:20px}
 .s-words .message{font-size:58px;font-weight:800;line-height:1.15}.s-words .message span{display:inline-block}
 
+/* 11. Back of a painted truck */
+.s-truck{--main:#a81e22;--pop:#ffc91f;--dark:#123a63;--light:#fff6dc;width:860px;font-family:"Rockwell","Cooper Black","Georgia","Kohinoor Devanagari","Nirmala UI",serif}
+.tail{position:relative;padding:36px 44px 34px;border:10px solid var(--dark);border-radius:16px 16px 0 0;background:conic-gradient(from -45deg at 50% 100%,var(--pop) 90deg,#0000 0) 0 0/30px 15px repeat-x,conic-gradient(from 135deg at 50% 0,var(--pop) 90deg,#0000 0) 0 100%/30px 15px repeat-x,conic-gradient(from 225deg at 100% 50%,var(--pop) 90deg,#0000 0) 0 0/15px 30px repeat-y,conic-gradient(from 45deg at 0 50%,var(--pop) 90deg,#0000 0) 100% 0/15px 30px repeat-y,var(--main)}
+.tail svg{position:absolute;top:34px;left:34px;width:150px;height:110px}.tail svg+svg{left:auto;right:34px}
+.s-truck .top{max-width:480px;margin:0 auto 6px;font-size:27px}.s-truck .name{max-width:480px;margin:0 auto;font-size:max(34px,min(78px,calc(900px/var(--m))));font-weight:800;line-height:1.08;text-shadow:4px 4px 0 var(--dark)}
+.horn{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:18px;font-size:42px;font-weight:800;color:var(--pop);text-shadow:3px 3px 0 var(--dark)}
+.s-truck .amount{padding:4px 28px;border:7px solid var(--light);border-radius:18px;background:var(--dark);color:var(--light);font:900 min(112px,calc(490px/var(--n)))/1.15 system-ui,"Segoe UI Black",sans-serif;text-shadow:none}
+.s-truck .message{margin-top:22px;padding:12px 22px;background:var(--light);color:var(--dark);font-size:35px;font-weight:700;line-height:1.3}
+.bumper{display:flex;justify-content:space-between;height:46px;padding:0 34px;box-sizing:border-box;align-items:center;border-radius:0 0 12px 12px;background:repeating-linear-gradient(-45deg,var(--pop) 0 26px,var(--dark) 26px 52px)}
+.bumper i{width:58px;height:58px;box-sizing:border-box;border:7px solid var(--light);border-radius:50%;background:var(--main)}
+
+/* 12. Auto rickshaw. The windscreen is a fare meter. */
+.s-auto{--main:#177a3a;--pop:#ffc400;--dark:#15171a;--light:#fff;width:680px;padding:0 20px 34px}
+.canopy{position:relative;margin:0 34px;padding:30px 60px 20px;border-radius:170px 170px 0 0/110px 110px 0 0;background:var(--pop);color:var(--dark)}
+.s-auto .top{font-size:26px;font-weight:600}.s-auto .name{font-size:max(28px,min(58px,calc(760px/var(--m))));font-weight:800;line-height:1.12}
+.screen{position:relative;margin:0 22px;padding:22px 16px;border:12px solid var(--pop);border-top-width:0;background:linear-gradient(115deg,#0000 55%,#ffffff14 55% 68%,#0000 68%),var(--dark)}
+.screen::before,.screen::after{content:"";position:absolute;top:26px;left:-50px;width:26px;height:58px;border-radius:12px;background:var(--dark);border:4px solid var(--pop)}.screen::after{left:auto;right:-50px}
+.s-auto .amount{display:flex;justify-content:center;align-items:center;gap:calc(var(--h)*.09);height:var(--h);--h:min(136px,calc(800px/var(--n)));color:var(--pop);font-size:var(--h);font-weight:700;line-height:1}
+.s-auto .amount svg{height:100%;overflow:visible;fill:none;stroke:currentColor;stroke-width:12;stroke-linecap:round;transform:skewX(-5deg)}.s-auto .amount .no{opacity:.1}
+.nose{position:relative;padding:22px 96px 30px;border-radius:14px 14px 90px 90px;background:var(--main)}.nose::before,.nose::after{content:"";position:absolute;top:24px;left:30px;width:44px;height:44px;border-radius:50%;border:6px solid var(--light);background:var(--pop)}.nose::after{left:auto;right:30px}
+.s-auto .message{padding:10px 18px;border:5px solid var(--dark);border-radius:10px;background:var(--light);color:var(--dark);font-size:33px;font-weight:700;line-height:1.28}
+.nose:not(:has(.message:not(:empty))){height:44px}.wheel{position:absolute;left:50%;bottom:0;width:92px;height:60px;margin-left:-46px;border-radius:0 0 26px 26px;background:var(--dark);z-index:-1}
+
+/* 13. Postcard with a stamp */
+.s-postcard{--main:#a3261e;--pop:#2a5ca8;--dark:#22252b;--light:#fbf3df;width:860px;padding:20px;font-family:"Bradley Hand","Segoe Print","Kohinoor Devanagari","Nirmala UI",cursive}
+.post{display:flex;min-height:380px;border:18px solid;border-image:repeating-linear-gradient(-45deg,var(--main) 0 26px,var(--light) 26px 44px,var(--pop) 44px 70px,var(--light) 70px 88px) 18;background:var(--light);color:var(--dark);transform:rotate(-1.6deg);text-align:left}
+.note{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:20px 26px 24px 42px;border-right:3px solid color-mix(in srgb,var(--dark) 30%,var(--light))}
+.s-postcard .top{font:600 25px/1.3 system-ui,sans-serif}.s-postcard .name{color:var(--main);font-size:max(36px,min(82px,calc(560px/var(--m))));font-weight:700;line-height:1.15}.s-postcard .message{margin-top:12px;font-size:36px;font-weight:700;line-height:1.3}
+.to{position:relative;width:286px;padding:22px 24px;box-sizing:border-box}.to>i{display:block;height:3px;margin:34px 0 0 150px;background:color-mix(in srgb,var(--dark) 35%,var(--light))}.alert.tall.s-postcard .name{font-size:max(34px,min(64px,calc(430px/var(--m))));line-height:1.35}
+.stamp{width:234px;height:180px;margin:0 0 0 auto;padding:9px;box-sizing:border-box;background:var(--main);-webkit-mask:conic-gradient(#000 0 0) content-box no-repeat,radial-gradient(circle,#0000 6px,#000 6.5px) -9px -9px/18px 18px;display:grid;place-items:center}
+.s-postcard .amount{display:grid;place-items:center;width:188px;height:134px;border:3px solid var(--light);background:repeating-conic-gradient(from 3deg at 50% 120%,#ffffff24 0 6deg,#0000 6deg 12deg);color:var(--light);font:800 min(62px,calc(268px/var(--n)))/1 system-ui,sans-serif}
+.to>svg{position:absolute;left:8px;top:150px;width:150px;height:150px;overflow:visible;fill:none;stroke:var(--dark);stroke-width:4;opacity:.75}.to>svg text{fill:var(--dark);stroke:none;font:700 21px system-ui,sans-serif;letter-spacing:1px}
+
+/* 14. Kite */
+.s-kite{--main:#d3202b;--pop:#ffcb2e;--dark:#1b2a6b;--light:#fff;width:640px}
+.sky{position:relative;width:600px;height:580px;margin:0 auto;transform-origin:50% 45%}.sky svg{position:absolute;inset:0;overflow:visible}
+.sky .mid{position:absolute;left:0;right:0;top:252px;transform:translateY(-50%)}
+.s-kite .top{max-width:210px;margin:0 auto;font-size:23px;font-weight:600;line-height:1.15}.s-kite .amount{font-size:min(98px,calc(440px/var(--n)));font-weight:800;line-height:1.15;color:var(--pop)}
+.s-kite .name{position:relative;width:max-content;max-width:600px;box-sizing:border-box;margin:-50px auto 0;padding:8px 58px 10px;background:var(--pop);color:var(--dark);font-size:max(30px,min(56px,calc(1200px/var(--m))));font-weight:800;line-height:1.15;clip-path:polygon(0 0,100% 0,calc(100% - 26px) 50%,100% 100%,0 100%,26px 50%)}
+.s-kite .message{margin-top:12px;font-size:40px;font-weight:700;line-height:1.3}
+
+/* 15. Arcade game */
+.s-arcade{--main:#a8431c;--pop:#ffd800;--dark:#1a1440;--light:#fff;width:840px;padding:14px;font-family:"Menlo","Consolas","Kohinoor Devanagari","Nirmala UI",monospace}
+.game{position:relative;padding:28px 34px 74px;background:radial-gradient(#fff 0 0) 14px 20%/8px 8px no-repeat,radial-gradient(#fff 0 0) calc(100% - 12px) 34%/8px 8px no-repeat,radial-gradient(#fff 0 0) 20px 62%/6px 6px no-repeat,radial-gradient(#fff 0 0) calc(100% - 20px) 70%/6px 6px no-repeat,radial-gradient(#fff 0 0) 84% 12px/6px 6px no-repeat,radial-gradient(#fff 0 0) 13% 16px/6px 6px no-repeat,var(--dark);box-shadow:-14px 0 0 var(--light),14px 0 0 var(--light),0 -14px 0 var(--light),0 14px 0 var(--light)}
+.game::after{content:"";position:absolute;left:0;right:0;bottom:0;height:48px;background:linear-gradient(var(--dark) 0 0) 0 22px/100% 4px no-repeat,linear-gradient(90deg,var(--dark) 4px,#0000 0) 10px 0/52px 22px repeat-x,linear-gradient(90deg,var(--dark) 4px,#0000 0) 36px 26px/52px 22px repeat-x,var(--main);border-top:4px solid var(--light)}
+.s-arcade .top{font-size:25px;font-weight:700}.s-arcade .name,.s-arcade .amount{display:flex;justify-content:center;align-items:center;gap:26px}.s-arcade .name{margin-top:12px;color:var(--light)}.s-arcade .amount{margin-top:16px;color:var(--pop)}
+.s-arcade canvas{image-rendering:pixelated;filter:drop-shadow(6px 6px 0 var(--main))}.s-arcade .amount svg{width:84px;height:84px}
+.s-arcade .message{margin-top:20px;font-size:31px;font-weight:700;line-height:1.32}
+
+/* 16. Cassette */
+.s-cassette{--main:#d9592b;--pop:#ffd35c;--dark:#26201d;--light:#fbf4e4;width:800px}
+.tape{position:relative;padding:28px 34px 74px;border-radius:26px;background:radial-gradient(circle at 20px 20px,var(--light) 0 7px,#0000 8px),radial-gradient(circle at calc(100% - 20px) 20px,var(--light) 0 7px,#0000 8px),radial-gradient(circle at 20px calc(100% - 20px),var(--light) 0 7px,#0000 8px),radial-gradient(circle at calc(100% - 20px) calc(100% - 20px),var(--light) 0 7px,#0000 8px),var(--dark)}
+.tape::after{content:"";position:absolute;left:130px;right:130px;bottom:0;height:52px;background:radial-gradient(circle at 18% 50%,var(--dark) 0 9px,#0000 10px),radial-gradient(circle at 82% 50%,var(--dark) 0 9px,#0000 10px),var(--main);clip-path:polygon(26px 0,calc(100% - 26px) 0,100% 100%,0 100%)}
+.label{overflow:hidden;border-radius:14px;background:linear-gradient(var(--main) 0 0) 0 100%/100% 34% no-repeat,var(--light);color:var(--dark);padding:16px 30px 20px}
+.s-cassette .top{font-size:24px;font-weight:600}.alert.tall.s-cassette .name{margin-top:8px;line-height:1.35}.s-cassette .name{width:max-content;max-width:100%;margin:0 auto 14px;padding:0 24px;box-sizing:border-box;border-bottom:4px solid var(--dark);font-family:"Bradley Hand","Segoe Print","Kohinoor Devanagari","Nirmala UI",cursive;font-size:max(34px,min(72px,calc(1000px/var(--m))));font-weight:700;line-height:1.08}
+.window{display:flex;justify-content:space-between;align-items:center;height:170px;padding:0 20px;border:6px solid var(--light);border-radius:90px;background:var(--dark)}.window svg{width:132px;height:132px;flex:none}
+.s-cassette .amount{color:var(--pop);font-size:min(112px,calc(490px/var(--n)));font-weight:800;line-height:1}
+.s-cassette .message{margin:18px 6px 6px;font-size:36px;font-weight:600;line-height:1.3;color:var(--light)}
+
+/* 17. Newspaper */
+.s-news{--main:#a3161c;--pop:#ffe27a;--dark:#1c1a17;--light:#f4efe2;width:800px;padding:18px;font-family:"Georgia","Times New Roman","Kohinoor Devanagari","Nirmala UI",serif}
+.page{padding:20px 40px 0;background:linear-gradient(90deg,#0000 49.6%,#0001 50%,#0000 50.4%),var(--light);color:var(--dark);transform:rotate(1.4deg);box-shadow:0 0 0 2px color-mix(in srgb,var(--dark) 25%,var(--light))}
+.mast{font-size:54px;font-weight:700;line-height:1.15;letter-spacing:-1px;padding-bottom:8px;border-bottom:3px solid}.mast+div{height:5px;margin:4px 0 14px;background:var(--dark)}
+.s-news .top{font-size:26px;font-style:italic}.s-news .name{font-size:max(46px,min(104px,calc(1160px/var(--m))));font-weight:900;line-height:1.02;letter-spacing:-1px}
+.s-news .amount{margin-bottom:12px;color:var(--main);font:900 min(180px,calc(1080px/var(--n)))/1 "Times New Roman",serif;letter-spacing:-3px}
+.s-news .message{display:inline;padding:2px 10px;background:linear-gradient(#0000 12%,var(--pop) 12% 92%,#0000 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone;font-size:37px;font-weight:700;font-style:italic;line-height:1.36}
+.cols{display:flex;gap:26px;margin-top:20px;height:74px}.cols i{flex:1;background:repeating-linear-gradient(color-mix(in srgb,var(--dark) 30%,var(--light)) 0 5px,#0000 5px 14px)}
+
+/* 18. Small bar */
+.s-mini{--main:#0b6b46;--pop:#ffe08a;--dark:#10261c;--light:#fff;width:600px}
+.pill{display:flex;align-items:center;gap:18px;min-height:88px;padding:8px 32px 8px 8px;box-sizing:border-box;border-radius:44px;background:var(--dark);text-align:left}.pill svg{width:72px;height:72px;flex:none}.pill div{flex:1;min-width:0}
+.s-mini .top{font-size:19px;font-weight:600;line-height:1.2}.s-mini .top:empty{display:none}.s-mini .name{font-size:max(23px,min(37px,calc(560px/var(--m))));font-weight:700;line-height:1.12}.s-mini .amount{color:var(--pop);font-size:min(50px,calc(300px/var(--n)));font-weight:800}
+.s-mini .message{width:max-content;max-width:560px;box-sizing:border-box;margin:8px 0 0 28px;padding:8px 22px 10px;border-radius:8px 24px 24px 24px;background:var(--light);color:var(--dark);font-size:27px;font-weight:600;line-height:1.28;text-align:left}
+
 /* A test must never look like money. */
 .alert.test .top{width:max-content;max-width:none;margin:0 auto 6px;padding:3px 16px;box-sizing:border-box;border:2px solid #fff;border-radius:8px;background:#a92116;color:#fff;text-shadow:none}
 .s-ticker.test .top,.s-chat.test .top,.s-comic.test .top,.s-receipt.test .top,.s-board.test .top{margin-left:0}
-.s-rangoli.test .top{font-size:22px;padding:3px 10px}
+.s-postcard.test .top,.s-mini.test .top{margin-left:0}.s-rangoli.test .top,.s-kite.test .top{font-size:22px;padding:3px 10px}.s-mini.test .top{margin-bottom:2px;font-size:19px;padding:1px 10px}
 
 /* Colours for any style. Without one, a style keeps its own. */
 .alert[data-theme=green]{--main:#0b6b46;--pop:#ffe08a;--dark:#06301f;--light:#f1fbf5}
@@ -712,6 +786,12 @@ p{margin:0;overflow-wrap:anywhere}
 .alert[data-theme=blue]{--main:#1d4fc4;--pop:#8fe6ff;--dark:#0b1a45;--light:#eef4ff}
 .alert[data-theme=purple]{--main:#6a2bc2;--pop:#5ff0e0;--dark:#1c0a3a;--light:#f5efff}
 .alert[data-theme=red]{--main:#c0161f;--pop:#ffe100;--dark:#3d060a;--light:#fff3f0}
+.alert[data-theme=peacock]{--main:#046a78;--pop:#6ff2c4;--dark:#03263a;--light:#ebfbf8}
+.alert[data-theme=chai]{--main:#7a3e1c;--pop:#ffcb85;--dark:#2d1408;--light:#fff4e4}
+.alert[data-theme=lime]{--main:#3d6410;--pop:#d8ff3e;--dark:#131d04;--light:#f8ffe6}
+.alert[data-theme=gold]{--main:#6e4c00;--pop:#ffd43b;--dark:#171102;--light:#fff8de}
+.alert[data-theme=black]{--main:#3a3d42;--pop:#fff;--dark:#0b0c0d;--light:#f3f4f5}
+.alert[data-theme=tricolour]{--main:#08602f;--pop:#ff9f3d;--dark:#0b1f5e;--light:#fff}
 
 /* Built-in animations: each style arrives in its own way. */
 @keyframes drop{from{opacity:0;transform:translateY(-50%)}60%{opacity:1;transform:translateY(5px)}}
@@ -739,6 +819,24 @@ p{margin:0;overflow-wrap:anywhere}
 .own .flower g{animation:bloom .8s calc(var(--i)*.16s) cubic-bezier(.2,.8,.3,1.2) both}.own .in-disc{animation:pop .4s .7s both}.own .s-rangoli .message{animation:pop .4s 1.1s both}.flower .spin{animation:turn 40s linear infinite}
 .own .s-words .name{animation:slam .4s both}.own .s-words .amount{animation:slam .45s .45s both}.own .s-words .message span{animation:pop .3s calc(1s + var(--i)*.09s) both}
 
+@keyframes drive{from{transform:translateX(-112%)}62%{transform:translateX(2.5%) rotate(.5deg)}80%{transform:translateX(-1%) rotate(-.3deg)}}
+@keyframes blink{50%{background:var(--pop)}}
+@keyframes ride{from{transform:translateX(118%)}70%{transform:translateX(-2%)}}@keyframes idle{50%{transform:translateY(-3px)}}@keyframes lamps{from,45%{opacity:.1}55%{opacity:1}70%{opacity:.3}}
+@keyframes post{from{opacity:0;transform:translate(60%,-70%) rotate(38deg)}70%{opacity:1;transform:translate(0) rotate(-3deg)}}@keyframes cancel{from{opacity:0;transform:scale(2.4) rotate(-40deg)}70%{opacity:1;transform:scale(.95)}}
+@keyframes rise{from{transform:translate(-30%,125%) rotate(-24deg)}55%{transform:translate(4%,-3%) rotate(9deg)}80%{transform:translate(-1%,1%) rotate(-4deg)}}@keyframes sway{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+@keyframes boot{from{clip-path:inset(49% 0)}to{clip-path:inset(-14px)}}@keyframes hop{50%{transform:translateY(-22px)}}
+@keyframes insert{from{opacity:0;transform:translateY(-70%)}55%{opacity:1;transform:translateY(12px)}72%{transform:translateY(12px)}}
+@keyframes press{from{opacity:0;transform:scale(0) rotate(-1080deg)}30%{opacity:1}}
+@keyframes open{from{clip-path:inset(0 44% round 44px)}to{clip-path:inset(0 0 round 44px)}}
+.own .s-truck{animation:drive 1.1s ease-out both}.own .bumper i{animation:blink .7s 1s 6 steps(1)}
+.own .s-auto{animation:ride 1s ease-out both,idle .16s 1s 14}.own .s-auto .amount path:not(.no){animation:lamps .6s .8s both}
+.own .post{animation:post .8s cubic-bezier(.2,.7,.3,1) both}.own .to>svg{animation:cancel .35s 1s both}
+.own .sky{animation:rise 1.4s ease-out both,sway 2.4s 1.4s ease-in-out infinite alternate}.own .s-kite .name{animation:unroll .4s 1.1s ease-out both}.own .s-kite .message{animation:pop .4s 1.4s both}
+.own .game{animation:boot .5s steps(6) both}.own .s-arcade .amount svg{animation:hop .5s .7s 6 steps(3)}.own .s-arcade .amount svg:last-child{animation-delay:.95s}
+.own .tape{animation:insert .8s ease-out both}.window svg{animation:turn 5s linear infinite}
+.own .page{animation:press .9s cubic-bezier(.2,.7,.3,1) both}
+.own .pill{animation:open .5s .1s cubic-bezier(.2,.8,.2,1) both}.own .s-mini .message{animation:pop .35s .6s both}
+
 /* Animations for any style */
 @keyframes flip{from{opacity:0;transform:perspective(1600px) rotateX(-90deg)}40%{opacity:1}65%{transform:perspective(1600px) rotateX(14deg)}}
 @keyframes swing{from{opacity:0;transform:rotate(var(--sw))}15%{opacity:1}30%{transform:rotate(calc(var(--sw)*-.85))}50%{transform:rotate(calc(var(--sw)*.55))}70%{transform:rotate(calc(var(--sw)*-.3))}}
@@ -753,6 +851,8 @@ p{margin:0;overflow-wrap:anywhere}
 .move.out{animation:leave .4s ease-in both}.move.out:has(.s-ticker){animation:wipe .45s ease-in reverse both}
 .coin{position:absolute;top:-70px;width:60px;height:60px;box-sizing:border-box;border:5px solid #c98a00;border-radius:50%;background:#ffcf33;color:#8a5a00;font:800 36px/50px system-ui,sans-serif;text-align:center;animation:fall var(--t) var(--d) ease-in both}
 @keyframes fall{75%{opacity:1}to{opacity:0;transform:translateY(var(--fall)) rotateY(900deg) rotate(40deg)}}
+/* OBS 30 and older: their browser cannot mix colours. */
+@supports not (color:color-mix(in srgb,red,red)){.s-neon{background:radial-gradient(closest-side,var(--dark) 40%,#0000)}.s-postcard .note{border-right:3px solid #a9a496}.s-postcard .to>i{background:var(--dark);opacity:.35}.s-news .page{box-shadow:0 0 0 2px #0003}.cols i{background:repeating-linear-gradient(var(--dark) 0 5px,#0000 5px 14px);opacity:.3}}
 /* 2000 by 1080. The alert is at the top left, in a box of its style's size (BOX). obs-voice.lua crops the scene to that box, so the controls show only in Interact. */
 #menu{position:absolute;left:1000px;top:0;width:1000px;height:1080px;box-sizing:border-box;padding:28px 40px;background:#f3f5f4;color:#1b2b24;font:46px/1.3 system-ui,sans-serif}
 #menu h1{flex:1;font-size:52px;line-height:1.1;margin:0}#menu .note{font-size:38px;color:#4b5a53;margin-top:18px}
@@ -802,10 +902,17 @@ async function get(path, body) {
 }
 
 // The look is kept on this computer. A change is used from the next alert on; the preview is never on the stream.
+// [looks] The website's preview is made from this part and the style rules above (site-src/make.py).
 const P = {top: '<p class="top"></p>', name: '<p class="name"></p>', amount: '<p class="amount"></p>', message: '<p class="message"></p>'};
 const petals = (n, r, len, w, fill, half) => Array.from({length: n}, (_, i) => `<path fill="var(--${fill})" transform="rotate(${(i + (half ? .5 : 0)) * 360 / n})" d="M0 ${-r}Q${w} ${-r - len / 2} 0 ${-r - len}Q${-w} ${-r - len / 2} 0 ${-r}"/>`).join("");
 const dots = (n, r, size, fill) => Array.from({length: n}, (_, i) => `<circle fill="var(--${fill})" r="${size}" cy="${-r}" transform="rotate(${(i + .5) * 360 / n})"/>`).join("");
 document.documentElement.style.setProperty("--burst", `polygon(${Array.from({length: 36}, (_, i) => { const r = i % 2 ? 36 : [50, 45, 49][i / 2 % 3], a = i * Math.PI / 18; return `${50 + r * Math.cos(a)}% ${50 + r * Math.sin(a)}%`; }).join()})`);
+const lotus = `<svg viewBox="-75 -100 150 110">${[-64, 64, -34, 34, 0].map((a, i) => `<path fill="var(--${i < 2 ? "dark" : i < 4 ? "light" : "pop"})" stroke="var(--dark)" stroke-width="3" transform="rotate(${a})" d="M0 0Q34 -46 0 -92Q-34 -46 0 0Z"/>`).join("")}</svg>`;
+const reel = `<svg viewBox="-66 -66 132 132"><circle r="64" fill="var(--light)"/><circle r="38" fill="var(--dark)"/>${Array.from({length: 6}, (_, i) => `<path fill="var(--light)" transform="rotate(${i * 60})" d="M-6 -40h12v18h-12z"/>`).join("")}</svg>`;
+const coin8 = `<svg viewBox="0 0 12 12" shape-rendering="crispEdges"><path fill="var(--light)" d="M4 0h4v1h2v1h1v2h1v4h-1v2h-1v1h-2v1h-4v-1h-2v-1h-1v-2h-1v-4h1v-2h1v-1h2z"/><path fill="var(--pop)" d="M4 1h4v1h2v2h1v4h-1v2h-2v1h-4v-1h-2v-2h-1v-4h1v-2h2z"/><path fill="var(--main)" d="M4 3h4v1h-2v1h2v1h-2v1h1v1h1v1h-2v-1h-1v-1h-1v-1h1v-1h-1z"/></svg>`;
+// The bars of a fare meter: which of the seven are lit for each digit
+const BARS = ["M14 6H46", "M54 14V44", "M54 60V90", "M14 98H46", "M6 60V90", "M6 14V44", "M14 52H46"], LIT = [63, 6, 91, 79, 102, 109, 125, 7, 127, 111];
+const meter = c => /\d/.test(c) ? `<svg viewBox="0 0 60 104">${BARS.map((d, i) => `<path class="${LIT[c] >> i & 1 ? "" : "no"}" d="${d}"/>`).join("")}</svg>` : c === "." ? '<svg viewBox="0 0 12 104"><path d="M6 98v.1"/></svg>' : `<span>${c}</span>`;
 const STYLE = {
   classic: P.top + P.name + P.amount + P.message,
   ticker: `<div class="lead"><div class="who">${P.top + P.name}</div>${P.amount}</div><div class="run">${P.message}</div>`,
@@ -816,25 +923,47 @@ const STYLE = {
   receipt: `<div class="slot"></div><div class="feed"><div class="paper">${P.top + P.name}<div class="total"><span>Total</span>${P.amount}</div>${P.message}</div></div>`,
   board: `${P.top}<p class="name tiles"></p><p class="amount tiles"></p>${P.message}`,
   rangoli: `<div class="flower"><svg viewBox="-310 -310 620 620"><g style="--i:3"><g class="spin">${dots(16, 292, 9, "light")}</g></g><g style="--i:2">${petals(16, 180, 122, 66, "main")}</g><g style="--i:1">${petals(16, 180, 84, 44, "pop", true)}</g><g style="--i:0"><circle r="196" fill="var(--dark)" stroke="var(--light)" stroke-width="8"/>${dots(32, 180, 4, "pop")}</g></svg><div class="in-disc">${P.top + P.name + P.amount}</div></div><p class="message line"></p>`,
-  words: P.top + P.name + P.amount + P.message};
+  words: P.top + P.name + P.amount + P.message,
+  truck: `<div class="tail">${lotus + lotus + P.top + P.name}<div class="horn"><span>HORN</span>${P.amount}<span>PLEASE</span></div>${P.message}</div><div class="bumper"><i></i><i></i></div>`,
+  auto: `<div class="canopy">${P.top + P.name}</div><div class="screen">${P.amount}</div><div class="nose">${P.message}</div><div class="wheel"></div>`,
+  postcard: `<div class="post"><div class="note">${P.top + P.name + P.message}</div><div class="to"><div class="stamp">${P.amount}</div><svg viewBox="-95 -95 190 190"><circle r="92"/><circle r="58"/><path id="ring" stroke="none" d="M0 68A68 68 0 1 1 .1 68"/><text text-anchor="middle"><textPath href="#ring" startOffset="50%"></textPath></text><path d="M-40 -14q13 -12 26 0t26 0t26 0M-40 4q13 -12 26 0t26 0t26 0M-40 22q13 -12 26 0t26 0t26 0"/></svg><i></i><i></i><i></i></div></div>`,
+  kite: `<div class="sky"><svg viewBox="0 0 600 580"><path fill="var(--main)" d="M300 6L588 262H300z"/><path fill="var(--pop)" d="M300 6L12 262H300z"/><path fill="var(--main)" d="M12 262L300 518V262z"/><path fill="var(--pop)" d="M588 262L300 518V262z"/><path fill="var(--main)" stroke="var(--light)" stroke-width="6" stroke-linejoin="round" d="M300 480L250 574H350z"/><path fill="none" stroke="var(--light)" stroke-width="7" stroke-linejoin="round" d="M300 6L588 262L300 518L12 262zM12 262Q300 34 588 262M300 6V518"/><path fill="var(--dark)" stroke="var(--light)" stroke-width="7" stroke-linejoin="round" d="M300 74L512 262L300 450L88 262z"/></svg><div class="mid">${P.top + P.amount}</div></div>${P.name}<p class="message line"></p>`,
+  arcade: `<div class="game">${P.top + P.name + P.amount + P.message}</div>`,
+  cassette: `<div class="tape"><div class="label">${P.top + P.name}<div class="window">${reel + P.amount + reel}</div></div>${P.message}</div>`,
+  news: `<div class="page"><div class="mast">Daily Payments</div><div></div>${P.top + P.name + P.amount + P.message}<div class="cols"><i></i><i></i><i></i></div></div>`,
+  mini: `<div class="pill"><svg viewBox="0 0 72 72"><circle cx="36" cy="36" r="36" fill="var(--pop)"/><path d="M20 37l11 11l21 -23" fill="none" stroke="var(--dark)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg><div>${P.top + P.name}</div>${P.amount}</div>${P.message}`};
 const LOOKS = {
-  design: {classic: "Classic card", ticker: "News banner", coin: "Gold coin", chat: "Chat", comic: "Comic", neon: "Neon sign", receipt: "Receipt", board: "Railway board", rangoli: "Rangoli", words: "Big words"},
-  theme: {original: "Original", green: "Green", marigold: "Marigold", pink: "Pink", blue: "Blue", purple: "Purple", red: "Red"},
+  design: {classic: "Classic card", ticker: "News banner", coin: "Gold coin", chat: "Chat", comic: "Comic", neon: "Neon sign", receipt: "Receipt", board: "Railway board", rangoli: "Rangoli", words: "Big words",
+    truck: "Painted truck", auto: "Auto rickshaw", postcard: "Postcard", kite: "Kite", arcade: "Arcade game", cassette: "Cassette", news: "Newspaper", mini: "Small bar"},
+  theme: {original: "Original", green: "Green", marigold: "Marigold", pink: "Pink", blue: "Blue", purple: "Purple", red: "Red", peacock: "Peacock", chai: "Chai", lime: "Lime", gold: "Gold", black: "Black", tricolour: "Tricolour"},
   animation: {own: "Built-in", drop: "Drop", pop: "Pop", flip: "Flip", swing: "Swing", spin: "Spin", coins: "Coin rain"}};
 // The size of each style on the stream. A longer message is made smaller, so the box never changes for a style.
-const BOX = {classic: [680, 366], ticker: [1000, 234], coin: [640, 610], chat: [740, 380], comic: [840, 590], neon: [800, 584], receipt: [680, 545], board: [860, 460], rangoli: [660, 720], words: [880, 560]};
+const BOX = {classic: [680, 366], ticker: [1000, 234], coin: [640, 610], chat: [740, 380], comic: [840, 590], neon: [800, 584], receipt: [680, 545], board: [860, 460], rangoli: [660, 720], words: [880, 560],
+  truck: [880, 536], auto: [700, 512], postcard: [880, 472], kite: [660, 692], arcade: [860, 524], cassette: [820, 532], news: [820, 640], mini: [620, 200]};
 let look = {theme: "original", design: "classic", animation: "own"}, changed = 0, saved = 0, busy = false, unsaved = false;
 for (const s of document.querySelectorAll(".stage")) s.append($("template").content.cloneNode(true));
 const letters = t => [...new Intl.Segmenter("hi", {granularity: "grapheme"}).segment(t)].map(x => x.segment);
 function split(p, parts, tag) { p.replaceChildren(...parts.flatMap((t, i) => { const b = document.createElement(tag); b.textContent = t; b.style.setProperty("--i", i); return tag === "span" ? [b, " "] : [b]; })); }
+function squares(p, text, size, scale, room) { // draws the text very small and shows it enlarged, so any language looks like an old game
+  const c = document.createElement("canvas"), g = c.getContext("2d", {willReadFrequently: true}), font = `bold ${size}px Verdana,"Kohinoor Devanagari","Nirmala UI",sans-serif`;
+  g.font = font; const m = g.measureText(text), up = Math.ceil(m.actualBoundingBoxAscent) + 1;
+  c.width = Math.ceil(m.width) + 2; c.height = up + Math.ceil(m.actualBoundingBoxDescent) + 1;
+  g.font = font; g.fillStyle = getComputedStyle(p).color; g.fillText(text, 1, up);
+  const d = g.getImageData(0, 0, c.width, c.height); for (let i = 3; i < d.data.length; i += 4) d.data[i] = d.data[i] > 105 ? 255 : 0; g.putImageData(d, 0, 0);
+  const by = Math.max(1, Math.min(scale, Math.floor(room / c.width * 2) / 2)); c.style.width = c.width * by + "px"; c.style.height = c.height * by + "px";
+  p.replaceChildren(c); p.setAttribute("aria-label", text);
+}
 function enter(stage, e) {
   const move = stage.querySelector(".move"), a = stage.querySelector(".alert"), q = c => a.querySelector(c);
   const name = e.name || "Customer", amount = "₹" + e.amount.replace(/\.00$/, "");
   a.className = `alert s-${look.design}${e.test ? " test" : ""}${/[\u0900-\u0dff]/.test(name) ? " tall" : ""}`; a.dataset.theme = look.theme; a.innerHTML = STYLE[look.design]; // names and messages only go in as text
   a.style.cssText = `--n:${amount.length};--m:${letters(name).length}`;
-  q(".top").textContent = e.test ? "TEST. No money received" : {chat: "Payment received", neon: "Payment from"}[look.design] || "Payment received from";
+  q(".top").textContent = e.test ? "TEST. No money received" : {chat: "Payment received", neon: "Payment from", mini: ""}[look.design] ?? "Payment received from";
   q(".name").textContent = name; q(".amount").textContent = amount; q(".message").textContent = e.message;
   if (look.design === "coin") q("textPath").textContent = e.test ? "Test, not real money" : "Payment received";
+  if (look.design === "postcard") q("textPath").textContent = e.test ? "TEST, NOT REAL MONEY" : "PAYMENT RECEIVED";
+  if (look.design === "auto") { q(".amount").innerHTML = [...amount].map(meter).join(""); q(".amount").setAttribute("aria-label", amount); }
+  if (look.design === "arcade") { a.classList.contains("tall") ? squares(q(".name"), name, 24, 3.5, 740) : squares(q(".name"), name, 13, 7, 740); squares(q(".amount"), amount, 13, 13, 500); q(".amount").insertAdjacentHTML("afterbegin", coin8); q(".amount").insertAdjacentHTML("beforeend", coin8); }
   if (look.design === "chat") q(".face").textContent = letters(name)[0];
   if (look.design === "board") { split(q(".name"), letters(name).map(c => c === " " ? "\u00a0" : c), "b"); split(q(".amount"), letters(amount), "b"); }
   if (look.design === "words" && e.message) split(q(".message"), e.message.split(/\s+/), "span");
@@ -848,6 +977,7 @@ function enter(stage, e) {
   }
 }
 function leave(stage) { const m = stage.querySelector(".move"); m.classList.replace("in", "out"); return wait(480).then(() => m.classList.remove("out")); }
+// [/looks]
 function preview() {
   const p = $("#preview"), fit = p.querySelector(".fit"); fit.style.transform = "";
   enter(p, {name: "Rahul", amount: "500", message: "Chai bahut badhiya thi! 😂"});
@@ -895,7 +1025,7 @@ $("#test").onclick = () => get("voice", {}).catch(() => { $("#head").textContent
 $("#forget").onclick = () => get("/local/forget", {}).then(draw, draw);
 
 // Asks the website for the newest version number, when OBS starts and once a day. Nothing is sent.
-const VERSION = "6.2", SITE = "https://hmshukmr.github.io/upi-alerts/";
+const VERSION = "6.3", SITE = "https://hmshukmr.github.io/upi-alerts/";
 function strip(text, label, act, fresh = false) {
   $("#update span").textContent = text; $("#update").classList.toggle("new", fresh);
   const b = $("#update button"); b.hidden = !label; b.textContent = label; b.onclick = act;

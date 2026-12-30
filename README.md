@@ -10,7 +10,9 @@ Someone pays you by UPI. Your phone confirms it from the bank's SMS, and OBS sho
 
 You need both files. Your phone, your computer and the people who pay must be on the same Wi-Fi.
 
-<img src="img/comic.webp" width="270" alt="Alert in the Comic style"> <img src="img/classic.webp" width="270" alt="Alert in the Classic card style"> <img src="img/rangoli.webp" width="170" alt="Alert in the Rangoli style">
+<img src="img/truck.webp" width="270" alt="Alert in the Painted truck style"> <img src="img/comic.webp" width="250" alt="Alert in the Comic style"> <img src="img/auto.webp" width="220" alt="Alert in the Auto rickshaw style"> <img src="img/kite.webp" width="160" alt="Alert in the Kite style">
+
+18 styles and 13 colours. [Try them on the website](https://hmshukmr.github.io/upi-alerts/).
 
 ## On your computer
 
