@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UPI alerts for OBS</title>
+<meta name="description" content="Show and speak UPI payments in OBS. Free overlay for Mac and Windows, and an Android app that confirms each payment from your bank's SMS.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b5e3e'/%3E%3Ctext x='16' y='24' font-size='22' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%23ffd86b'%3E%E2%82%B9%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Mukta:wght@400;600;700&display=swap">
+<style>
+:root{--green:#0b5e3e;--deep:#07402a;--gold:#ffd86b;--ink:#14261d;--soft:#4c6156;--mist:#e9f2ec;--line:#c9d9cf}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:400 1.125rem/1.55 Mukta,"Nirmala UI",system-ui,sans-serif}
+h1,h2,h3{font-family:"Baloo 2","Nirmala UI",system-ui,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0}a{color:inherit}img{display:block;max-width:100%;height:auto}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+:focus-visible{outline:3px solid #1d6fe0;outline-offset:3px;border-radius:6px}
+
+.hero{background:var(--green);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:56px;align-items:center;padding-top:64px;padding-bottom:64px}
+h1{font-size:clamp(2.5rem,5vw,3.9rem);font-weight:800}
+.lead{margin-top:18px;max-width:34em;font-size:1.25rem;color:#e3f1e9}
+.get{display:grid;gap:14px;margin-top:30px;max-width:440px}
+.get a{display:block;padding:14px 22px 15px;border-radius:14px;background:var(--gold);color:var(--ink);text-decoration:none;transition:transform .12s}
+.get a+a{background:#fff}
+.get a:active{transform:scale(.985)}
+.get b{display:block;font:700 1.35rem/1.25 "Baloo 2",system-ui,sans-serif}
+.get span{font-size:1rem;color:#3b4d43}
+.need{margin-top:20px;max-width:36em;color:#cfe5d8}
+.hero :focus-visible{outline-color:#fff}
+
+.stage{position:relative;aspect-ratio:16/10;border-radius:14px;background:var(--deep);display:grid;place-items:center;overflow:hidden}
+.stage img{max-width:74%;max-height:78%}
+.stage img.in{animation:land .5s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes land{from{opacity:0;transform:translateY(-26px) scale(.86)}}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.pick button{padding:7px 14px;border:1.5px solid #7fb598;border-radius:99px;background:none;color:#fff;font:600 1rem/1.3 Mukta,system-ui,sans-serif;cursor:pointer}
+.pick button:hover{border-color:#fff}
+.pick button[aria-pressed=true]{background:#fff;border-color:#fff;color:var(--ink)}
+
+.how{padding:84px 0 20px}
+.how>.wrap>h2{font-size:clamp(2.1rem,4vw,3rem);font-weight:800}
+.how>.wrap>p{margin-top:10px;max-width:38em;color:var(--soft)}
+.part{margin-top:64px}
+.part h3{font-size:1.75rem;font-weight:700;color:var(--green);padding-bottom:12px;border-bottom:3px solid var(--green)}
+ol{list-style:none;margin:0;padding:0}
+.n{display:block;font:800 2.6rem/1 "Baloo 2",system-ui,sans-serif;color:var(--green)}
+.step h4{margin:4px 0 6px;font:700 1.35rem/1.25 "Baloo 2",system-ui,sans-serif}
+.step p+p{margin-top:10px}.step .hint{color:var(--soft);font-size:1.05rem}
+.wide .step{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:48px;align-items:start;padding:36px 0}
+.wide .step+.step{border-top:1px solid var(--line)}
+.wide .step.plain{grid-template-columns:minmax(0,40em)}
+.wide .step.phone{grid-template-columns:minmax(0,5fr) minmax(0,8fr)}
+.shot{border-radius:10px;border:1px solid #9fb3a7;justify-self:start}
+.handset{width:270px;border:9px solid #1d2b24;border-radius:30px;background:#fff;overflow:hidden}
+.handset img{width:100%}
+.phones ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;padding-top:32px}
+.phones .step{display:flex;flex-direction:column}
+.phones .handset{width:100%;max-width:250px;margin-top:22px}
+.phones .text{flex:1}
+.pair{display:flex;gap:26px;flex-wrap:wrap;align-items:flex-start}
+
+.notes{margin-top:72px;padding:72px 0 80px;background:var(--mist)}
+.notes h2{font-size:2.1rem;font-weight:800}
+dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 56px;margin:32px 0 0}
+dt{font:700 1.3rem/1.25 "Baloo 2",system-ui,sans-serif}dd{margin:6px 0 0;max-width:34em}
+footer{padding:28px 0 44px;background:var(--mist);color:var(--soft);font-size:1rem}
+footer .wrap>*{border-top:1px solid var(--line);padding-top:24px;max-width:none}
+code{font:600 .8rem/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+
+@media (max-width:960px){
+  .hero .wrap{grid-template-columns:minmax(0,1fr);gap:40px;padding-top:44px;padding-bottom:48px}
+  .phones ol{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wide .step,.wide .step.phone{grid-template-columns:minmax(0,1fr);gap:20px}
+}
+@media (max-width:560px){
+  .wrap{padding:0 20px}.how{padding-top:60px}.part{margin-top:48px}
+  .phones ol,dl{grid-template-columns:minmax(0,1fr)}
+  .phones .step+.step{border-top:1px solid var(--line);padding-top:28px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <div>
+    <h1>UPI payments, shown and read out loud in OBS</h1>
+    <p class="lead">Someone pays you by UPI. Your phone confirms it from the bank's SMS, and OBS shows their name, the amount and their message, and speaks it.</p>
+    <div class="get">
+      <a href="UPI-Alerts-for-OBS.lua" download="UPI Alerts for OBS.lua"><b>Download the overlay</b><span>For OBS on a Mac, or Windows 10 or 11 (74 KB)</span></a>
+      <a href="UPI-Pay.apk" download="UPI Pay.apk"><b>Download the phone app</b><span>For Android 8 or newer (283 KB)</span></a>
+    </div>
+    <p class="need">You need both files. Your phone, your computer and the people who pay must be on the same Wi-Fi. <a href="#setup">See how to set it up</a></p>
+  </div>
+  <div>
+    <div class="stage"><img id="alert" src="img/classic.webp" width="990" height="519" alt="Alert in the Classic card style: Payment received from Rahul, ₹500, with a message"></div>
+    <div class="pick" id="pick" role="group" aria-label="Alert styles"></div>
+  </div>
+</div></header>
+
+<main>
+<section class="how" id="setup"><div class="wrap">
+  <h2>Set it up</h2>
+  <p>Start on the computer, then do the phone. The yellow boxes in the pictures show where to click. The pictures are from Windows. On a Mac, OBS looks almost the same.</p>
+
+  <div class="part wide"><h3>On your computer</h3>
+  <ol>
+    <li class="step plain"><div><span class="n">1</span><h4>Download the overlay</h4><p>Save <a href="UPI-Alerts-for-OBS.lua" download="UPI Alerts for OBS.lua">UPI Alerts for OBS.lua</a> somewhere it can stay, such as your Documents folder. OBS reads it from there every time it starts.</p></div></li>
+    <li class="step"><div><span class="n">2</span><h4>Open the Scripts window</h4><p>In OBS, click Tools in the menu at the top, then Scripts.</p></div><img class="shot" src="img/pc-tools.webp" width="640" height="400" loading="lazy" alt="OBS with the Tools menu open and Scripts marked"></li>
+    <li class="step"><div><span class="n">3</span><h4>Add the file</h4><p>Click the + button and choose UPI Alerts for OBS.lua.</p></div><img class="shot" src="img/pc-plus.webp" width="775" height="522" loading="lazy" alt="The Scripts window with the plus button marked"></li>
+    <li class="step"><div><span class="n">4</span><h4>Wait for the QR code</h4><p>The overlay sets itself up and adds the alert to your scene. This takes about a minute. Then a window with a QR code opens. Leave it open.</p><p class="hint">If your computer asks about finding devices on your network, allow it. That is how it finds your phone.</p></div><img class="shot" src="img/pc-qr.webp" width="663" height="515" loading="lazy" alt="The Connect your phone window, with the QR code marked. The code in this picture is scrambled."></li>
+  </ol></div>
+
+  <div class="part phones"><h3>On your phone</h3>
+  <ol>
+    <li class="step"><div class="text"><span class="n">5</span><h4>Install and open the app</h4><p>Open this page on your phone and download <a href="UPI-Pay.apk" download="UPI Pay.apk">UPI Pay.apk</a>. Open it to install, then allow SMS and notifications.</p><p class="hint">Blocked by your phone? <a href="#blocked">Read why</a></p></div><div class="handset"><img src="img/phone-sms.webp" width="540" height="860" loading="lazy" alt="Android asks whether UPI Pay may view SMS messages"></div></li>
+    <li class="step"><div class="text"><span class="n">6</span><h4>Type your UPI ID</h4><p>Add your name too, then tap Save. Check the ID letter by letter, because money sent to a wrong ID can't be called back.</p></div><div class="handset"><img src="img/phone-upi.webp" width="540" height="860" loading="lazy" alt="The first screen of the app, with a UPI ID and name filled in"></div></li>
+    <li class="step"><div class="text"><span class="n">7</span><h4>Tap your bank</h4><p>Only SMS from the bank you pick can confirm a payment.</p><p class="hint">Is the list empty? Send yourself a small UPI payment, then open the app again.</p></div><div class="handset"><img src="img/phone-bank.webp" width="540" height="860" loading="lazy" alt="The app asks which bank is yours. Here no bank message was found yet."></div></li>
+    <li class="step"><div class="text"><span class="n">8</span><h4>Scan the code in OBS</h4><p>Tap Scan OBS code, allow the camera, and point it at the QR code on your computer.</p></div><div class="handset"><img src="img/phone-scan.webp" width="540" height="860" loading="lazy" alt="The app with the Scan OBS code button marked"></div></li>
+  </ol></div>
+
+  <div class="part wide"><h3>Run them together</h3>
+  <ol>
+    <li class="step"><div><span class="n">9</span><h4>Send a test alert</h4><p>The phone now says "OBS is connected". In the OBS window, press Test alert. The alert appears in your scene and you hear it.</p><p>Pick a style, colour, animation and voice in the same window. You can move and resize the alert in your scene like any other source.</p><p class="hint">To open that window later: Tools, Scripts, then "Connect phone, choose style and voice".</p></div><img class="shot" src="img/pc-alert.webp" width="1016" height="684" loading="lazy" alt="OBS showing a test alert for ₹500 from Rahul in the scene"></li>
+    <li class="step phone"><div><span class="n">10</span><h4>Take a payment</h4><p>The phone app shows an address for customers at the bottom. People on the same Wi-Fi open it, enter an amount, name and message, and pay with any UPI app. Then they type the 12-digit UPI reference ID.</p><p>When your bank's SMS arrives with the same ID and amount, the payment is confirmed and the alert plays.</p><p class="hint">Pay yourself ₹1 first, to check that your bank's SMS works with it.</p></div><div class="pair"><div class="handset"><img src="img/pay-1.webp" width="540" height="969" loading="lazy" alt="The payment page with amount, name and message filled in"></div><div class="handset"><img src="img/pay-3.webp" width="540" height="969" loading="lazy" alt="The payment page with a QR code to pay, and the 12-digit reference ID typed in below it. The code in this picture is scrambled."></div></div></li>
+  </ol></div>
+</div></section>
+
+<section class="notes"><div class="wrap">
+  <h2>Good to know</h2>
+  <dl>
+    <div id="blocked"><dt>"App blocked to protect your device"</dt><dd>Google Play Protect blocks apps that can read SMS when they are installed from a website, and it does this on many phones in India. UPI Pay needs SMS to find your bank's payment messages. If your phone blocks it, the app can't be installed from here on that phone.</dd></div>
+    <div><dt>Where your messages go</dt><dd>The app reads your SMS on the phone and doesn't send them anywhere. The phone and computer talk directly over your Wi-Fi. There is no account.</dd></div>
+    <div><dt>The voice</dt><dd>Macs with an Apple chip download a natural Hindi and English voice by themselves (1.8 GB). Windows and older Macs use the voice that comes with the computer. For Hindi on Windows, add a Hindi voice in Settings, under Time &amp; language, Speech.</dd></div>
+    <div><dt>If the window doesn't open</dt><dd>In OBS, open Tools, Scripts, and click Script Log. It says what went wrong. The round arrow in the same window starts the overlay again.</dd></div>
+  </dl>
+</div></section>
+</main>
+<footer><div class="wrap"><p>Not made by or connected to NPCI, any bank, Google or the OBS Project. To check a download, compare its SHA-256:<br>UPI Alerts for OBS.lua <code>9c394d7651574c246e021bcaae073488198eabb51c79aa6d360b665924913f49</code><br>UPI Pay.apk <code>3da08d5b308347b7f3131c808acf927d538d0a69ecf31f83494ea985d3cd684e</code></p></div></footer>
+<script>
+const styles = {classic: ["Classic card", "Rahul, ₹500"], ticker: ["News banner", "Ananya, ₹250"], coin: ["Gold coin", "Kabir, ₹1000"], chat: ["Chat", "Meera, ₹100"], comic: ["Comic", "Arjun, ₹750"], neon: ["Neon sign", "Zoya, ₹300"], receipt: ["Receipt", "Vikram, ₹2000"], board: ["Railway board", "Isha, ₹150"], rangoli: ["Rangoli", "प्रिया, ₹501"], words: ["Big words", "Dev, ₹400"]};
+const alertBox = document.querySelector(".stage"), pick = document.querySelector("#pick");
+for (const [id, [label, who]] of Object.entries(styles)) {
+  const b = document.createElement("button"); b.type = "button"; b.textContent = label; b.setAttribute("aria-pressed", id === "classic");
+  b.onclick = async () => {
+    const img = new Image(); img.src = `img/${id}.webp`; img.alt = `Alert in the ${label} style: payment from ${who}`; img.className = "in";
+    for (const o of pick.children) o.setAttribute("aria-pressed", o === b);
+    await img.decode().catch(() => {}); if (b.getAttribute("aria-pressed") === "true") alertBox.replaceChildren(img);
+  };
+  pick.append(b);
+}
+</script>
+</body>
+</html>
