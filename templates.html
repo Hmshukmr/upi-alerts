@@ -1204,9 +1204,9 @@ async function parade(i) {
   for (;; i++) { while (id === march && (document.hidden || $("dialog").open || !shows.some(there))) await wait(250); if (id !== march) return; const c = shows[i % shows.length]; if (there(c)) { await play(c, id); if (id !== march) return; } }
 }
 const near = new IntersectionObserver(all => {
-  for (const x of all) shows.find(c => c.a === x.target).near = x.isIntersecting; const first = shows.find(c => c.near);
-  for (const c of shows) if (c.near && !c.s && (calm || march || c !== first)) still(c); if (!calm && !march && first) parade(shows.indexOf(first));
-}, {threshold: .35});
+  for (const x of all) shows.find(c => c.a === x.target).near = x.intersectionRatio >= .35; const first = shows.find(c => c.near), seen = c => all.some(x => x.target === c.a && x.isIntersecting);
+  for (const c of shows) if (seen(c) && !c.s && (calm || march || c !== first)) still(c); if (!calm && !march && first) parade(shows.indexOf(first));
+}, {threshold: [0, .35]});
 shows.forEach((c, i) => { near.observe(c.a); let soon; const go = () => { clearTimeout(soon); soon = setTimeout(() => { if (!calm && playing !== c && !$("dialog").open) parade(i); }, 160); }; c.a.addEventListener("pointerenter", x => x.pointerType === "mouse" && go()); c.a.addEventListener("pointerleave", () => clearTimeout(soon)); c.a.addEventListener("focus", () => c.a.matches(":focus-visible") && go()); });
 
 // Search
@@ -1253,7 +1253,7 @@ addEventListener("hashchange", sync); sync();
 </script>
 <script>
 // A browser can keep an old copy of this website. If there is a newer one, get it.
-fetch("version.json", {cache: "no-store"}).then(r => r.json()).then(async v => { if (!v.site || v.site === "05e57f07" || sessionStorage.fresh === v.site) return; sessionStorage.fresh = v.site; await fetch(location.pathname + location.search, {cache: "reload"}); location.reload(); }).catch(() => {});
+fetch("version.json", {cache: "no-store"}).then(r => r.json()).then(async v => { if (!v.site || v.site === "e38db247" || sessionStorage.fresh === v.site) return; sessionStorage.fresh = v.site; await fetch(location.pathname + location.search, {cache: "reload"}); location.reload(); }).catch(() => {});
 </script>
 </body>
 </html>
