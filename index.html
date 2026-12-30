@@ -8,104 +8,139 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b5e3e'/%3E%3Ctext x='16' y='24' font-size='22' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%23ffd86b'%3E%E2%82%B9%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Mukta:wght@400;600;700&display=swap">
+<meta name="theme-color" content="#ffffff">
+<script>
+// Light or dark, and the site's colour, for both pages. Light and White and blue unless the visitor chose otherwise here before. Set before anything is drawn.
+{
+  const root = document.documentElement, SITES = ["blue", "rose", "sand", "mono", "silver"]; let look, site;
+  const show = () => { root.dataset.look = look; root.dataset.site = site; for (const b of document.querySelectorAll("[data-pick]")) b.setAttribute("aria-pressed", b.dataset.pick === site); };
+  const read = () => { try { look = localStorage.upiLook; site = localStorage.upiSite; } catch {} if (look !== "dark") look = "light"; if (!SITES.includes(site)) site = "blue"; show(); };
+  read(); addEventListener("pageshow", read); addEventListener("storage", read); // also after Back, and in other open tabs
+  const bar = () => { document.querySelector("[name=theme-color]").content = getComputedStyle(root).backgroundColor; }; // the phone's address bar takes the page's colour
+  new MutationObserver(bar).observe(root, {attributes: true, attributeFilter: ["data-look", "data-site"]}); addEventListener("DOMContentLoaded", () => { show(); bar(); });
+  document.addEventListener("click", e => {
+    const pick = e.target.closest("[data-pick]"); if (pick) site = pick.dataset.pick; else if (e.target.closest(".mode")) look = look === "dark" ? "light" : "dark"; else return;
+    try { localStorage.upiLook = look; localStorage.upiSite = site; } catch {}
+    if (!document.startViewTransition || matchMedia("(prefers-reduced-motion:reduce)").matches) show(); else document.startViewTransition(show).ready.catch(() => {});
+  });
+}
+</script>
 <style>
-:root{--green:#0b5e3e;--deep:#07402a;--gold:#ffd86b;--ink:#14261d;--soft:#4c6156;--mist:#e9f2ec;--line:#c9d9cf}
+/* The site's own colours. The overlay previews never use these names, so they keep their own colours. */
+:root{color-scheme:only light;--site:#1746d1;--site2:#8fdcff;--on-site2:#14261d;--card:#fff;--accent:var(--site);--strong:var(--site);--on-strong:#fff;--focus:#1d6fe0;
+  --page:#ffffff;--band:#ffffff;--tile:#e8eefc;--line:#c3cfee;--ink:#0f1a3a;--soft:#4a5577}
+:root[data-site=rose]{--site:#b3134f;--site2:#ffd84d;--page:#fff8fa;--band:#ffdce7;--tile:#ffc3d5;--line:#efa3bb;--ink:#3a0a1e;--soft:#6e3a4e} /* Rose */
+:root[data-site=sand]{--site:#7a1a2c;--site2:#f2b84b;--page:#fffcf6;--band:#f3e6cf;--tile:#e8d4b0;--line:#ceb58a;--ink:#2e1015;--soft:#624a42} /* Sand and maroon */
+:root[data-site=mono]{--site:#111111;--site2:#ffffff;--page:#ffffff;--band:#ffffff;--tile:#ececec;--line:#c4c4c4;--ink:#111111;--soft:#555555} /* Black and white */
+:root[data-site=silver]{--site:#b8400b;--site2:#ffa45c;--page:#ffffff;--band:#e6eaef;--tile:#d2d9e1;--line:#b0bbc7;--ink:#1a222c;--soft:#4a5663} /* Silver and orange */
+:root:root[data-look=dark]{color-scheme:dark;
+  --page:color-mix(in srgb,var(--site) 3%,#151716);--band:color-mix(in srgb,var(--site) 5%,#1d201f);--tile:color-mix(in srgb,var(--site) 9%,#343a38);--card:color-mix(in srgb,var(--site) 5%,#272b2a);--line:color-mix(in srgb,var(--site) 14%,#555d5a);
+  --ink:#f0f5f2;--soft:#b4c1ba;--accent:var(--site2);--strong:var(--site2);--on-strong:var(--on-site2);--focus:#8fbcff}
+html{background:var(--band)}
+.mode{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px 0 13px;border:1.5px solid var(--line);border-radius:99px;background:var(--card);color:var(--ink);font:600 1rem/1 Mukta,"Nirmala UI",system-ui,sans-serif;white-space:nowrap;cursor:pointer}
+.mode:hover{border-color:var(--ink)}.mode:active{transform:scale(.98)}
+.mode span{display:inline-flex;align-items:center;gap:8px}.mode svg{width:20px;height:20px;flex:none}
+:root[data-look=light] .mode .on,:root[data-look=dark] .mode .off,:root:not([data-look]) .mode{display:none}
+</style>
+<style>
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-.hero,.stage,.notes,footer,.get a{transition:background-color .35s}
-body{margin:0;background:#fff;color:var(--ink);font:400 1.125rem/1.55 Mukta,"Nirmala UI",system-ui,sans-serif}
+.mode i{font-style:normal}
+body{margin:0;background:var(--page);color:var(--ink);font:400 1.125rem/1.55 Mukta,"Nirmala UI",system-ui,sans-serif}
 h1,h2,h3{font-family:"Baloo 2","Nirmala UI",system-ui,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
 p{margin:0}a{color:inherit}img{display:block;max-width:100%;height:auto}
 .wrap{max-width:1160px;margin:0 auto;padding:0 28px}
-:focus-visible{outline:3px solid #1d6fe0;outline-offset:3px;border-radius:6px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
 
-.hero{background:var(--green);color:#fff}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:56px;align-items:center;padding-top:64px;padding-bottom:64px}
+.hero{position:relative;background:var(--band)}
+.corner{position:absolute;top:20px;right:24px;display:flex;align-items:center;gap:16px}
+.sites{display:flex;align-items:center}.sites span{margin-right:8px;font-weight:600}
+.sites button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer}
+.sites button::before{content:"";width:31px;height:31px;border-radius:50%;background:linear-gradient(135deg,var(--a) 50%,var(--b) 50%);box-shadow:0 0 0 1.5px color-mix(in srgb,var(--ink) 40%,var(--band))}
+.sites button:hover::before{box-shadow:0 0 0 2px var(--ink)}.sites button[aria-pressed=true]::before{box-shadow:0 0 0 3px var(--band),0 0 0 5.5px var(--ink)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:56px;align-items:center;padding-top:92px;padding-bottom:68px}
 h1{font-size:clamp(2.5rem,5vw,3.9rem);font-weight:800}
-.lead{margin-top:18px;max-width:34em;font-size:1.25rem;color:color-mix(in srgb,var(--green) 6%,#fff)}
+.lead{margin-top:18px;max-width:34em;font-size:1.25rem;color:var(--soft)}
 .get{display:grid;gap:14px;margin-top:30px;max-width:440px}
-.get a{display:block;padding:14px 22px 15px;border-radius:14px;background:var(--gold);color:var(--ink);text-decoration:none}
-.get a+a{background:#fff}
+.get a{display:block;padding:14px 22px 15px;border-radius:14px;background:var(--strong);color:var(--on-strong);text-decoration:none}
+.get a+a{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}.get a+a:hover{box-shadow:inset 0 0 0 2px var(--ink)}
 .get a:active{transform:scale(.985)}
 .get b{display:block;font:700 1.35rem/1.25 "Baloo 2",system-ui,sans-serif}
-.get span{font-size:1rem;color:#2c3c33}
-.need{margin-top:20px;max-width:36em;color:color-mix(in srgb,var(--green) 9%,#fff)}
-.hero :focus-visible{outline-color:#fff}
+.get span{font-size:1rem}
+.need{margin-top:20px;max-width:36em;color:var(--soft)}
 
-.stage{position:relative;aspect-ratio:16/10;border-radius:14px;background:color-mix(in srgb,var(--green) 45%,var(--deep));display:grid;grid-template:100%/100%;place-items:center;overflow:hidden}
+.stage{position:relative;aspect-ratio:16/10;border-radius:14px;background:var(--tile);display:grid;grid-template:100%/100%;place-items:center;overflow:hidden}
 .stage img{width:auto;max-width:74%;max-height:80%}
-.stage iframe,.stage button{position:absolute;inset:0;width:100%;height:100%;border:0;background:none}.stage button{padding:0;cursor:pointer}.stage button:focus-visible{outline-offset:-6px;border-radius:14px}
-.ask{margin:18px 0 9px;font-weight:600}.ask span{font-weight:400}
+.stage iframe{color-scheme:only light}.stage iframe,.stage button{position:absolute;inset:0;width:100%;height:100%;border:0;background:none}.stage button{padding:0;cursor:pointer}.stage button:focus-visible{outline-offset:-6px;border-radius:14px}
+.ask{margin:18px 0 9px;font-weight:600}
 .pick{display:flex;flex-wrap:wrap;gap:8px}
-.pick button{padding:7px 14px;border:1.5px solid color-mix(in srgb,var(--green) 45%,#fff);border-radius:99px;background:none;color:#fff;font:600 1rem/1.3 Mukta,system-ui,sans-serif;cursor:pointer}
-.pick button:hover{border-color:#fff}
-.all{margin-top:16px}.all a{display:block;padding:13px 22px 14px;border-radius:14px;background:var(--gold);color:var(--ink);font:700 1.35rem/1.25 "Baloo 2",system-ui,sans-serif;text-align:center;text-decoration:none;transition:background-color .35s}.all a:hover{background:color-mix(in srgb,var(--gold) 80%,#fff)}.all a:active{transform:scale(.985)}
-.pick button[aria-pressed=true]{background:#fff;border-color:#fff;color:var(--ink)}
-#colours button{width:40px;height:40px;padding:0;border:3px solid var(--deep);background:linear-gradient(135deg,var(--a) 50%,var(--b) 50%)}
-#colours button:hover{border-color:#fff}#colours button[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 3px var(--deep)}
+.pick button{padding:7px 14px;border:1.5px solid var(--line);border-radius:99px;background:var(--card);color:var(--ink);font:600 1rem/1.3 Mukta,system-ui,sans-serif;cursor:pointer}
+.pick button:hover{border-color:var(--ink)}
+.all{margin-top:16px}.all a{display:block;padding:13px 22px 14px;border-radius:14px;background:var(--site2);color:var(--on-site2);box-shadow:inset 0 0 0 2px var(--site);font:700 1.35rem/1.25 "Baloo 2",system-ui,sans-serif;text-align:center;text-decoration:none}.all a:hover{background:color-mix(in srgb,var(--site2) 80%,#fff)}.all a:active{transform:scale(.985)}
+.pick button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--page)}
 
 .how{padding:84px 0 20px}
 .how>.wrap>h2{font-size:clamp(2.1rem,4vw,3rem);font-weight:800}
 .how>.wrap>p{margin-top:10px;max-width:38em;color:var(--soft)}
 .part{margin-top:64px}
-.part h3{font-size:1.75rem;font-weight:700;color:var(--green);padding-bottom:12px;border-bottom:3px solid var(--green)}
+.part h3{font-size:1.75rem;font-weight:700;color:var(--accent);padding-bottom:12px;border-bottom:3px solid var(--accent)}
 ol{list-style:none;margin:0;padding:0}
-.n{display:block;font:800 2.6rem/1 "Baloo 2",system-ui,sans-serif;color:var(--green)}
+.n{display:block;font:800 2.6rem/1 "Baloo 2",system-ui,sans-serif;color:var(--accent)}
 .step h4{margin:4px 0 6px;font:700 1.35rem/1.25 "Baloo 2",system-ui,sans-serif}
 .step p+p{margin-top:10px}.step .hint{color:var(--soft);font-size:1.05rem}
 .wide .step{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:48px;align-items:start;padding:36px 0}
 .wide .step+.step{border-top:1px solid var(--line)}
 .wide .step.plain{grid-template-columns:minmax(0,40em)}
 .wide .step.phone{grid-template-columns:minmax(0,5fr) minmax(0,8fr)}
-.shot{border-radius:10px;border:1px solid #9fb3a7;justify-self:start}
-.handset{width:270px;border:9px solid #1d2b24;border-radius:30px;background:#fff;overflow:hidden}
+.shot{border-radius:10px;border:1px solid var(--line);justify-self:start}
+.handset{width:270px;border:9px solid var(--frame,#1d2b24);border-radius:30px;background:#fff;overflow:hidden}
 .handset img{width:100%}
+:root[data-look=dark]{--frame:#56625d}
 .phones ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;padding-top:32px}
 .phones .step{display:flex;flex-direction:column}
 .phones .handset{width:100%;max-width:250px;margin-top:22px}
 .phones .text{flex:1}
 .pair{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}.pair .handset{flex:1 1 180px;max-width:250px}
 
-.notes{margin-top:72px;padding:72px 0 80px;background:var(--mist)}
+.notes{margin-top:72px;padding:72px 0 80px;background:var(--band)}
 .notes h2{font-size:2.1rem;font-weight:800}
 dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 56px;margin:32px 0 0}
 dt{font:700 1.3rem/1.25 "Baloo 2",system-ui,sans-serif}dd{margin:6px 0 0;max-width:34em}
-footer{padding:28px 0 44px;background:var(--mist);color:var(--soft);font-size:1rem}
+footer{padding:28px 0 44px;background:var(--band);color:var(--soft);font-size:1rem}
 footer .wrap>*{border-top:1px solid var(--line);padding-top:24px;max-width:none}
 code{font:600 .8rem/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
 
 @media (max-width:960px){
-  .hero .wrap{grid-template-columns:minmax(0,1fr);gap:40px;padding-top:44px;padding-bottom:48px}
+  .hero .wrap{grid-template-columns:minmax(0,1fr);gap:40px;padding-top:88px;padding-bottom:48px}
   .phones ol{grid-template-columns:repeat(2,minmax(0,1fr))}
   .wide .step,.wide .step.phone{grid-template-columns:minmax(0,1fr);gap:20px}
 }
 @media (max-width:560px){
-  .wrap{padding:0 20px}.how{padding-top:60px}.part{margin-top:48px}
+  .wrap{padding:0 20px}.corner{left:14px;right:20px;justify-content:space-between;gap:8px}.sites span{display:none}.sites button{width:38px}.sites button::before{width:28px;height:28px}.how{padding-top:60px}.part{margin-top:48px}
   .phones ol,dl{grid-template-columns:minmax(0,1fr)}
   .phones .step+.step{border-top:1px solid var(--line);padding-top:28px}
 }
+@media (max-width:387px){.mode{width:44px;padding:0}.mode i{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header class="hero"><div class="wrap">
+<header class="hero"><div class="corner"><div class="sites" role="group" aria-label="Site colour"><span aria-hidden="true">Site colour</span><button type="button" data-pick="blue" aria-label="White and blue" title="White and blue" aria-pressed="true" style="--a:#ffffff;--b:#1746d1"></button><button type="button" data-pick="rose" aria-label="Rose" title="Rose" aria-pressed="false" style="--a:#ffdce7;--b:#b3134f"></button><button type="button" data-pick="sand" aria-label="Sand and maroon" title="Sand and maroon" aria-pressed="false" style="--a:#f3e6cf;--b:#7a1a2c"></button><button type="button" data-pick="mono" aria-label="Black and white" title="Black and white" aria-pressed="false" style="--a:#ffffff;--b:#111111"></button><button type="button" data-pick="silver" aria-label="Silver and orange" title="Silver and orange" aria-pressed="false" style="--a:#e6eaef;--b:#b8400b"></button></div><button class="mode" type="button"><span class="off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7Z" fill="currentColor"/></svg><i>Dark mode</i></span><span class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6" fill="currentColor"/><path d="M12 2.2v2.6M12 19.2v2.6M2.2 12h2.6M19.2 12h2.6M5.1 5.1l1.8 1.8M17.1 17.1l1.8 1.8M18.9 5.1l-1.8 1.8M6.9 17.1l-1.8 1.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><i>Light mode</i></span></button></div><div class="wrap">
   <div>
     <h1>UPI payments, shown and read out loud in OBS</h1>
     <p class="lead">Someone pays you by UPI. Your phone confirms it from the bank's SMS, and OBS shows their name, the amount and their message, and speaks it.</p>
     <div class="get">
-      <a href="UPI-Alerts-for-OBS.lua" download="UPI Alerts for OBS.lua"><b>Download the overlay</b><span>For OBS on a Mac, or Windows 10 or 11 (570 KB)</span></a>
-      <a href="UPI-Pay.apk" download="UPI Pay.apk"><b>Download the phone app</b><span>For Android 8 or newer (283 KB)</span></a>
+      <a href="UPI-Alerts-for-OBS.lua" download="UPI Alerts for OBS.lua"><b>Download the overlay</b><span>For OBS on a Mac, or Windows 10 or 11 (594 KB)</span></a>
+      <a href="UPI-Pay.apk" download="UPI Pay.apk"><b>Download the phone app</b><span>For Android 8 or newer (283 KB)</span></a>
     </div>
     <p class="need">You need both files. Your phone, your computer and the people who pay must be on the same Wi-Fi. <a href="#setup">See how to set it up</a></p>
   </div>
   <div id="try">
     <div class="stage"><img id="alert" src="img/classic.webp" width="990" height="519" alt="Alert in the Classic card template: Payment received from Rahul, ₹500, with a message"></div>
-    <p class="all"><a href="templates.html?v=b2b37584">See all 57 templates</a></p>
+    <p class="all"><a href="templates.html?v=1758f28b">See all 67 templates</a></p>
     <div id="picks" hidden>
       <p class="ask" id="s1">Try a template</p>
       <div class="pick" id="styles" role="group" aria-labelledby="s1"></div>
-      <p class="ask" id="s2">Colour: <span id="colour">Original</span></p>
-      <div class="pick" id="colours" role="group" aria-labelledby="s2"></div>
     </div>
   </div>
 </div></header>
@@ -133,7 +168,7 @@ code{font:600 .8rem/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anyw
 
   <div class="part wide"><h3>Run them together</h3>
   <ol>
-    <li class="step"><div><span class="n">9</span><h4>Send a test alert</h4><p>The phone now says "OBS is connected". In the OBS window, press Test alert. The alert appears in your scene and you hear it.</p><p>To hear your own words, open Test in the same window, type a name, an amount and a message, and press Play my test.</p><p>Pick a <a href="templates.html?v=b2b37584">template</a>, colour, animation and voice there too. Point at a template to see it move. The one you choose plays in your scene, marked as a test, unless you are live. You can move and resize the alert in your scene like any other source.</p><p class="hint">To open that window later: Tools, Scripts, then "Connect phone, choose template and voice".</p></div><img class="shot" src="img/pc-alert.webp" width="1016" height="684" loading="lazy" alt="OBS showing a test alert for ₹500 from Rahul in the scene"></li>
+    <li class="step"><div><span class="n">9</span><h4>Send a test alert</h4><p>The phone now says "OBS is connected". In the OBS window, press Test alert. The alert appears in your scene and you hear it.</p><p>To hear your own words, open Test in the same window, type a name, an amount and a message, and press Play my test.</p><p>Pick a <a href="templates.html?v=1758f28b">template</a>, colour, animation and voice there too. Point at a template to see it move. The one you choose plays in your scene, marked as a test, unless you are live. You can move and resize the alert in your scene like any other source.</p><p class="hint">To open that window later: Tools, Scripts, then "Connect phone, choose template and voice".</p></div><img class="shot" src="img/pc-alert.webp" width="1016" height="684" loading="lazy" alt="OBS showing a test alert for ₹500 from Rahul in the scene"></li>
     <li class="step phone"><div><span class="n">10</span><h4>Take a payment</h4><p>The phone app shows an address for customers at the bottom. People on the same Wi-Fi open it, enter an amount, name and message, and pay with any UPI app. Then they type the 12-digit UPI reference ID.</p><p>When your bank's SMS arrives with the same ID and amount, the payment is confirmed and the alert plays.</p><p class="hint">Pay yourself ₹1 first, to check that your bank's SMS works with it.</p></div><div class="pair"><div class="handset"><img src="img/pay-1.webp" width="540" height="969" loading="lazy" alt="The payment page with amount, name and message filled in"></div><div class="handset"><img src="img/pay-3.webp" width="540" height="969" loading="lazy" alt="The payment page with a QR code to pay, and the 12-digit reference ID typed in below it. The code in this picture is scrambled."></div><div class="handset"><img src="img/pay-4.webp" width="540" height="969" loading="lazy" alt="The payment page says Payment confirmed, with the name, amount and reference ID"></div></div></li>
   </ol></div>
 </div></section>
@@ -141,7 +176,7 @@ code{font:600 .8rem/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anyw
 <section class="notes"><div class="wrap">
   <h2>Good to know</h2>
   <dl>
-    <div id="update"><dt>How to update</dt><dd>The app and the OBS window tell you when there is a newer version. Phone: download <a href="UPI-Pay.apk" download="UPI Pay.apk">UPI Pay.apk</a> and open it. OBS: download <a href="UPI-Alerts-for-OBS.lua" download="UPI Alerts for OBS.lua">UPI Alerts for OBS.lua</a> and put it in place of your old file, in the same folder with the same name. Then open Tools, Scripts, and click the round arrow. Your settings stay. The newest are UPI Pay 6.2 and overlay 6.6; if yours shows no version number, it is older.</dd></div>
+    <div id="update"><dt>How to update</dt><dd>The app and the OBS window tell you when there is a newer version. Phone: download <a href="UPI-Pay.apk" download="UPI Pay.apk">UPI Pay.apk</a> and open it. OBS: download <a href="UPI-Alerts-for-OBS.lua" download="UPI Alerts for OBS.lua">UPI Alerts for OBS.lua</a> and put it in place of your old file, in the same folder with the same name. Then open Tools, Scripts, and click the round arrow. Your settings stay. The newest are UPI Pay 6.2 and overlay 6.7; if yours shows no version number, it is older.</dd></div>
     <div id="blocked"><dt>"App blocked to protect your device"</dt><dd>Google Play Protect blocks apps that can read SMS when they are installed from a website, and it does this on many phones in India. UPI Pay needs SMS to find your bank's payment messages. If your phone blocks it, the app can't be installed from here on that phone.</dd></div>
     <div><dt>Where your messages go</dt><dd>The app reads your SMS on the phone and doesn't send them anywhere. The phone and computer talk directly over your Wi-Fi. There is no account. Once a day, the app and the overlay ask this website for the newest version number.</dd></div>
     <div><dt>The voice</dt><dd>Macs with an Apple chip download a natural Hindi and English voice by themselves (1.8 GB). Windows and older Macs use the voice that comes with the computer. For Hindi on Windows, add a Hindi voice in Settings, under Time &amp; language, Speech.</dd></div>
@@ -149,32 +184,23 @@ code{font:600 .8rem/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anyw
   </dl>
 </div></section>
 </main>
-<footer><div class="wrap"><p>Not made by or connected to NPCI, any bank, Google or the OBS Project. To check a download, compare its SHA-256:<br>UPI Alerts for OBS.lua <code>692913c26f0aed770f21cf3c5b2ad1d6a3f2dbdda9d2200f8a580e7ae835b763</code><br>UPI Pay.apk <code>52e3a32e474fdc2074b3765a97350427b563fead5f8bceb6a89a6b7e3e06aea7</code></p></div></footer>
+<footer><div class="wrap"><p>Not made by or connected to NPCI, any bank, Google or the OBS Project. To check a download, compare its SHA-256:<br>UPI Alerts for OBS.lua <code>01be7bf108d5045de5ca62cd4137b253642b1c83cd6628502d133dc915860150</code><br>UPI Pay.apk <code>52e3a32e474fdc2074b3765a97350427b563fead5f8bceb6a89a6b7e3e06aea7</code></p></div></footer>
 <script>
 // The preview is the overlay itself (alert.html). Without it, the picture stays.
-const $ = s => document.querySelector(s), stage = $(".stage"), root = document.documentElement.style;
+const $ = s => document.querySelector(s), stage = $(".stage");
 const people = [["Rahul", "500", "Chai bahut badhiya thi! 😂"], ["Ananya", "250", "Love your stream!"], ["प्रिया", "501", "बहुत बढ़िया चाय थी!"], ["Kabir", "1000", "Best samosa ever"], ["Meera", "100", "One more song please"], ["Arjun", "750", "Good luck for the final! 🏏"]];
-const frame = document.createElement("iframe"); frame.title = "Preview of the alert"; frame.tabIndex = -1; frame.src = "alert.html?v=b2b37584";
-let design = "classic", theme = "original", n = 0;
-function show() { const [name, amount, message] = people[n % people.length]; frame.contentWindow.play({design, theme}, {name, amount: amount + ".00", message}); }
+const frame = document.createElement("iframe"); frame.title = "Preview of the alert"; frame.tabIndex = -1; frame.src = "alert.html?v=1758f28b";
+let design = "classic", n = 0;
+function show() { const [name, amount, message] = people[n % people.length]; frame.contentWindow.play({design, theme: "original"}, {name, amount: amount + ".00", message}); }
 function press(group, on) { for (const b of group.children) b.setAttribute("aria-pressed", b === on); }
 frame.onload = () => {
-  const {looks, colours, play} = frame.contentWindow; if (!play) return;
+  const {looks, play} = frame.contentWindow; if (!play) return;
   const again = document.createElement("button"); again.type = "button"; again.setAttribute("aria-label", "Play the alert again"); again.onclick = () => { n++; show(); };
   $("#alert").remove(); stage.append(again); $("#picks").hidden = false;
-  for (const id of ["classic", "mayur", "aatish", "gold", "truck", "diya", "comic", "cat"]) {
+  for (const id of ["classic", "mayur", "aatish", "gold", "caption", "truck", "diya", "comic", "cat"]) {
     const label = looks.design[id];
     const b = document.createElement("button"); b.type = "button"; b.textContent = label; b.setAttribute("aria-pressed", id === design);
     b.onclick = () => { design = id; n++; press($("#styles"), b); show(); }; $("#styles").append(b);
-  }
-  for (const [id, label] of Object.entries(looks.theme)) {
-    const b = document.createElement("button"), c = id === "original" ? {main: "#0b5e3e", pop: "#ffd86b", dark: "#07402a"} : colours[id];
-    b.type = "button"; b.title = label; b.setAttribute("aria-label", label); b.setAttribute("aria-pressed", id === theme); b.style.cssText = `--a:${c.main};--b:${c.pop}`;
-    b.onclick = () => { // the page takes the colour too
-      theme = id; press($("#colours"), b); $("#colour").textContent = label; show();
-      for (const [k, v] of Object.entries({green: c.main, deep: c.dark, gold: c.pop, mist: `color-mix(in srgb,${c.main} 9%,#fff)`, line: `color-mix(in srgb,${c.main} 24%,#fff)`})) id === "original" ? root.removeProperty("--" + k) : root.setProperty("--" + k, v);
-    };
-    $("#colours").append(b);
   }
   show();
 };
@@ -182,7 +208,7 @@ stage.append(frame);
 </script>
 <script>
 // A browser can keep an old copy of this website. If there is a newer one, get it.
-fetch("version.json", {cache: "no-store"}).then(r => r.json()).then(async v => { if (!v.site || v.site === "b2b37584" || sessionStorage.fresh === v.site) return; sessionStorage.fresh = v.site; await fetch(location.pathname + location.search, {cache: "reload"}); location.reload(); }).catch(() => {});
+fetch("version.json", {cache: "no-store"}).then(r => r.json()).then(async v => { if (!v.site || v.site === "1758f28b" || sessionStorage.fresh === v.site) return; sessionStorage.fresh = v.site; await fetch(location.pathname + location.search, {cache: "reload"}); location.reload(); }).catch(() => {});
 </script>
 </body>
 </html>
