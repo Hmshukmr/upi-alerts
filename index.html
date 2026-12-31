@@ -130,14 +130,14 @@ code{font:600 .8rem/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anyw
     <h1>UPI payments, shown and read out loud in OBS</h1>
     <p class="lead">Someone pays you by UPI. Your phone confirms it from the bank's SMS, and OBS shows their name, the amount and their message, and speaks it.</p>
     <div class="get">
-      <a href="UPI-Alerts-for-OBS.lua" download="UPI Alerts for OBS.lua"><b>Download the overlay</b><span>For OBS on a Mac, or Windows 10 or 11 (594 KB)</span></a>
+      <a href="UPI-Alerts-for-OBS.lua" download="UPI Alerts for OBS.lua"><b>Download the overlay</b><span>For OBS on a Mac, or Windows 10 or 11 (697 KB)</span></a>
       <a href="UPI-Pay.apk" download="UPI Pay.apk"><b>Download the phone app</b><span>For Android 8 or newer (283 KB)</span></a>
     </div>
     <p class="need">You need both files. Your phone, your computer and the people who pay must be on the same Wi-Fi. <a href="#setup">See how to set it up</a></p>
   </div>
   <div id="try">
     <div class="stage"><img id="alert" src="img/classic.webp" width="990" height="519" alt="Alert in the Classic card template: Payment received from Rahul, ₹500, with a message"></div>
-    <p class="all"><a href="templates.html?v=1758f28b">See all 67 templates</a></p>
+    <p class="all"><a href="templates.html?v=65b377af">See all 69 templates</a></p>
     <div id="picks" hidden>
       <p class="ask" id="s1">Try a template</p>
       <div class="pick" id="styles" role="group" aria-labelledby="s1"></div>
@@ -168,7 +168,7 @@ code{font:600 .8rem/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anyw
 
   <div class="part wide"><h3>Run them together</h3>
   <ol>
-    <li class="step"><div><span class="n">9</span><h4>Send a test alert</h4><p>The phone now says "OBS is connected". In the OBS window, press Test alert. The alert appears in your scene and you hear it.</p><p>To hear your own words, open Test in the same window, type a name, an amount and a message, and press Play my test.</p><p>Pick a <a href="templates.html?v=1758f28b">template</a>, colour, animation and voice there too. Point at a template to see it move. The one you choose plays in your scene, marked as a test, unless you are live. You can move and resize the alert in your scene like any other source.</p><p class="hint">To open that window later: Tools, Scripts, then "Connect phone, choose template and voice".</p></div><img class="shot" src="img/pc-alert.webp" width="1016" height="684" loading="lazy" alt="OBS showing a test alert for ₹500 from Rahul in the scene"></li>
+    <li class="step"><div><span class="n">9</span><h4>Send a test alert</h4><p>The phone now says "OBS is connected". In the OBS window, press Test alert. The alert appears in your scene and you hear it.</p><p>To hear your own words, open Test in the same window, type a name, an amount and a message, and press Play my test.</p><p>Pick a <a href="templates.html?v=65b377af">template</a>, colour, animation and voice there too. Point at a template to see it move. The one you choose plays in your scene, marked as a test, unless you are live. You can move and resize the alert in your scene like any other source.</p><p class="hint">To open that window later: Tools, Scripts, then "Connect phone, choose template and voice".</p></div><img class="shot" src="img/pc-alert.webp" width="1016" height="684" loading="lazy" alt="OBS showing a test alert for ₹500 from Rahul in the scene"></li>
     <li class="step phone"><div><span class="n">10</span><h4>Take a payment</h4><p>The phone app shows an address for customers at the bottom. People on the same Wi-Fi open it, enter an amount, name and message, and pay with any UPI app. Then they type the 12-digit UPI reference ID.</p><p>When your bank's SMS arrives with the same ID and amount, the payment is confirmed and the alert plays.</p><p class="hint">Pay yourself ₹1 first, to check that your bank's SMS works with it.</p></div><div class="pair"><div class="handset"><img src="img/pay-1.webp" width="540" height="969" loading="lazy" alt="The payment page with amount, name and message filled in"></div><div class="handset"><img src="img/pay-3.webp" width="540" height="969" loading="lazy" alt="The payment page with a QR code to pay, and the 12-digit reference ID typed in below it. The code in this picture is scrambled."></div><div class="handset"><img src="img/pay-4.webp" width="540" height="969" loading="lazy" alt="The payment page says Payment confirmed, with the name, amount and reference ID"></div></div></li>
   </ol></div>
 </div></section>
@@ -176,7 +176,7 @@ code{font:600 .8rem/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anyw
 <section class="notes"><div class="wrap">
   <h2>Good to know</h2>
   <dl>
-    <div id="update"><dt>How to update</dt><dd>The app and the OBS window tell you when there is a newer version. Phone: download <a href="UPI-Pay.apk" download="UPI Pay.apk">UPI Pay.apk</a> and open it. OBS: download <a href="UPI-Alerts-for-OBS.lua" download="UPI Alerts for OBS.lua">UPI Alerts for OBS.lua</a> and put it in place of your old file, in the same folder with the same name. Then open Tools, Scripts, and click the round arrow. Your settings stay. The newest are UPI Pay 6.2 and overlay 6.7; if yours shows no version number, it is older.</dd></div>
+    <div id="update"><dt>How to update</dt><dd>The app and the OBS window tell you when there is a newer version. Phone: download <a href="UPI-Pay.apk" download="UPI Pay.apk">UPI Pay.apk</a> and open it. OBS: download <a href="UPI-Alerts-for-OBS.lua" download="UPI Alerts for OBS.lua">UPI Alerts for OBS.lua</a> and put it in place of your old file, in the same folder with the same name. Then open Tools, Scripts, and click the round arrow. Your settings stay. The newest are UPI Pay 6.2 and overlay 6.8; if yours shows no version number, it is older.</dd></div>
     <div id="blocked"><dt>"App blocked to protect your device"</dt><dd>Google Play Protect blocks apps that can read SMS when they are installed from a website, and it does this on many phones in India. UPI Pay needs SMS to find your bank's payment messages. If your phone blocks it, the app can't be installed from here on that phone.</dd></div>
     <div><dt>Where your messages go</dt><dd>The app reads your SMS on the phone and doesn't send them anywhere. The phone and computer talk directly over your Wi-Fi. There is no account. Once a day, the app and the overlay ask this website for the newest version number.</dd></div>
     <div><dt>The voice</dt><dd>Macs with an Apple chip download a natural Hindi and English voice by themselves (1.8 GB). Windows and older Macs use the voice that comes with the computer. For Hindi on Windows, add a Hindi voice in Settings, under Time &amp; language, Speech.</dd></div>
@@ -184,12 +184,12 @@ code{font:600 .8rem/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anyw
   </dl>
 </div></section>
 </main>
-<footer><div class="wrap"><p>Not made by or connected to NPCI, any bank, Google or the OBS Project. To check a download, compare its SHA-256:<br>UPI Alerts for OBS.lua <code>01be7bf108d5045de5ca62cd4137b253642b1c83cd6628502d133dc915860150</code><br>UPI Pay.apk <code>52e3a32e474fdc2074b3765a97350427b563fead5f8bceb6a89a6b7e3e06aea7</code></p></div></footer>
+<footer><div class="wrap"><p>Not made by or connected to NPCI, any bank, Google or the OBS Project. To check a download, compare its SHA-256:<br>UPI Alerts for OBS.lua <code>1aaf69752617c39a5102f38f347f4e4c408f0528296a76ed93ee91a8a41a9cdb</code><br>UPI Pay.apk <code>52e3a32e474fdc2074b3765a97350427b563fead5f8bceb6a89a6b7e3e06aea7</code></p></div></footer>
 <script>
 // The preview is the overlay itself (alert.html). Without it, the picture stays.
 const $ = s => document.querySelector(s), stage = $(".stage");
 const people = [["Rahul", "500", "Chai bahut badhiya thi! 😂"], ["Ananya", "250", "Love your stream!"], ["प्रिया", "501", "बहुत बढ़िया चाय थी!"], ["Kabir", "1000", "Best samosa ever"], ["Meera", "100", "One more song please"], ["Arjun", "750", "Good luck for the final! 🏏"]];
-const frame = document.createElement("iframe"); frame.title = "Preview of the alert"; frame.tabIndex = -1; frame.src = "alert.html?v=1758f28b";
+const frame = document.createElement("iframe"); frame.title = "Preview of the alert"; frame.tabIndex = -1; frame.src = "alert.html?v=65b377af";
 let design = "classic", n = 0;
 function show() { const [name, amount, message] = people[n % people.length]; frame.contentWindow.play({design, theme: "original"}, {name, amount: amount + ".00", message}); }
 function press(group, on) { for (const b of group.children) b.setAttribute("aria-pressed", b === on); }
@@ -197,7 +197,7 @@ frame.onload = () => {
   const {looks, play} = frame.contentWindow; if (!play) return;
   const again = document.createElement("button"); again.type = "button"; again.setAttribute("aria-label", "Play the alert again"); again.onclick = () => { n++; show(); };
   $("#alert").remove(); stage.append(again); $("#picks").hidden = false;
-  for (const id of ["classic", "mayur", "aatish", "gold", "caption", "truck", "diya", "comic", "cat"]) {
+  for (const id of ["classic", "tubes", "ball", "mayur", "aatish", "gold", "caption", "truck", "diya", "comic", "cat"]) {
     const label = looks.design[id];
     const b = document.createElement("button"); b.type = "button"; b.textContent = label; b.setAttribute("aria-pressed", id === design);
     b.onclick = () => { design = id; n++; press($("#styles"), b); show(); }; $("#styles").append(b);
@@ -208,7 +208,7 @@ stage.append(frame);
 </script>
 <script>
 // A browser can keep an old copy of this website. If there is a newer one, get it.
-fetch("version.json", {cache: "no-store"}).then(r => r.json()).then(async v => { if (!v.site || v.site === "1758f28b" || sessionStorage.fresh === v.site) return; sessionStorage.fresh = v.site; await fetch(location.pathname + location.search, {cache: "reload"}); location.reload(); }).catch(() => {});
+fetch("version.json", {cache: "no-store"}).then(r => r.json()).then(async v => { if (!v.site || v.site === "65b377af" || sessionStorage.fresh === v.site) return; sessionStorage.fresh = v.site; await fetch(location.pathname + location.search, {cache: "reload"}); location.reload(); }).catch(() => {});
 </script>
 </body>
 </html>
